@@ -1166,6 +1166,31 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 .pincard{align-items:center;text-align:center;gap:12px!important;padding:22px 18px!important}
 .pinava{display:inline-flex;width:76px;height:76px}.pinava>*{width:100%!important;height:100%!important}
 .pinv .pinpad button{min-height:58px}
+/* Mörkt läge: rättade kontraster */
+html.dk .lxhero{background:linear-gradient(150deg,#22304A,#2A2A4A)!important}
+html.dk .lxhero h2,html.dk .lxhero li span{color:#E9F0F6!important}html.dk .lxhero .lbl{color:#5FE3C2!important}
+html.dk .lxhero .lxsteps li{background:rgba(255,255,255,.07)!important}
+html.dk .cwd .ics i{background:rgba(255,255,255,.09)!important}
+html.dk .tpill,html.dk .phbtn,html.dk .btn.good,html.dk .btn.primary{color:#0E1824!important}
+html.dk .mhd{color:#0E1824!important}
+html.dk .otile span{color:#B8C4D2!important}
+html.dk .otile{background:var(--surface-2)!important}html.dk .otile b{color:#E9F0F6!important}
+html.dk .swel-num{background:rgba(255,255,255,.14)!important;color:#fff!important}
+/* Guide: ett steg i taget */
+.gd{display:flex;flex-direction:column;gap:10px}
+.gdtop{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--muted);font-size:14px}
+.gdback{border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:800;border-radius:99px;padding:6px 12px}
+.gdh{font-size:26px;margin:2px 0 0;letter-spacing:-.02em}
+.gdhint{margin:0;font-weight:600;line-height:1.45;color:var(--ink);background:#FFF6E5;border-radius:16px;padding:10px 12px;font-size:15px}
+.gdok{margin:0;font-weight:800;color:#2E9E62}
+.gdnav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;position:sticky;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:5}
+.gdnav .btn{min-height:50px;box-shadow:0 6px 16px rgba(0,0,0,.15)}.gdnav .btn.primary{flex:1}
+html.dk .gdhint{background:#26364D!important;color:#E9F0F6}
+html.dk .swel{background:linear-gradient(160deg,#2A3B55,#23324A)!important}
+html.dk .swel-r{background:rgba(255,255,255,.12)!important}html.dk .swel-r.done{background:rgba(255,255,255,.06)!important}
+html.dk .swel-r.next{background:rgba(255,255,255,.16)!important}
+html.dk .swel-bar{background:rgba(255,255,255,.15)!important}html.dk .swel-bar i{background:#5FE3C2}
+html.dk .aibtn{background:linear-gradient(150deg,#26364D,#2C2E4E)!important;color:#E9F0F6!important}html.dk .aibtn b{color:#E9F0F6!important}html.dk .aibtn small{color:#B8C4D2!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1192,7 +1217,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 3.0 · 4 dec";
+const APPVER="App 3.2 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1508,7 +1533,7 @@ function render(){if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="par
   if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&ui.tab==="skola"))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
   const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child)}:{};
   const BAV=!P&&ui.child&&((ui.tab==="mer"&&ui.k2bavOpen)||(ui.tab==="idag"&&!ui.sub&&!ui.k2rut&&k2().needBav(ui.child)));
-  h+=BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
+  h+=(P&&ui.guide)?viewGuide():BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
   if(!P)h+=k2().sheet();
   h+=`<p class="ver">RUTIN ${APPVER}</p>`;
   app.innerHTML=h;
@@ -1539,6 +1564,18 @@ function startWelcome(){if(isExtra()||S.settings.hideStart)return "";const st=st
   return `<div class="swel"><div class="swel-h"><div><b>Välkommen${me?" "+esc(me):""}!</b><p>Nu gör vi några inställningar så att ni kommer igång. Ta ett steg i taget.</p></div><button class="linkbtn" data-a="hideStart">Dölj</button></div>
   <div class="swel-bar"><i style="width:${Math.round(100*n/st.length)}%"></i></div><small class="swel-n">${n} av ${st.length} klara</small>
   <ol class="swel-l">${st.map((x,i)=>`<li><button class="swel-r ${x.done?"done":""} ${i===nx?"next":""}" data-a="startGo" data-v="${esc(x.k)}"><span class="swel-num">${x.done?"✓":i+1}</span><span class="swel-tx"><b>${esc(x.t)}</b>${i===nx?`<small>${esc(x.d)}</small>`:""}</span>${x.done?"":`<span class="swel-go">${i===nx?"Gör nu":"›"}</span>`}</button></li>`).join("")}</ol></div>`}
+function viewGuide(){const st=startSteps(),i=st.findIndex(x=>x.k===ui.guide);if(i<0){ui.guide=null;return viewHome()}
+  const x=st[i],n=st.filter(y=>y.done).length;let body="";
+  if(x.k.startsWith("sk_")){const c=x.k.slice(3);body=`<p class="gdhint">Skriv in lektionerna för varje dag, eller tryck <b>Fota skolschemat</b> så läser appen av det åt dig. Tryck <b>Spara</b> för varje dag, eller <b>Samma alla dagar</b> om det ser likadant ut.</p>`+lessonsCard(c)}
+  else if(x.k==="akt")body=`<p class="gdhint">Välj typ, skriv vad det är, välj barn, dagar och tid. Tryck <b>Lägg in</b> för varje aktivitet. Allt syns sedan i Schema.</p>`+actCard();
+  else if(x.k==="rut")body=`<p class="gdhint">Här är barnens rutiner. Ändra, ta bort eller lägg till steg så att de passar er. Det går att ändra när som helst.</p>`+viewGuides();
+  else if(x.k==="bild")body=`<p class="gdhint">Tryck <b>Ladda upp</b> och välj ett foto för varje person.</p>`+photosCard();
+  else if(x.k==="bjud")body=`<p class="gdhint">${HOST()?"Skapa en kod för varje vuxen och för barnens telefoner. Skicka koden i ett sms. Vuxna skapar ett konto och skriver koden. Barnen trycker <b>Är du barn?</b> och skriver sin kod.":"Dela länken till appen med de andra."}</p>${HOST()?`<div class="card"><button class="btn primary" data-a="hostFam">Skapa inbjudningskoder</button></div>`:`<div class="card"><div class="linkbox"><code>${APPLINK}</code><button class="btn small primary" data-a="obCopy">Kopiera länk</button></div></div>`}`;
+  const last=st.every((y,j)=>j===i||y.done);
+  return `<div class="gd"><div class="gdtop"><button class="gdback" data-a="guideOff">‹ Listan</button><span>Steg ${i+1} av ${st.length}</span></div>
+  <div class="swel-bar"><i style="width:${Math.round(100*n/st.length)}%"></i></div>
+  <h1 class="gdh">${esc(x.t)}</h1>${x.done?`<p class="gdok">✓ Klart! Du kan ändra mer eller gå vidare.</p>`:""}${body}
+  <div class="gdnav">${i>0?`<button class="btn ghost" data-a="guidePrev">‹ Förra</button>`:"<span></span>"}<button class="btn primary" data-a="guideNext">${last?"Klart! Till startsidan":"Nästa steg ›"}</button></div></div>`}
 function viewSetup(){const o=obInit(),st=o.step,steps=["Välkommen","Vuxna","Barn","Boende","Bjud in"];
   const L=k2().li;
   let h=`<div class="login setup"><div class="obhero"><div class="obart"></div><div class="obtxt"><div class="lbrand sm"><img src="img/baver-huvud.png" alt="">RUTIN</div><h1>${["Kom igång","Vilka vuxna finns?","Vilka barn?","Var bor barnen?","Bjud in"][st]}</h1><p class="lsub">Steg ${st+1} av ${steps.length}</p></div></div>
@@ -2600,6 +2637,22 @@ function contactsCard(ro){const L=[...S.kontakter].sort((a,b)=>String(a.role).lo
     ${ro?"":`<div class="row"><label for="ktName" style="flex:2;min-width:150px">Namn<input type="text" id="ktName" placeholder="T.ex. Anna Svensson"></label><label for="ktRole" style="flex:1;min-width:120px">Vad?<select id="ktRole">${["Skola","Fritids","Mentor","Tränare","Läkare","Tandläkare","BUP","Familj","Övrigt"].map(r=>`<option>${r}</option>`).join("")}</select></label></div>
     <div class="row"><label for="ktPhone" style="flex:1;min-width:140px">Telefon<input type="tel" id="ktPhone"></label><label for="ktNote" style="flex:2;min-width:150px">Anteckning<input type="text" id="ktNote" placeholder="T.ex. Vincents klass 4B"></label></div>
     <button class="btn primary" data-a="ktAdd">Lägg in kontakt</button>`}</div>`}
+function actCard(){const t=dkey();const acts=[...S.aktiviteter].filter(a=>a.date?a.date>=t:(!a.to||a.to>=t)).sort((a,b)=>(a.date||"0"+a.weekday).localeCompare(b.date||"0"+b.weekday));
+  return `<div class="card"><h2>Lägg in i schemat</h2><p class="muted">Skola, träning, sysslor som att laga mat och duka, djur som ska matas och hämtningar.</p>
+    <div class="chips">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-a="atype" data-v="${k}" aria-pressed="${(ui.aType||"traning")===k}">${v[0]}</button>`).join("")}</div>
+    ${(PRESETS[ui.aType||"traning"]||[]).length?`<div class="chips">${PRESETS[ui.aType||"traning"].map(p=>`<button class="chip" data-a="apreset" data-v="${esc(p)}" style="border-style:dashed">${esc(p)}</button>`).join("")}</div>`:""}
+    <div class="chips"><button class="chip" data-a="akind" data-v="weekly" aria-pressed="${ui.actKind==="weekly"}">Varje vecka</button><button class="chip" data-a="akind" data-v="once" aria-pressed="${ui.actKind==="once"}">Ett datum</button></div>
+    <div class="row"><label for="aTitle" style="flex:2;min-width:160px">Vad?<input type="text" id="aTitle" value="${esc(ui.aTitle||"")}" placeholder="T.ex. Fotbollsträning"></label>
+    <label for="aChild" style="flex:1;min-width:120px">Vem?<select id="aChild">${kids().map(k=>`<option value="${esc(k.id)}" ${ui.child===k.id?"selected":""}>${esc(k.name)}</option>`).join("")}<option value="alla">Alla barn</option></select></label></div>
+    ${ui.actKind==="weekly"?`<div><p style="font-weight:800;font-size:15px">Vilka dagar?</p><div class="chips">${[1,2,3,4,5,6,0].map(d=>`<button class="chip" data-a="awd" data-v="${d}" aria-pressed="${(ui.aWds||[]).includes(d)}">${WD[d].slice(0,3)}</button>`).join("")}<button class="chip" data-a="awdAll" style="border-style:dashed">Mån–fre</button></div></div>`:""}
+    <div class="row">${ui.actKind==="weekly"?`<label for="aTo" style="flex:1;min-width:130px">Slutar (frivilligt)<input type="date" id="aTo"></label>`:`<label for="aDate" style="flex:1;min-width:140px">Datum<input type="date" id="aDate" value="${dkey(nx)}"></label>`}
+    <label for="aTime" style="flex:1;min-width:100px">Tid<input type="time" id="aTime" value="${{skola:"08:00",upp:"07:00",syssla:"17:30",djur:"07:30",hamtning:"16:00"}[ui.aType]||"17:00"}"></label>
+    <label for="aEnd" style="flex:1;min-width:100px">Slut (frivilligt)<input type="time" id="aEnd" value="${ui.aType==="skola"?"15:00":""}"></label></div>
+    <label for="aHome">Var?<select id="aHome"><option value="">I båda hemmen</option>${adults().map(a=>`<option value="${esc(a.id)}">Bara ${esc(hosTxt(a.id).toLowerCase())}</option>`).join("")}</select></label>
+    <button class="btn primary" data-a="addAct">Lägg in</button>
+    <div class="list">${acts.map(a=>`<div class="item">${ic(aicon(a))}<div class="grow"><div class="t">${esc(a.title)}</div><div class="small muted">${esc(actWho(a))} · ${a.date?esc(fmtDay(a.date)):Array.isArray(a.weekdays)?a.weekdays.map(d=>WD[d].slice(0,3)).join(", "):"Alla "+WD[Number(a.weekday)]}${a.time?" "+esc(atime(a)):""}${a.home?" · "+esc(hosTxt(a.home).toLowerCase()):""}${a.to?" t.o.m. "+esc(fmtDay(a.to)):""}</div></div><button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div></div>`;
+}
+function photosCard(){return `<div class="card"><h2>Profilbilder</h2><p class="muted small">Ladda upp ett foto på varje person. Det syns på inloggningen och i appen.</p><div class="list">${[...kids().map(k=>[k.id,k.name,"Barn"]),...allAdults().map(a=>[a.id,a.name,a.label||"Vuxen"])].map(([id,n,l])=>`<div class="item phrow">${ava(id)}<div class="grow"><div class="t">${esc(n)}</div><div class="small muted">${esc(l)}</div></div>${photoBtn(id,photos()[id]?"Byt":"Ladda upp")}${photos()[id]?`<button class="btn small ghost" data-a="phDel" data-v="${esc(id)}">Ta bort</button>`:""}</div>`).join("")}</div></div>`;}
 function viewScheduleInner(){
   const P=ui.role==="parent", t=dkey(), base=new Date();base.setHours(0,0,0,0);const dow=(base.getDay()+6)%7;base.setDate(base.getDate()-dow+ui.schOff*7);
   const days=Array.from({length:14},(_,i)=>{const x=new Date(base);x.setDate(base.getDate()+i);return dkey(x)});
@@ -2617,20 +2670,8 @@ function viewScheduleInner(){
     <label for="pPar" style="flex:1;min-width:140px">Barnen är hos<select id="pPar">${adults().map(a=>`<option value="${esc(a.id)}">${esc(atitle(a.id))}</option>`).join("")}<option value="both">Båda (tillsammans)</option><option value="split">Delat (t.ex. halva dagen var)</option></select></label></div>
     <label for="pNote">Anteckning (frivilligt)<input type="text" id="pNote" placeholder="T.ex. Julafton hos mamma, juldagen hos pappa"></label>
     <button class="btn primary" data-a="addPeriod">Lägg in period</button>
-    <div class="list">${periods.map(p=>`<div class="item"><div class="grow"><div class="t">${esc(p.title||p.kind||"Period")}${p.title&&p.kind&&p.title!==p.kind?` <span class="pill neutral">${esc(p.kind)}</span>`:""}${p.status==="forslag"?` <span class="pill neutral">Förslag</span>`:""}</div>${p.note?`<div class="small muted">${esc(p.note)}</div>`:""}<div class="row small">${parPill(p.parent)}<span class="muted">${esc(fmtDay(p.from))}${p.to!==p.from?" – "+esc(fmtDay(p.to)):""}</span></div></div><button class="x" data-a="del" data-c="perioder" data-id="${esc(p.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div></div>
-  <div class="card"><h2>Lägg in i schemat</h2><p class="muted">Skola, träning, sysslor som att laga mat och duka, djur som ska matas och hämtningar.</p>
-    <div class="chips">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-a="atype" data-v="${k}" aria-pressed="${(ui.aType||"traning")===k}">${v[0]}</button>`).join("")}</div>
-    ${(PRESETS[ui.aType||"traning"]||[]).length?`<div class="chips">${PRESETS[ui.aType||"traning"].map(p=>`<button class="chip" data-a="apreset" data-v="${esc(p)}" style="border-style:dashed">${esc(p)}</button>`).join("")}</div>`:""}
-    <div class="chips"><button class="chip" data-a="akind" data-v="weekly" aria-pressed="${ui.actKind==="weekly"}">Varje vecka</button><button class="chip" data-a="akind" data-v="once" aria-pressed="${ui.actKind==="once"}">Ett datum</button></div>
-    <div class="row"><label for="aTitle" style="flex:2;min-width:160px">Vad?<input type="text" id="aTitle" value="${esc(ui.aTitle||"")}" placeholder="T.ex. Fotbollsträning"></label>
-    <label for="aChild" style="flex:1;min-width:120px">Vem?<select id="aChild">${kids().map(k=>`<option value="${esc(k.id)}" ${ui.child===k.id?"selected":""}>${esc(k.name)}</option>`).join("")}<option value="alla">Alla barn</option></select></label></div>
-    ${ui.actKind==="weekly"?`<div><p style="font-weight:800;font-size:15px">Vilka dagar?</p><div class="chips">${[1,2,3,4,5,6,0].map(d=>`<button class="chip" data-a="awd" data-v="${d}" aria-pressed="${(ui.aWds||[]).includes(d)}">${WD[d].slice(0,3)}</button>`).join("")}<button class="chip" data-a="awdAll" style="border-style:dashed">Mån–fre</button></div></div>`:""}
-    <div class="row">${ui.actKind==="weekly"?`<label for="aTo" style="flex:1;min-width:130px">Slutar (frivilligt)<input type="date" id="aTo"></label>`:`<label for="aDate" style="flex:1;min-width:140px">Datum<input type="date" id="aDate" value="${dkey(nx)}"></label>`}
-    <label for="aTime" style="flex:1;min-width:100px">Tid<input type="time" id="aTime" value="${{skola:"08:00",upp:"07:00",syssla:"17:30",djur:"07:30",hamtning:"16:00"}[ui.aType]||"17:00"}"></label>
-    <label for="aEnd" style="flex:1;min-width:100px">Slut (frivilligt)<input type="time" id="aEnd" value="${ui.aType==="skola"?"15:00":""}"></label></div>
-    <label for="aHome">Var?<select id="aHome"><option value="">I båda hemmen</option>${adults().map(a=>`<option value="${esc(a.id)}">Bara ${esc(hosTxt(a.id).toLowerCase())}</option>`).join("")}</select></label>
-    <button class="btn primary" data-a="addAct">Lägg in</button>
-    <div class="list">${acts.map(a=>`<div class="item">${ic(aicon(a))}<div class="grow"><div class="t">${esc(a.title)}</div><div class="small muted">${esc(actWho(a))} · ${a.date?esc(fmtDay(a.date)):Array.isArray(a.weekdays)?a.weekdays.map(d=>WD[d].slice(0,3)).join(", "):"Alla "+WD[Number(a.weekday)]}${a.time?" "+esc(atime(a)):""}${a.home?" · "+esc(hosTxt(a.home).toLowerCase()):""}${a.to?" t.o.m. "+esc(fmtDay(a.to)):""}</div></div><button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div></div>`;
+    <div class="list">${periods.map(p=>`<div class="item"><div class="grow"><div class="t">${esc(p.title||p.kind||"Period")}${p.title&&p.kind&&p.title!==p.kind?` <span class="pill neutral">${esc(p.kind)}</span>`:""}${p.status==="forslag"?` <span class="pill neutral">Förslag</span>`:""}</div>${p.note?`<div class="small muted">${esc(p.note)}</div>`:""}<div class="row small">${parPill(p.parent)}<span class="muted">${esc(fmtDay(p.from))}${p.to!==p.from?" – "+esc(fmtDay(p.to)):""}</span></div></div><button class="x" data-a="del" data-c="perioder" data-id="${esc(p.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div></div>`;
+  s+=actCard();
   return s+changeStats();
 }
 
@@ -2659,7 +2700,7 @@ function viewTalk(){
 function viewSettings(){
   if(isExtra())return `<div class="card"><h2>Inställningar</h2><p class="muted">Du är inloggad som ${esc(atitle(ui.adult))}. Du ser barnens dagar, mående, schema, läxor och mat. Ekonomi, byten och familjens inställningar sköts av föräldrarna.</p>
     <label for="setPin">Ny PIN-kod (4 siffror)<input type="password" id="setPin" inputmode="numeric" maxlength="4" placeholder="${(adult(ui.adult)||{}).pin?"••••":"Nu: 1234"}"></label><button class="btn primary" data-a="exPin">Spara PIN-kod</button></div><div class="card"><h2>Din bild</h2><div class="item phrow">${ava(ui.adult)}<div class="grow"><div class="t">${esc(atitle(ui.adult))}</div></div>${photoBtn(ui.adult,photos()[ui.adult]?"Byt":"Ladda upp")}</div></div>`;
-  const phCard=`<div class="card"><h2>Profilbilder</h2><p class="muted small">Ladda upp ett foto på varje person. Det syns på inloggningen och i appen.</p><div class="list">${[...kids().map(k=>[k.id,k.name,"Barn"]),...allAdults().map(a=>[a.id,a.name,a.label||"Vuxen"])].map(([id,n,l])=>`<div class="item phrow">${ava(id)}<div class="grow"><div class="t">${esc(n)}</div><div class="small muted">${esc(l)}</div></div>${photoBtn(id,photos()[id]?"Byt":"Ladda upp")}${photos()[id]?`<button class="btn small ghost" data-a="phDel" data-v="${esc(id)}">Ta bort</button>`:""}</div>`).join("")}</div></div>`;
+  const phCard=photosCard();
   const famCard=HOST()?`<div class="card"><h2>Familj och inbjudningar</h2><p class="muted small">Bjud in vuxna med en kod och koppla barnens telefoner. Här loggar du också ut.</p><button class="btn primary" data-a="hostFam">Öppna ${esc(HOST().familyName()||"familjen")}</button></div>`:"";
   const tm=(window.RUTIN_THEME&&RUTIN_THEME.get())||"auto";
   const themeCard=`<div class="card"><h2>Utseende</h2><p class="muted small">Gäller den här telefonen.</p><div class="chips">${[["light","Ljust"],["dark","Mörkt"],["auto","Följ telefonen"]].map(([v,t])=>`<button class="chip" data-a="theme" data-v="${v}" aria-pressed="${tm===v}">${t}</button>`).join("")}</div></div>`;
@@ -2746,8 +2787,13 @@ document.addEventListener("click",e=>{
       safe(Store.settings({adults:ad.slice(0,2),extraAdults:ad.slice(2),children:ch,pattern,setupDone:true,photos:ph,...(o.fam?{familyName:o.fam}:{})}));ui.ob=null;ui.obForce=false;ui.obSkip=true;
       ui.role="parent";ui.adult=ad[0].id;ui.child=null;ui.tab=null;try{localStorage.setItem("rutin-role",JSON.stringify({role:"parent",child:null,adult:ad[0].id}))}catch(e){}celebrate("Familjen är klar!","Nu kan alla logga in och fylla i sina scheman.",0);render();break}
     case"obRestart":ui.ob=null;ui.obForce=true;ui.obSkip=false;ui.role=null;ui.adult=null;ui.child=null;try{sessionStorage.clear();localStorage.removeItem("rutin-role")}catch(e){}render();window.scrollTo({top:0});break;
-    case"startGo":{const x=startSteps().find(y=>y.k===v);if(!x)break;if(v==="rut"||v==="bjud")safe(Store.settings({startSeen:{...(S.settings.startSeen||{}),[v]:1}}));
-      if(x.go[0]==="goSchool"){ui.child=x.go[1];ui.tab="skola"}else if(x.go[0]==="hostFam"){if(HOST())HOST().openFamily();break}else ui.tab=x.go[1];render();window.scrollTo({top:0});break}
+    case"startGo":{const x=startSteps().find(y=>y.k===v);if(!x)break;ui.guide=v;if(v.startsWith("sk_"))ui.child=v.slice(3);ui.lesEdit=null;render();window.scrollTo({top:0});break}
+    case"guideOff":ui.guide=null;ui.child=null;render();window.scrollTo({top:0});break;
+    case"guidePrev":case"guideNext":{const st=startSteps(),i=st.findIndex(y=>y.k===ui.guide);if(i<0){ui.guide=null;render();break}
+      const cur=st[i];if(a==="guideNext"&&(cur.k==="rut"||cur.k==="bjud"))safe(Store.settings({startSeen:{...(S.settings.startSeen||{}),[cur.k]:1}}));
+      let j;if(a==="guidePrev")j=i-1;else{j=st.findIndex((y,k)=>k>i&&!y.done);if(j<0)j=st.findIndex((y,k)=>k!==i&&!y.done&&!(y.k==="rut"||y.k==="bjud")&&k<i)}
+      if(j<0||j>=st.length){ui.guide=null;ui.child=null;celebrate("Allt är klart!","Nu är RUTIN redo för er familj.",0);render();window.scrollTo({top:0});break}
+      ui.guide=st[j].k;ui.child=st[j].k.startsWith("sk_")?st[j].k.slice(3):null;ui.lesEdit=null;render();window.scrollTo({top:0});break}
     case"hideStart":safe(Store.settings({hideStart:true}));render();break;
     case"goSchool":ui.child=v;ui.tab="skola";render();window.scrollTo({top:0});break;
     case"lxWk":ui.lxOff=v==="0"?0:(ui.lxOff||0)+Number(v);render();break;
@@ -2797,7 +2843,7 @@ document.addEventListener("click",e=>{
     case"hwOff":ui.hwOff=(ui.hwOff||0)+Number(v);render();break;
     case"hwDay":ui.hview="dag";ui.hday=v===dkey()?null:v;render();window.scrollTo({top:0});break;
     case"pick":ui.child=v||null;ui.tab=ui.role==="parent"&&["hem","plugga"].includes(ui.tab)?ui.tab:null;ui.study=null;ui.weekOff=0;render();window.scrollTo({top:0});break;
-    case"tab":ui.k2sheet=false;ui.k2rut=null;if(ui.role==="child"&&v==="ny"){ui.k2sheet=true;render();break}ui.tab=ui.role==="parent"&&v==="idag"?"hem":ui.role==="parent"&&v==="vecka"?"plan":v;ui.sub=null;ui.guide=null;ui.gEdit=null;if(v!=="plugga")ui.study=null;render();window.scrollTo({top:0});break;
+    case"tab":ui.guide=null;ui.k2sheet=false;ui.k2rut=null;if(ui.role==="child"&&v==="ny"){ui.k2sheet=true;render();break}ui.tab=ui.role==="parent"&&v==="idag"?"hem":ui.role==="parent"&&v==="vecka"?"plan":v;ui.sub=null;ui.guide=null;ui.gEdit=null;if(v!=="plugga")ui.study=null;render();window.scrollTo({top:0});break;
     case"set":{const k=b.dataset.k;let val=v;
       if(k==="mood"||k==="speltid"||k==="trainMin")val=Number(v);if(k==="extraMed")val=v==="1";
       const prev=getLog(c)||{};const patch={[k]:val};
