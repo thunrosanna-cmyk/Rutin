@@ -120,7 +120,17 @@
     "#gate .grow{display:flex;gap:8px}#gate .grow>*{flex:1}" +
     "#gate .gmem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #EEF0F7;font-size:16px}" +
     "#gate .gmem:first-of-type{border-top:0}#gate .gmem small{color:#7A8099}" +
-    "#gate .gclose{position:sticky;top:0;float:right;background:rgba(255,255,255,.18);color:#fff;min-height:44px;width:44px;padding:0;font-size:22px;border-radius:50%}";
+    "#gate{background:#F3EDE7}#gate h1,#gate .glogo{color:#1C2E40}#gate .gsub{color:#5D6574}#gate .glink{color:#1C2E40}" +
+    "#gate .gcard{box-shadow:0 1px 0 rgba(60,40,20,.03),0 8px 22px rgba(110,80,50,.08)}#gate .gbtn{background:#1F3A52}#gate .gghost{background:#F9E9DB;color:#1F3A52}#gate input:focus{border-color:#1F3A52}" +
+    "#gate .glogo img{box-shadow:none;border-radius:0;width:60px;height:auto}#gate .gseg{background:#F5EFE9}#gate .gseg button{color:#1F3A52}" +
+    "html.dk #gate{background:radial-gradient(120% 50% at 80% 0%,rgba(95,227,194,.10),rgba(95,227,194,0) 60%),linear-gradient(180deg,#132235,#0E1824);color:#E9F0F6}" +
+    "html.dk #gate h1,html.dk #gate .glogo,html.dk #gate .glink{color:#E9F0F6}html.dk #gate .gsub{color:#93A3B6}" +
+    "html.dk #gate .gcard{background:#172536;color:#E9F0F6;box-shadow:0 8px 22px rgba(0,0,0,.35)}html.dk #gate .gcard p{color:#93A3B6}" +
+    "html.dk #gate input{background:#1F3047;border-color:#2B3C53;color:#E9F0F6}html.dk #gate .gbtn{background:#5FE3C2;color:#0E1824}" +
+    "html.dk #gate .gghost{background:#1F3047;color:#5FE3C2}html.dk #gate .gseg{background:#1F3047}html.dk #gate .gseg button{color:#93A3B6}html.dk #gate .gseg button[aria-pressed=true]{background:#2B3C53;color:#fff}" +
+    "html.dk #gate .gbig{background:#1F3047;color:#E9F0F6}html.dk #gate .gmem{border-color:#2B3C53}" +
+    "#gate .ghero{display:block;width:100%;border-radius:24px;margin:0 0 16px;aspect-ratio:768/558;object-fit:cover}" +
+    "#gate .gclose{position:sticky;top:0;float:right;background:rgba(127,127,127,.18);color:inherit;min-height:44px;width:44px;padding:0;font-size:22px;border-radius:50%}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var el;
@@ -153,7 +163,7 @@
   }
   function hide() { if (el) el.hidden = true; }
   function msgs() { return (state.err ? '<p class="gerr" role="alert">' + esc(state.err) + "</p>" : "") + (state.info ? '<p class="ginfo">' + esc(state.info) + "</p>" : ""); }
-  var logo = '<div class="glogo"><img src="icon-192.png" alt=""><b>RUTIN</b></div>';
+  var logo = '<div class="glogo"><img src="img/baver-huvud.png" alt=""><b>RUTIN</b></div>';
   function installTip() {
     if (standalone()) return "";
     return '<div class="gcard"><h2>Lägg RUTIN på hemskärmen</h2><p>' + (isIOS()
@@ -167,7 +177,7 @@
       '<div class="gcard">' + msgs() + '<label>Din kod<input class="gcode" id="gcode" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" value="' + esc(state.code) + '"></label>' +
       '<button class="gbtn" data-g="kidGo"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Ett ögonblick…" : "Koppla in mig") + "</button></div>" +
       '<button class="glink" data-g="tab" data-v="in">Jag är vuxen</button>');
-    show(logo + "<h1>Familjens vardag på ett ställe</h1><p class=\"gsub\">Rutiner, schema, läxor, mat och vem som har barnen.</p>" + installTip() +
+    show(logo + '<img class="ghero" src="img/baver-hero.jpg" alt="">' + "<h1>Din vardag – på ditt sätt</h1><p class=\"gsub\">Rutiner, schema, läxor, mat och vem som har barnen.</p>" + installTip() +
       '<div class="gcard"><div class="gseg"><button data-g="tab" data-v="in" aria-pressed="' + (t === "in") + '">Logga in</button><button data-g="tab" data-v="up" aria-pressed="' + (t === "up") + '">Skapa konto</button></div>' + msgs() +
       (t === "up" ? '<label>Ditt namn<input id="gname" autocomplete="given-name"></label>' : "") +
       '<label>Mejl<input id="gmail" type="email" autocomplete="email" inputmode="email" value="' + esc(localStorage.getItem("rutin-mail") || "") + '"></label>' +

@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24337F">
+<meta name="theme-color" content="#F3EDE7">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<script>(function(){var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;function pref(){try{return localStorage.getItem("rutin-tema")||"auto"}catch(e){return"auto"}}
+function apply(){var p=pref(),d=p==="dark"||(p==="auto"&&mq&&mq.matches);document.documentElement.classList.toggle("dk",!!d);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#0E1824":"#F3EDE7"}
+apply();if(mq&&mq.addEventListener)mq.addEventListener("change",apply);window.RUTIN_THEME={get:pref,set:function(v){try{localStorage.setItem("rutin-tema",v)}catch(e){}apply()}}})();</script>
+
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>RUTIN</title>
@@ -812,7 +816,6 @@ select{appearance:auto}
 .famdin{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.famdin div{background:var(--surface-2);border-radius:10px;padding:5px 2px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}.famdin div.today{box-shadow:inset 0 0 0 2px var(--accent);background:#fff}.famdin b{font-size:11px}.famdin span{font-size:10.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .pill.p0{background:var(--pa-soft);color:var(--pa)}.pill.p1{background:var(--pb-soft);color:var(--pb)}
 
-.apphead .bell2{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important;width:36px;height:36px}
 .wgc.sel{box-shadow:0 0 0 3px var(--accent),0 6px 14px rgba(10,75,240,.25)!important;transform:translateY(-2px)}
 .wl .wgrid,.tview .wgrid{margin-top:4px}
 .wdhead{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px 18px 0 0;padding:12px 14px 6px;margin-top:10px}.wdhead .ic{width:52px;height:52px;flex:none}.wdhead .hh .ic{width:40px;height:40px}.wdhead .hh b{color:var(--accent)}.wdhead .hh{display:flex;align-items:center}
@@ -825,38 +828,87 @@ select{appearance:auto}
 .wgb .ic{width:20px!important;height:20px!important;flex:none}.wgb b{display:block;font-size:10.5px;color:var(--muted);font-weight:900}.wgbig .none{font-style:normal;font-size:12px;color:var(--muted);text-align:center;padding:6px 0}
 .wgic{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0}.wgic .ic{width:24px!important;height:24px!important;background:#fff;border-radius:8px;padding:2px;box-shadow:0 1px 2px rgba(0,0,0,.08)}.wgic i{font-style:normal;font-size:11px;font-weight:900;color:var(--muted)}.wgic i.none{font-size:14px}
 .mvh h1{font-size:30px!important}.mvh h1 .ic{width:38px!important;height:38px!important}.mvh{padding-bottom:16px!important}
-/* ===== Tema D: mellanblå med djup (v37) ===== */
-:root{--accent:#3D55D6;--good:#3D55D6;--ink:#1B2147}
-html,body{background:#4F67D8}
-body{background:radial-gradient(120% 60% at 85% 0%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 60%),linear-gradient(165deg,#24337F 0%,#3A50C2 38%,#5C76E2 100%) fixed!important;min-height:100vh}
-/* text directly on background */
-#app>h1,.tview>h1,.thello,#app>.row h1,.tview .thead,.tdate{color:#fff!important}
-#app>p.muted,#app>p.small,.tview>p.muted,.ver{color:rgba(255,255,255,.75)!important}
-.apphead,.mvh{background:transparent!important;box-shadow:none!important}
-.apphead::after,.mvh::after{display:none!important}
-.mvh h1,.mvh .brand,.apphead .brand{color:#fff!important}
-.mvh .datep{background:rgba(255,255,255,.16)!important;color:#fff!important}.mvh .datep button{color:#fff!important}
-.gpill,.gpill.p0,.gpill.p1{background:rgba(255,255,255,.16)!important;color:#fff!important}
-.kidswitch button{background:rgba(255,255,255,.16)!important;color:#fff!important}.kidswitch button[aria-pressed=true]{background:#fff!important;color:var(--ink)!important}
-.hbtn{background:rgba(255,255,255,.16)!important;color:#fff!important}
-.segnav button{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}.segnav button[aria-pressed=true]{background:#fff!important;color:var(--ink)!important}
-/* cards */
-.card,.cal,.rbub,.hm .schedcard,.schedcard,.schedcard.plan,.provplan{background:#fff!important;border:0!important;box-shadow:0 10px 28px rgba(12,20,70,.22)!important}
-.hm .schedcard,.schedcard{padding:14px 12px 12px!important;border-radius:22px!important}
-.rbub{border-radius:22px;padding:14px 12px}
-.pst{background:transparent!important}.pst.past{opacity:.4}
-.pst.now{background:var(--accent)!important;color:#fff!important}.pst.now .tm{color:#fff!important}.pst.now .pdot{background:var(--accent)!important;border-color:var(--accent)!important;box-shadow:0 0 0 4px #DCE3FF!important}
-.psched svg path{stroke:#B7C4FF!important}
-.tpill{background:var(--accent)!important}
-.brow,.brow.hot{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
-.rnow{--bc:#EEF1FF!important;--br:#3D55D6!important;box-shadow:none!important}
-.bstep{--bc:#E1E6FB!important;--br:#3D55D6!important}
-.bstep .bl{background:#fff!important}
-.bgrid svg.bpath path{stroke:#AEBBF5!important}.bgrid svg marker path{fill:#7489F0!important}
-.bnav{background:#fff!important;box-shadow:0 -6px 22px rgba(12,20,70,.25)!important;border-top:0!important}
-.banner{background:rgba(255,255,255,.9)}
-.lsec{color:#fff!important}.linkbtn[data-a=obRestart]{color:#fff!important;opacity:.9}
 
+/* ===== Tema E "Bävern" (4 dec): varm kräm, marinblå, mjuka pastellkort ===== */
+:root{--bg:#F3EDE7;--surface:#FFFDFB;--surface-2:#F5EFE9;--ink:#1C2E40;--muted:#6F7682;--line:#E7DED5;
+  --accent:#1F3A52;--accent-ink:#FFFFFF;--accent-soft:#E3E9F0;--good:#5FA463;--good-soft:#E0E9D1;
+  --sky:#DEE7F2;--lilac:#E7DDF0;--mint:#E0E9D1;--sun:#F7E5CF;--peach:#F9E9DB;
+  --shadow:0 1px 0 rgba(60,40,20,.03),0 8px 22px rgba(110,80,50,.08)}
+html,body{background:var(--bg)}
+.card,.cal,.rbub,.hm .schedcard,.schedcard,.schedcard.plan,.provplan{background:var(--surface)!important;border:0!important;box-shadow:var(--shadow)!important;border-radius:20px!important}
+.bnav{background:var(--surface)!important;box-shadow:0 -4px 18px rgba(110,80,50,.08)!important;border-top:0!important}
+.btn.primary{background:var(--accent)!important;color:#fff!important}
+.btn.ghost,.btn:not(.primary):not(.small){background:var(--peach)}
+.chip[aria-pressed=true],.kidswitch button[aria-pressed=true],.segnav button[aria-pressed=true]{background:var(--accent)!important;color:#fff!important}
+.segnav button,.kidswitch button{background:var(--surface)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--shadow)}
+.pst.now{background:var(--good-soft)!important;color:var(--ink)!important}.pst.now .tm{color:var(--ink)!important}
+.pst.now .pdot{background:var(--good)!important;border-color:var(--good)!important;box-shadow:0 0 0 4px #EEF4E6!important}
+.tpill{background:var(--accent)!important}
+.rnow{--bc:var(--good-soft)!important;--br:var(--good)!important;box-shadow:none!important}
+.bstep{--bc:var(--surface)!important;--br:var(--accent)!important}
+.wgc.sel{box-shadow:0 0 0 3px var(--accent),0 6px 14px rgba(31,58,82,.22)!important}
+.lxit .ck{border-color:var(--good)}.lxit.done .ck{background:var(--good);border-color:var(--good)}
+.mvh h1,.apphead .brand{color:var(--ink)}
+
+.brand::before,.apphead .brand::before,.loginhead .brand::before,.mvh .brand::before{content:""!important;background:url(img/baver-huvud.png) center/contain no-repeat!important;width:38px!important;height:28px!important;border-radius:0!important;vertical-align:-4px!important}
+.apphead,.loginhead,.mvh{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+.mvh::after,.loginhead::after,.apphead::after{display:none!important}
+.apphead .brand,.loginhead .brand,.mvh .brand,.mvh h1,.loginhead h1{color:var(--ink)!important;letter-spacing:.04em}
+.loginhead .lsub{color:var(--muted)!important}
+.hbtn,.apphead .avatarbtn,.mvh .avatarbtn,.apphead .bell2{background:var(--surface)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important}
+.hbtn[aria-current=page]{background:var(--accent)!important;color:#fff!important}
+.apphead .kidswitch button{background:var(--surface)!important;color:var(--ink)!important}.apphead .kidswitch button[aria-pressed=true]{background:var(--accent)!important;color:#fff!important}
+.mvh .datep{background:var(--surface)!important;color:var(--ink)!important}
+.wrow,.wr,.dchips button{background:var(--surface)!important;box-shadow:var(--shadow)!important}.wrow .chev{color:var(--accent)!important}
+.dchips button[aria-pressed=true]{background:var(--accent)!important;color:#fff!important}
+.pst{background:var(--surface-2)!important}.srow2{background:var(--surface-2)}
+.tile,.okid{background:var(--surface)}
+.bnav button,.bnav button:nth-child(n){--tc:var(--accent);--ts:transparent;color:var(--muted)!important;font-weight:700}
+.bnav button svg{background:transparent!important;color:inherit!important;padding:2px!important}
+.bnav button[aria-current=page]{background:transparent!important;color:var(--accent)!important;font-weight:900}
+.bnav button[aria-current=page] svg{background:var(--accent-soft)!important;border-radius:12px!important;padding:4px 12px!important}
+.lhero{position:relative;border-radius:28px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow);background:#E9D9C9}
+.lhero .lbav{display:block;width:100%;height:auto;aspect-ratio:768/558;object-fit:cover}
+.lhero .lcap{padding:16px 18px 12px;background:#F8EFE6;text-align:center}
+.lbrand{display:inline-flex;align-items:center;gap:10px;font-size:34px;font-weight:900;letter-spacing:.06em;color:#1C2E40}.lbrand img{width:52px;height:auto}
+.lhero .lcap p{margin:0;font-weight:700;color:#3B4656;font-size:15px}
+.lwho{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 8px}.lwho h1{margin:0;font-size:26px}
+
+
+/* Coach-bävern och stil per ålder */
+.bavc{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:10px 14px 10px 10px;box-shadow:var(--shadow);margin:6px 0 10px}
+.bavc img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
+.bavc>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.bavc b{font-size:17px;line-height:1.25}.bavc span{font-size:13px;color:var(--muted);font-weight:700}
+.bavbar{display:block;height:7px;border-radius:9px;background:var(--surface-2);overflow:hidden}.bavbar i{display:block;height:100%;background:var(--good);border-radius:9px}
+html.st-small body{font-size:19px}
+html.st-small .bavc img{width:96px;height:96px}html.st-small .bavc b{font-size:20px}
+html.st-small .rball{width:70px;height:70px}html.st-small .rball .ic{width:46px!important;height:46px!important}
+html.st-small .bstep .bl{font-size:13px}html.st-small .bnav button{font-size:14px}html.st-small .bnav button svg{width:30px!important;height:30px!important}
+html.st-mid .bavc{background:linear-gradient(120deg,var(--sun),var(--peach))}
+html.st-mid .rnow{box-shadow:0 6px 16px rgba(110,80,50,.12)}
+html.st-teen body,html.st-par body{font-size:16px}
+html.st-teen .card,html.st-teen .rbub,html.st-teen .schedcard{border-radius:16px!important}
+html.st-teen .rball,html.st-teen .rball.big{background:var(--surface-2)!important;box-shadow:none!important;animation:none!important}
+html.st-teen .ic{filter:saturate(.55)}
+html.st-teen .bavc{background:var(--surface-2);box-shadow:none}html.st-teen .bavc img{width:44px;height:44px;border-radius:12px}html.st-teen .bavc b{font-size:15px}
+html.nobav .brand::before{display:none!important}
+/* ===== Mörkt läge (html.dk): marinblått och mint ===== */
+html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
+  --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
+  --sky:#1C3150;--lilac:#2C2948;--mint:#173A33;--sun:#382F1E;--peach:#24344A;--pa-soft:#3A2622;--pb-soft:#1F3426;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.35)}
+html.dk,html.dk body{background:#0E1824!important;color:var(--ink)}
+html.dk body{background:radial-gradient(120% 50% at 80% 0%,rgba(95,227,194,.08),rgba(95,227,194,0) 60%),linear-gradient(180deg,#132235 0%,#0E1824 60%) fixed!important}
+html.dk #hype .box,html.dk .addbig,html.dk .apphead .brand::before,html.dk .loginhead .brand::before,html.dk .mvh .brand::before,html.dk .apphead .kidswitch button[aria-pressed=true],html.dk .avatarbtn,html.dk .bell2,html.dk .bigfemo,html.dk .bnav,html.dk .br,html.dk .br.perase i,html.dk .calkids button,html.dk .calseg button[aria-pressed=true],html.dk .dchips button,html.dk .dinin,html.dk .dinrow.today,html.dk .dtask,html.dk .dtask.pv,html.dk .famdin div.today,html.dk .hbtn,html.dk .hbtn[aria-current=page],html.dk .kav,html.dk .kcol,html.dk .kct,html.dk .kct.pv,html.dk .loginhead .homepill,html.dk .lxday.today,html.dk .lxit,html.dk .lxit .ck,html.dk .lxplus,html.dk .mcard,html.dk .nstep,html.dk .ppstep,html.dk .pst .pdot,html.dk .qcard,html.dk .rdots i,html.dk .rrow,html.dk .schedcard,html.dk .srow2.next,html.dk .startcard .srow2,html.dk .tcol.today,html.dk .tile,html.dk .tile,html.dk .okid,html.dk .card,html.dk .wdet,html.dk .wdhead,html.dk .wdhead+.wdet,html.dk .wgi,html.dk .wgic .ic,html.dk .wgw,html.dk .wkp button,html.dk .wr,html.dk .wr[aria-expanded=true],html.dk .wrow,html.dk .wrow .ic{background:var(--surface)!important}
+html.dk #hype .plus,html.dk .ava,html.dk .bluepill,html.dk .brow.hot,html.dk .calseg,html.dk .cwd,html.dk .dchips button,html.dk .djob,html.dk .djob.on,html.dk .gnow,html.dk .gpill,html.dk .gpill.p0,html.dk .gpill.p1,html.dk .latebox,html.dk .lhero,html.dk .lhero .lcap,html.dk .lxit.pplug .tg,html.dk .mday.lov,html.dk .needs button[aria-pressed=true],html.dk .pday,html.dk .ppstep i,html.dk .pst,html.dk .pst.now,html.dk .rdots span,html.dk .schedcard .srow.now,html.dk .schoolnudge,html.dk .srow.now,html.dk .srow2,html.dk .startcard,html.dk .tcol,html.dk .tgrid .tday,html.dk .tgrid .tday i,html.dk .dtasks i,html.dk .tgrid .tday i.pv,html.dk .tk,html.dk .tk.lv,html.dk .tk.pv,html.dk .wr{background:var(--surface-2)!important}
+html.dk #hype .plus,html.dk .ach,html.dk .ach b,html.dk .blk,html.dk .bluepill,html.dk .cwd .ics i small,html.dk .djob.on,html.dk .gpill,html.dk .gpill.p0,html.dk .lbrand,html.dk .lhero .lcap p,html.dk .lxit.pplug .tg,html.dk .otile span,html.dk .plusone,html.dk .pph b,html.dk .pph span,html.dk .ppstep i,html.dk .tk span,html.dk .tk.lv,html.dk .wgw.p0,html.dk .wkd .mk.tv,html.dk .wr .tagc.tv,html.dk .wr .tx span{color:var(--ink)!important}
+html.dk .btn.primary,html.dk .hbtn[aria-current=page],html.dk .chip[aria-pressed=true],html.dk .kidswitch button[aria-pressed=true],html.dk .segnav button[aria-pressed=true],html.dk .dchips button[aria-pressed=true],html.dk .apphead .kidswitch button[aria-pressed=true]{background:var(--accent)!important;color:var(--accent-ink)!important}
+html.dk .btn.ghost,html.dk .btn:not(.primary):not(.small){background:var(--surface-2);color:var(--ink)}
+html.dk input,html.dk select,html.dk textarea{background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html.dk .lhero .lcap{background:#1A2638}html.dk .lbrand{color:#E9F0F6}html.dk .lhero .lcap p{color:#B8C4D2}
+html.dk .bnav button[aria-current=page] svg{color:var(--accent)!important}
+html.dk .ic image,html.dk img{filter:none}
+html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,html.dk .mday[aria-pressed=true] .n,html.dk .sch-h .seg2 button[aria-pressed=true]{background:var(--accent)!important;color:var(--accent-ink)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -882,7 +934,7 @@ body{background:radial-gradient(120% 60% at 85% 0%,rgba(255,255,255,.10) 0%,rgba
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.0 · 4 dec";
+const APPVER="App 1.1 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1159,7 +1211,13 @@ function journeySvg(c){
 }
 
 /* ---------- shell ---------- */
-function render(){
+const LOOKS={small:"7–10 år: mer bäver, större bilder",mid:"11–14 år: färgglad, bävern som coach",teen:"15–18 år: stilren och diskret"};
+function applyLook(){const H=document.documentElement,k=ui.role==="child"&&ui.child?kid(ui.child):null;["st-small","st-mid","st-teen","st-par","nobav"].forEach(x=>H.classList.remove(x));
+  if(k){const lk=LOOKS[k.look]?k.look:"mid";H.classList.add("st-"+lk);if(lk==="teen"?!k.bav:k.bav===false)H.classList.add("nobav")}else if(ui.role==="parent")H.classList.add("st-par")}
+const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.","Börja med det lättaste."],dag:["Snyggt jobbat hittills!","Ta en paus och drick vatten.","Du är på gång!"],kvall:["Bra jobbat idag!","Lugn kväll, bra sömn.","Imorgon är en ny chans."]};
+function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
+  return`<div class="bavc"><img src="img/baver-tumme.jpg" alt=""><div><b>${esc(msg)}</b>${all?`<span>${done} av ${all} klara idag</span><i class="bavbar"><i style="width:${Math.round(100*done/Math.max(1,all))}%"></i></i>`:""}</div></div>`}
+function render(){applyLook();
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
@@ -1173,7 +1231,7 @@ function render(){
   if(ui.tab!=="plugga"&&ui.study)ui.study=null;
   const unread=S.notiser.filter(n=>!n.read).length;
   const kidIc=id=>"kid"+(kids().findIndex(x=>x.id===id)%2);
-  let h=!P?"":`<header class="apphead"><div class="toprow"><div class="brand">Rutin</div><div class="row" style="gap:8px">
+  let h=!P?"":`<header class="apphead"><div class="toprow"><div class="brand">RUTIN</div><div class="row" style="gap:8px">
     ${P?`<button class="hbtn" data-a="tab" data-v="prata" aria-label="Prata om" ${ui.tab==="prata"?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></button><button class="hbtn" data-a="tab" data-v="installningar" aria-label="Inställningar" ${ui.tab==="installningar"?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>`:""}${P?`<button class="bell2" data-a="home" aria-label="Notiser, ${unread} olästa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>${unread?`<span class="count">${unread}</span>`:""}</button>`:""}
     <button class="avatarbtn" data-a="logout" aria-label="Byt användare, inloggad som ${esc(P?aname(ui.adult):kname(ui.child))}">${ava(P?ui.adult:ui.child)}</button></div></div>
     ${P&&["hem","plugga","skola","guider"].includes(ui.tab)?`<div class="kidswitch"><button data-a="pick" data-v="" aria-pressed="${!ui.child}">${ic("schema")}Alla</button>${kids().map(k=>`<button data-a="pick" data-v="${esc(k.id)}" aria-pressed="${ui.child===k.id}">${ava(k.id)}${esc(k.name)}</button>`).join("")}</div>`:""}</header>`;
@@ -1199,7 +1257,7 @@ function obCollect(){const o=obInit();
   if(o.step===2){const N=[...document.querySelectorAll(".obkn")],H=[...document.querySelectorAll(".obkh")];o.kids=o.kids.map((k,i)=>({...k,name:N[i]?(N[i].value.trim()||k.name):k.name,adhd:H[i]?H[i].checked:k.adhd}))}
   if(o.step===3)document.querySelectorAll(".obpt").forEach(el=>o.pattern[el.dataset.k]=el.value)}
 function viewSetup(){const o=obInit(),st=o.step,steps=["Välkommen","Vuxna","Barn","Boende","Bjud in"];
-  let h=`<div class="login setup"><div class="loginhead"><div><div class="brand" style="font-size:22px">Rutin</div><h1>${["Kom igång","Vilka vuxna finns?","Vilka barn?","Var bor barnen?","Bjud in"][st]}</h1><p class="lsub">Steg ${st+1} av ${steps.length}</p></div>${ic(["morgon","home0","kid0","vecka","chat"][st])}</div>
+  let h=`<div class="login setup"><div class="loginhead"><div><div class="brand" style="font-size:22px">RUTIN</div><h1>${["Kom igång","Vilka vuxna finns?","Vilka barn?","Var bor barnen?","Bjud in"][st]}</h1><p class="lsub">Steg ${st+1} av ${steps.length}</p></div>${ic(["morgon","home0","kid0","vecka","chat"][st])}</div>
     <div class="obdots">${steps.map((x,i)=>`<span class="${i<st?"done":i===st?"on":""}">${esc(x)}</span>`).join("")}</div>`;
   if(st===0)h+=`<div class="card plan"><p style="margin:0;font-weight:600">Så här sätter du upp familjen. Det tar ett par minuter, och allt går att ändra sedan.</p>
     <ol class="lxsteps"><li>${ic("home0")}<span><b>Vuxna:</b> mamma, pappa och andra som hjälper till</span></li><li>${ic("kid0")}<span><b>Barn:</b> namn och om de behöver extra stöd</span></li><li>${ic("vecka")}<span><b>Boende:</b> vilka dagar barnen bor hos vem</span></li><li>${ic("chat")}<span><b>Bjud in:</b> skicka länken så fyller de i sina scheman och träningar</span></li></ol></div>`;
@@ -1293,7 +1351,7 @@ function viewLogin(){
     <button class="btn ghost" data-a="pincancel">Avbryt</button></div></div>`;
   }
   const w0=whoOn(dkey());
-  return `<div class="login"><div class="loginhead"><div><div class="brand" style="font-size:22px">Rutin</div><h1>Vem är du?</h1><p class="lsub">Tryck på dig själv för att börja.</p><span class="homepill ${pcls(w0.a)}" style="margin-top:6px">${ic(hico(w0.a))}${esc(hosTxt(w0.a))} idag</span></div>${ic("morgon")}</div>
+  return `<div class="login"><div class="lhero"><div class="lcap"><div class="lbrand"><img src="img/baver-huvud.png" alt="">RUTIN</div><p>Din vardag – på ditt sätt</p></div><img class="lbav" src="img/baver-hero.jpg" alt=""></div><div class="lwho"><h1>Vem är du?</h1><span class="homepill ${pcls(w0.a)}">${ic(hico(w0.a))}${esc(hosTxt(w0.a))} idag</span></div>
     <h2 class="lsec">Barn</h2><div class="wholist">${kids().map(k=>`<button class="wrow" data-a="login" data-v="${esc(k.id)}">${ava(k.id)}<span class="wt"><b>${esc(k.name)}</b><small>${esc(hosTxt(w0.a))} idag</small></span><span class="chev">›</span></button>`).join("")}</div>
     <h2 class="lsec">Vuxna</h2><div class="wholist">${allAdults().map(a=>`<button class="wrow" data-a="login" data-v="__adult" data-id="${esc(a.id)}">${ava(a.id)}<span class="wt"><b>${esc(a.name)}</b><small>${esc(a.label||"Vuxen")} · PIN-kod</small></span><span class="chev">›</span></button>`).join("")}</div><button class="linkbtn" data-a="obRestart" style="align-self:center;margin-top:6px">Ny här? Starta kom igång-guiden</button></div>`;
 }
@@ -1467,7 +1525,7 @@ function viewToday(){
   const date=d.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"});
   const hi=hr<10?"God morgon":hr<18?"Hej":"God kväll";
   let s=`<div class="tview hm"><div class="thead"><span class="tdate">${esc(date.charAt(0).toUpperCase()+date.slice(1))}</span><span class="gpill ${pcls(w.a)}">${ic(hico(w.a))}${esc(hosTxt(w.a))} idag</span></div>
-    <h1 class="thello">${me?`${hi}, ${esc(name)}!`:`${esc(name)} idag`}</h1>@@SCHED@@`;
+    <h1 class="thello">${me?`${hi}, ${esc(name)}!`:`${esc(name)} idag`}</h1>${me?bavCard(c,dc,items.length):""}@@SCHED@@`;
   const acts=actsOn(k,c);
   const next=acts.find(a=>toMin(a.time)>nowm&&["skola","traning","aktivitet","hamtning"].includes(atype(a)));
   if(next){const diff=toMin(next.time)-nowm;if(diff<=60)s+=`<div class="bluepill">${CLK}${diff} min tills ${esc(next.title.toLowerCase())} · ${esc(tdot(atime(next)))}</div>`}
@@ -1533,7 +1591,7 @@ function weekList(c){
   const fm=k=>parseK(k).toLocaleDateString("sv-SE",{day:"numeric",month:"short"}).replace(".","");
   const prevA=k=>{const y=parseK(k);y.setDate(y.getDate()-1);return whoOn(dkey(y)).a};
   const title=c?(ui.role==="child"?"Min vecka":esc(kname(c))+"s vecka"):"Familjens vecka";
-  let h=`<div class="mvh ${P?"inpar":""}">${ui.role==="child"?`<div class="brandrow"><div class="brand">Rutin</div><button class="avatarbtn" data-a="logout" aria-label="Byt användare">${ava(c)}</button></div>`:""}
+  let h=`<div class="mvh ${P?"inpar":""}">${ui.role==="child"?`<div class="brandrow"><div class="brand">RUTIN</div><button class="avatarbtn" data-a="logout" aria-label="Byt användare">${ava(c)}</button></div>`:""}
     <h1>${title}${ic("morgon")}</h1>
     <div class="datep"><button data-a="wk" data-v="-1" aria-label="Förra veckan">‹</button><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${esc(fm(wk[0].k))}–${esc(fm(wk[6].k))}<button data-a="wk" data-v="1" aria-label="Nästa vecka">›</button></div></div>
     ${weekGrid(wk,c,"wdaySel",sel)}<p class="small muted" style="margin:2px 0 0;text-align:center">Tryck på en dag för att se den stort</p><div class="wl">`;
@@ -2319,11 +2377,15 @@ function viewSettings(){
     <label for="setPin">Ny PIN-kod (4 siffror)<input type="password" id="setPin" inputmode="numeric" maxlength="4" placeholder="${(adult(ui.adult)||{}).pin?"••••":"Nu: 1234"}"></label><button class="btn primary" data-a="exPin">Spara PIN-kod</button></div><div class="card"><h2>Din bild</h2><div class="item phrow">${ava(ui.adult)}<div class="grow"><div class="t">${esc(atitle(ui.adult))}</div></div>${photoBtn(ui.adult,photos()[ui.adult]?"Byt":"Ladda upp")}</div></div>`;
   const phCard=`<div class="card"><h2>Profilbilder</h2><p class="muted small">Ladda upp ett foto på varje person. Det syns på inloggningen och i appen.</p><div class="list">${[...kids().map(k=>[k.id,k.name,"Barn"]),...allAdults().map(a=>[a.id,a.name,a.label||"Vuxen"])].map(([id,n,l])=>`<div class="item phrow">${ava(id)}<div class="grow"><div class="t">${esc(n)}</div><div class="small muted">${esc(l)}</div></div>${photoBtn(id,photos()[id]?"Byt":"Ladda upp")}${photos()[id]?`<button class="btn small ghost" data-a="phDel" data-v="${esc(id)}">Ta bort</button>`:""}</div>`).join("")}</div></div>`;
   const famCard=HOST()?`<div class="card"><h2>Familj och inbjudningar</h2><p class="muted small">Bjud in vuxna med en kod och koppla barnens telefoner. Här loggar du också ut.</p><button class="btn primary" data-a="hostFam">Öppna ${esc(HOST().familyName()||"familjen")}</button></div>`:"";
-  return famCard+phCard+`<div class="card"><h2>Barn</h2><div class="list">${kids().map((k,i)=>`<div class="item" style="flex-wrap:wrap">
+  const tm=(window.RUTIN_THEME&&RUTIN_THEME.get())||"auto";
+  const themeCard=`<div class="card"><h2>Utseende</h2><p class="muted small">Gäller den här telefonen.</p><div class="chips">${[["light","Ljust"],["dark","Mörkt"],["auto","Följ telefonen"]].map(([v,t])=>`<button class="chip" data-a="theme" data-v="${v}" aria-pressed="${tm===v}">${t}</button>`).join("")}</div></div>`;
+  return famCard+themeCard+phCard+`<div class="card"><h2>Barn</h2><div class="list">${kids().map((k,i)=>`<div class="item" style="flex-wrap:wrap">
       <label for="kn${i}" style="flex:2;min-width:150px">Namn<input type="text" id="kn${i}" data-kid="${esc(k.id)}" class="kn" value="${esc(k.name)}"></label>
       <label for="kp${i}" style="flex:1;min-width:120px">Max speltid (min)<input type="number" id="kp${i}" class="kp" min="0" step="15" value="${Number(k.playLimit)||60}"></label>
       <label style="flex-direction:row;align-items:center;gap:10px;flex-basis:100%"><input type="checkbox" class="kadhd" ${k.adhd?"checked":""} style="width:24px;height:24px"> Extra stöd (ADHD): medicin, korta pluggpass, lugn dag efter dålig sömn</label>
       <label for="kl${i}" style="flex:1;min-width:140px">Lär sig bäst med<select id="kl${i}" class="klearn">${Object.entries(LEARN).map(([v,t])=>`<option value="${v}" ${k.learn===v?"selected":""}>${t}</option>`).join("")}</select></label>
+      <label for="klk${i}" style="flex-basis:100%">Utseende när ${esc(k.name)} är inloggad<select id="klk${i}" class="klook">${Object.entries(LOOKS).map(([v,t])=>`<option value="${v}" ${(k.look||"mid")===v?"selected":""}>${t}</option>`).join("")}</select></label>
+      <label style="flex-direction:row;align-items:center;gap:10px;flex-basis:100%"><input type="checkbox" class="kbav" ${(k.look==="teen"?k.bav:k.bav!==false)?"checked":""} style="width:24px;height:24px"> Visa bävern</label>
       <label for="kf${i}" style="flex:1;min-width:110px">Pluggpass (min)<input type="number" id="kf${i}" class="kfocus" min="5" max="45" step="5" value="${Number(k.focus)||(k.adhd?10:20)}"></label>
       <label for="kg${i}" style="flex:1;min-width:110px">Stjärnmål<input type="number" id="kg${i}" class="kgoal" min="10" step="10" value="${Number(k.goal)||50}"></label>
       <label for="kr${i}" style="flex:2;min-width:160px">Belöning vid målet<input type="text" id="kr${i}" class="kreward" value="${esc(k.reward||"")}" placeholder="T.ex. bio med mamma"></label>
@@ -2379,6 +2441,7 @@ document.addEventListener("click",e=>{
     case"obDelA":obCollect();ui.ob.adults.splice(Number(v),1);render();break;
     case"obAddK":{obCollect();const o=ui.ob;o.kids.push({id:"",name:"",playLimit:60,adhd:false,learn:"visuell",focus:20,goal:50,reward:""});render();break}
     case"obDelK":obCollect();ui.ob.kids.splice(Number(v),1);render();break;
+    case"theme":if(window.RUTIN_THEME)RUTIN_THEME.set(v);render();break;
     case"hostFam":if(HOST())HOST().openFamily();break;
     case"obCopy":{const done=()=>toast("Länken är kopierad");try{navigator.clipboard.writeText(APPLINK).then(done,()=>toast("Håll fingret på länken för att kopiera"))}catch(e){toast("Håll fingret på länken för att kopiera")}break}
     case"obDone":{obCollect();const o=ui.ob;const ids=[];const ad=o.adults.filter(a=>a.name).map(a=>{const id=a.id&&!ids.includes(a.id)?a.id:slug(a.name,ids);ids.push(id);return{...a,id}});
@@ -2617,8 +2680,8 @@ document.addEventListener("click",e=>{
 function collectGuide(){const g=JSON.parse(JSON.stringify(guides().find(x=>x.id===ui.guide)));const t=$("#gTitle");if(t){g.title=t.value.trim()||g.title;g.icon=$("#gIcon").value;
   const icons=[...document.querySelectorAll(".gsi")],txt=[...document.querySelectorAll(".gst")];g.steps=txt.map((el,i)=>[icons[i].value,el.value.trim()||"Steg"])}return g}
 function saveGuide(g,close){const next=guides().map(x=>x.id===g.id?g:x);if(!S.settings.guides)S.settings.guides=next;safe(Store.settings({guides:next})).then(()=>{if(close)toast("Guiden är sparad")});if(mode==="db"){S.settings={...S.settings,guides:next}}if(close)ui.gEdit=null;render()}
-function collectKids(){const q=c=>[...document.querySelectorAll(c)],names=q(".kn"),lims=q(".kp"),ad=q(".kadhd"),le=q(".klearn"),fo=q(".kfocus"),go=q(".kgoal"),re=q(".kreward");
-  if(!names.length)return kids();return names.map((el,i)=>({...kid(el.dataset.kid),id:el.dataset.kid,name:el.value.trim()||kid(el.dataset.kid).name,playLimit:Number(lims[i].value)||60,adhd:ad[i].checked,learn:le[i].value,focus:Number(fo[i].value)||10,goal:Number(go[i].value)||50,reward:re[i].value.trim()}))}
+function collectKids(){const q=c=>[...document.querySelectorAll(c)],names=q(".kn"),lims=q(".kp"),ad=q(".kadhd"),le=q(".klearn"),fo=q(".kfocus"),go=q(".kgoal"),re=q(".kreward"),lk=q(".klook"),bv=q(".kbav");
+  if(!names.length)return kids();return names.map((el,i)=>({...kid(el.dataset.kid),id:el.dataset.kid,name:el.value.trim()||kid(el.dataset.kid).name,playLimit:Number(lims[i].value)||60,adhd:ad[i].checked,learn:le[i].value,focus:Number(fo[i].value)||10,goal:Number(go[i].value)||50,reward:re[i].value.trim(),look:lk[i]?lk[i].value:(kid(el.dataset.kid).look||"mid"),bav:bv[i]?bv[i].checked:kid(el.dataset.kid).bav}))}
 function setRole(r,c,a){ui.role=r;ui.child=c;ui.adult=a||null;ui.tab=null;try{sessionStorage.setItem("rutin-role",JSON.stringify({role:r,child:c,adult:a||null}))}catch(e){}render();window.scrollTo({top:0})}
 setInterval(()=>{if(ui.play&&ui.sub==="spel"){const p=ui.play,left=Math.max(0,Math.ceil((p.end-Date.now())/1000)),t=document.getElementById("playT"),a=document.getElementById("playArc"),lb=document.getElementById("playLbl");if(t)t.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(a){const C=2*Math.PI*84;a.setAttribute("stroke-dashoffset",C*(1-left/(p.min*60)))}if(lb&&left>0)lb.lastChild.textContent=" "+Math.ceil(left/60)+" min kvar av speltiden";if(left===0&&!p.rang){p.rang=true;toast("Speltiden är slut!");render()}}if(!ui.timer)return;const box=document.getElementById("timerBox");if(box)box.innerHTML=timerHtml();if(ui.timer.end<=Date.now()&&!ui.timer.rang){ui.timer.rang=true;toast("Pausdags! "+(ui.timer.move||""))}},1000);
 
