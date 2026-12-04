@@ -1162,7 +1162,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 2.4 · 4 dec";
+const APPVER="App 2.5 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2628,7 +2628,8 @@ function viewSettings(){
       <label for="kp${i}" style="flex:1;min-width:120px">Max speltid (min)<input type="number" id="kp${i}" class="kp" min="0" step="15" value="${Number(k.playLimit)||60}"></label>
       <label style="flex-direction:row;align-items:center;gap:10px;flex-basis:100%"><input type="checkbox" class="kadhd" ${k.adhd?"checked":""} style="width:24px;height:24px"> Extra stöd (ADHD): medicin, korta pluggpass, lugn dag efter dålig sömn</label>
       <label for="kl${i}" style="flex:1;min-width:140px">Lär sig bäst med<select id="kl${i}" class="klearn">${Object.entries(LEARN).map(([v,t])=>`<option value="${v}" ${k.learn===v?"selected":""}>${t}</option>`).join("")}</select></label>
-      <label for="klk${i}" style="flex-basis:100%">Utseende när ${esc(k.name)} är inloggad<select id="klk${i}" class="klook">${Object.entries(LOOKS).map(([v,t])=>`<option value="${v}" ${(k.look||"mid")===v?"selected":""}>${t}</option>`).join("")}</select></label>
+      <label for="kag${i}" style="flex:1;min-width:120px">Ålder<select id="kag${i}" class="kage"><option value="">Välj</option>${Array.from({length:14},(_,j)=>j+5).map(n=>`<option value="${n}" ${Number(k.age)===n?"selected":""}>${n} år</option>`).join("")}</select></label>
+      <label for="klk${i}" style="flex:1;min-width:160px">Utseende när ${esc(k.name)} är inloggad<select id="klk${i}" class="klook">${Object.entries(LOOKS).map(([v,t])=>`<option value="${v}" ${(k.look||"mid")===v?"selected":""}>${t}</option>`).join("")}</select></label>
       <label style="flex-direction:row;align-items:center;gap:10px;flex-basis:100%"><input type="checkbox" class="kbav" ${(k.look==="teen"?k.bav:k.bav!==false)?"checked":""} style="width:24px;height:24px"> Visa bävern</label>
       <label for="kf${i}" style="flex:1;min-width:110px">Pluggpass (min)<input type="number" id="kf${i}" class="kfocus" min="5" max="45" step="5" value="${Number(k.focus)||(k.adhd?10:20)}"></label>
       <label for="kg${i}" style="flex:1;min-width:110px">Stjärnmål<input type="number" id="kg${i}" class="kgoal" min="10" step="10" value="${Number(k.goal)||50}"></label>
@@ -2933,8 +2934,8 @@ document.addEventListener("click",e=>{
 function collectGuide(){const g=JSON.parse(JSON.stringify(guides().find(x=>x.id===ui.guide)));const t=$("#gTitle");if(t){g.title=t.value.trim()||g.title;g.icon=$("#gIcon").value;
   const icons=[...document.querySelectorAll(".gsi")],txt=[...document.querySelectorAll(".gst")];g.steps=txt.map((el,i)=>[icons[i].value,el.value.trim()||"Steg"])}return g}
 function saveGuide(g,close){const next=guides().map(x=>x.id===g.id?g:x);if(!S.settings.guides)S.settings.guides=next;safe(Store.settings({guides:next})).then(()=>{if(close)toast("Guiden är sparad")});if(mode==="db"){S.settings={...S.settings,guides:next}}if(close)ui.gEdit=null;render()}
-function collectKids(){const q=c=>[...document.querySelectorAll(c)],names=q(".kn"),lims=q(".kp"),ad=q(".kadhd"),le=q(".klearn"),fo=q(".kfocus"),go=q(".kgoal"),re=q(".kreward"),lk=q(".klook"),bv=q(".kbav");
-  if(!names.length)return kids();return names.map((el,i)=>({...kid(el.dataset.kid),id:el.dataset.kid,name:el.value.trim()||kid(el.dataset.kid).name,playLimit:Number(lims[i].value)||60,adhd:ad[i].checked,learn:le[i].value,focus:Number(fo[i].value)||10,goal:Number(go[i].value)||50,reward:re[i].value.trim(),look:lk[i]?lk[i].value:(kid(el.dataset.kid).look||"mid"),bav:bv[i]?bv[i].checked:kid(el.dataset.kid).bav}))}
+function collectKids(){const q=c=>[...document.querySelectorAll(c)],names=q(".kn"),lims=q(".kp"),ad=q(".kadhd"),le=q(".klearn"),fo=q(".kfocus"),go=q(".kgoal"),re=q(".kreward"),lk=q(".klook"),bv=q(".kbav"),ag=q(".kage");
+  if(!names.length)return kids();return names.map((el,i)=>({...kid(el.dataset.kid),id:el.dataset.kid,name:el.value.trim()||kid(el.dataset.kid).name,playLimit:Number(lims[i].value)||60,adhd:ad[i].checked,learn:le[i].value,focus:Number(fo[i].value)||10,goal:Number(go[i].value)||50,reward:re[i].value.trim(),...(()=>{const old=kid(el.dataset.kid),age=ag[i]?Number(ag[i].value)||0:old.age||0,byAge=age?(age<=10?"small":age<=14?"mid":"teen"):"",lv=lk[i]?lk[i].value:(old.look||"mid");return{age:age||undefined,look:byAge&&age!==Number(old.age||0)?byAge:lv}})(),bav:bv[i]?bv[i].checked:kid(el.dataset.kid).bav}))}
 function setRole(r,c,a){ui.role=r;ui.child=c;ui.adult=a||null;ui.tab=null;try{sessionStorage.setItem("rutin-role",JSON.stringify({role:r,child:c,adult:a||null}))}catch(e){}render();window.scrollTo({top:0})}
 setInterval(()=>{if(ui.play&&ui.sub==="spel"){const p=ui.play,left=Math.max(0,Math.ceil((p.end-Date.now())/1000)),t=document.getElementById("playT"),a=document.getElementById("playArc"),lb=document.getElementById("playLbl");if(t)t.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(a){const C=2*Math.PI*84;a.setAttribute("stroke-dashoffset",C*(1-left/(p.min*60)))}if(lb&&left>0)lb.lastChild.textContent=" "+Math.ceil(left/60)+" min kvar av speltiden";if(left===0&&!p.rang){p.rang=true;toast("Speltiden är slut!");render()}}if(!ui.timer)return;const box=document.getElementById("timerBox");if(box)box.innerHTML=timerHtml();if(ui.timer.end<=Date.now()&&!ui.timer.rang){ui.timer.rang=true;toast("Pausdags! "+(ui.timer.move||""))}},1000);
 
