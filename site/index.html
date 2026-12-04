@@ -988,6 +988,28 @@ html.st-teen .k2goal{min-height:0}html.st-teen .k2gs{display:none}html.st-teen .
 .k2step.big{min-height:64px;font-size:17px;padding:14px 16px}
 .k2step.big.now{min-height:76px;font-size:19px;box-shadow:0 0 0 2.5px var(--accent),var(--shadow)}
 .k2step.big .li{width:26px;height:26px}.k2step.big.now .li{width:30px;height:30px}.k2step.big.now .k2c{width:30px;height:30px}
+
+/* gladare färger (4 dec) */
+.k2ich{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:#EEF1F6}
+.k2ich .li{width:22px!important;height:22px!important}
+.k2ich.t0,.k2ich.peach,.k2ich.rose{background:#FFE0D4}.k2ich.t0 .li,.k2ich.peach .li,.k2ich.rose .li{color:#E2603F}
+.k2ich.t1,.k2ich.sky{background:#D9ECFF}.k2ich.t1 .li,.k2ich.sky .li{color:#2F78D0}
+.k2ich.t2,.k2ich.mint{background:#DCF3D2}.k2ich.t2 .li,.k2ich.mint .li{color:#3F9A35}
+.k2ich.t3,.k2ich.sun{background:#FFF0BF}.k2ich.t3 .li,.k2ich.sun .li{color:#C48A06}
+.k2ich.t4,.k2ich.lilac,.k2ich.lilac2{background:#ECDFFF}.k2ich.t4 .li,.k2ich.lilac .li,.k2ich.lilac2 .li{color:#7A55D4}
+.k2ich.t5{background:#FFDDEB}.k2ich.t5 .li{color:#D2457C}
+html.dk .k2ich{background:rgba(255,255,255,.08)!important}
+.k2step.sm .k2ich{width:22px;height:22px;border-radius:7px}.k2step.sm .k2ich .li{width:14px!important;height:14px!important}
+.k2step.sm{padding:4px 10px;font-size:13px;border-radius:10px;gap:8px}.k2step.sm .k2c{width:16px;height:16px;border-width:1.5px}.k2step.sm .k2c .li{width:11px;height:11px}
+.k2steps{gap:5px}
+.k2step.big.now{box-shadow:0 0 0 3px #FF8A5B,0 8px 20px rgba(255,138,91,.22)}
+html.dk .k2step.big.now{box-shadow:0 0 0 2.5px var(--accent),var(--shadow)}
+.k2step.big.now .k2c{border-color:#FF8A5B}
+.k2bar i{background:linear-gradient(90deg,#7BC86C,#3FB28A)}
+.k2rh h1{color:var(--ink)}
+.k2foot{background:linear-gradient(120deg,#FFE3C8,#FFD2C2)}
+.k2card.cur{background:linear-gradient(120deg,#DFF1D2,#CFEBD9)}
+.k2goal{background:url(img/landskap.svg) center/cover,#8C9CB4}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -1031,7 +1053,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.3 · 4 dec";
+const APPVER="App 1.4 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
