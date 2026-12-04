@@ -62,6 +62,51 @@ window.__K2 = function (A) {
     if (/buss|promen/.test(t)) return /buss/.test(t) ? "bus" : "shoe";
     return MAP[clay] || "clock";
   };
+  /* ---------- Min bäver: färga keps och tröja ---------- */
+  const BAVC = [["", "Original", "#4E5F73"], ["rosa", "Rosa", "#FF78AA"], ["lila", "Lila", "#8A5CE0"], ["mint", "Mint", "#4FCB9A"], ["himmel", "Himmel", "#4FA8F0"], ["gul", "Gul", "#FFC23C"], ["rod", "Röd", "#E8473C"], ["orange", "Orange", "#FF8A3D"], ["svart", "Svart", "#2B2F38"], ["vit", "Vit", "#F2F2F2"]];
+  const bavCol = id => (BAVC.find(x => x[0] === id) || BAVC[0]);
+  const bavOf = c => (ui.k2bavSet && ui.k2bavSet[c]) || ((S.settings && S.settings.bavStyle) || {})[c] || {};
+  const BCACHE = {}, BWAIT = {}; let BIMG = null;
+  function bavLoad() {
+    if (BIMG) return BIMG;
+    const ld = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+    return (BIMG = Promise.all(["img/baver-tumme.jpg", "img/bav-cap.png", "img/bav-hood.png"].map(ld)));
+  }
+  function bavPaint(cap, hood) {
+    const key = cap + "|" + hood;
+    return bavLoad().then(([b, mc, mh]) => {
+      const W = b.naturalWidth, H = b.naturalHeight, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const x = cv.getContext("2d", { willReadFrequently: true }), rd = im => { x.clearRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
+      const A = rd(mc), B = rd(mh); x.clearRect(0, 0, W, H); x.drawImage(b, 0, 0); const img = x.getImageData(0, 0, W, H), d = img.data;
+      const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+      const tc = cap ? hex(bavCol(cap)[2]) : null, th = hood ? hex(bavCol(hood)[2]) : null;
+      for (let i = 0; i < d.length; i += 4) {
+        for (const [m, t] of [[A, tc], [B, th]]) {
+          if (!t) continue; const a = m[i] / 255; if (!a) continue;
+          const L = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 95, f = Math.pow(L, 0.9), hi = 40 * Math.max(0, L - 1.3);
+          for (let k = 0; k < 3; k++) d[i + k] = d[i + k] * (1 - a) + Math.min(255, t[k] * f + hi) * a;
+        }
+      }
+      x.putImageData(img, 0, 0); return (BCACHE[key] = cv.toDataURL("image/jpeg", 0.9));
+    });
+  }
+  function bavSrc(c, cap, hood) {
+    const st = bavOf(c); cap = cap === undefined ? st.cap || "" : cap; hood = hood === undefined ? st.hood || "" : hood;
+    if (!cap && !hood) return "img/baver-tumme.jpg";
+    const key = cap + "|" + hood; if (BCACHE[key]) return BCACHE[key];
+    if (!BWAIT[key]) BWAIT[key] = bavPaint(cap, hood).then(() => render()).catch(() => {});
+    return "img/baver-tumme.jpg";
+  }
+  function viewBav(c) {
+    const st = bavOf(c), d = ui.k2bav || (ui.k2bav = { cap: st.cap || "", hood: st.hood || "" }), first = !st.set;
+    const sw = part => `<div class="k2sw">${BAVC.map(([id, n, col]) => `<button data-a="k2bavc" data-v="${part}:${id}" aria-pressed="${d[part] === id}" aria-label="${n}" style="--c:${col}"><i></i><small>${n}</small></button>`).join("")}</div>`;
+    return `<div class="k2 k2bav"><div class="k2top"><h1>${first ? "Styla din bäver" : "Min bäver"}</h1></div>
+      <p class="k2bsub">${first ? "Välj färger så att bävern blir din. Du kan ändra när du vill under Mer." : "Byt färg på keps och tröja."}</p>
+      <div class="k2bprev"><img src="${bavSrc(c, d.cap, d.hood)}" alt="Din bäver"></div>
+      <h2 class="k2h2">Keps</h2>${sw("cap")}<h2 class="k2h2">Tröja</h2>${sw("hood")}
+      <div class="k2bbtn"><button class="k2ghost" data-a="k2bavsave" data-v="${first ? "skip" : "back"}">${first ? "Hoppa över" : "Avbryt"}</button><button class="k2main" data-a="k2bavsave">Klar ${li("check")}</button></div></div>`;
+  }
+
   const TONE = { school: "sky", dumbbell: "mint", food: "rose", bowl: "rose", book: "lilac", game: "sun", bed: "lilac2", people: "sun", alarm: "sky", car: "peach", bus: "peach", shoe: "peach" };
   A.li = li;
 
@@ -129,7 +174,7 @@ window.__K2 = function (A) {
     // pepp
     const items = routsFor(c).filter(r => !r.parent), dc = items.filter(r => status(r, l, c)).length;
     const gd = gs.filter(([id]) => md.includes(id)).length;
-    if (!document.documentElement.classList.contains("nobav")) h += `<div class="k2pep"><img src="img/baver-tumme.jpg" alt=""><div><b>${gd >= gs.length ? "Du är grym!" : gd ? "Snyggt, fortsätt så!" : "Ett steg i taget!"}</b><small>${gd} av ${gs.length} mål klara idag</small><i class="k2bar"><i style="width:${Math.round(100 * gd / Math.max(1, gs.length))}%"></i></i></div></div>`;
+    if (!document.documentElement.classList.contains("nobav")) h += `<div class="k2pep"><img src="${bavSrc(c)}" alt=""><div><b>${gd >= gs.length ? "Du är grym!" : gd ? "Snyggt, fortsätt så!" : "Ett steg i taget!"}</b><small>${gd} av ${gs.length} mål klara idag</small><i class="k2bar"><i style="width:${Math.round(100 * gd / Math.max(1, gs.length))}%"></i></i></div></div>`;
     else h += `<div class="k2pep plain">${li("star")}<div><b>${gd} av ${gs.length} mål klara idag</b><i class="k2bar"><i style="width:${Math.round(100 * gd / Math.max(1, gs.length))}%"></i></i></div></div>`;
     h += `<div class="k2quick"><button data-a="sub" data-v="checkin">${li("sparkle")}Checka in<small>${dc} av ${items.length}</small></button><button data-a="sub" data-v="spel">${li("game")}Speltid</button><button data-a="tab" data-v="plugga">${li("book")}Plugga</button></div>`;
     return h + `</div>`;
@@ -151,7 +196,7 @@ window.__K2 = function (A) {
     else if (tgt && tgt.m - nowm <= 120) foot = `<div class="k2foot">${li(st ? "bus" : "clock")}<div><b>${tgt.m - nowm} minuter kvar</b><small>Dags att ${esc(tgt.t)}!</small></div></div>`;
     else if (dn) foot = `<div class="k2foot ok">${li("star")}<div><b>Bra jobbat!</b><small>Ta nästa steg →</small></div></div>`;
     return `<div class="k2 k2rut ${night ? "night" : ""}"><button class="k2back" data-a="k2rut" data-v="" aria-label="Tillbaka">${li("back")}</button>
-      <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara${dn < n ? ` · ca ${g.steps.filter((_, j) => !done.includes(j)).reduce((t, x) => t + est(x), 0)} min kvar` : ""}</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}</div>
+      <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara${dn < n ? ` · ca ${g.steps.filter((_, j) => !done.includes(j)).reduce((t, x) => t + est(x), 0)} min kvar` : ""}</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="${bavSrc(c)}" alt="">`}</div>
       <div class="k2steps">${(() => { const open = g.steps.map((_, j) => j).filter(j => !done.includes(j)), big = open.slice(0, 3); return g.steps.map((s, j) => { const ok = done.includes(j), sz = ok ? "sm" : j === big[0] ? "big now" : big.includes(j) ? "big" : "sm"; return `<button class="k2step ${ok ? "ok" : ""} ${sz}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span><span class="k2ich t${j % 6}">${li(lic(s[0], s[1]))}</span><span class="k2st">${esc(s[1])}</span><small class="k2min">${ok ? "" : "ca " + est(s) + " min"}</small></button>`; }).join(""); })()}</div>
       ${foot}</div>`;
   }
@@ -196,6 +241,7 @@ window.__K2 = function (A) {
     const L = [["tab", "skola", "book", "Läxor och prov"], ["tab", "plugga", "sparkle", "Plugga med coachen"], ["tab", "mat", "food", "Mat och middagar"], ["tab", "schema", "home", "Mina hem"],
       ["tab", "guider", "check", "Rutiner"], ["sub", "spel", "game", "Speltid"], ["sub", "checkin", "star", "Checka in"]];
     return `<div class="k2"><div class="k2top"><h1>Mer</h1></div><div class="k2more">${L.map(([a, v, i, t]) => `<button data-a="${a}" data-v="${v}">${li(i)}<span>${t}</span>${li("chev", "ch")}</button>`).join("")}</div>
+      <div class="k2more"><button data-a="k2bav">${document.documentElement.classList.contains("nobav") ? li("star") : `<img class="k2bavi" src="${bavSrc(c)}" alt="">`}<span>Min bäver</span>${li("chev", "ch")}</button></div>
       <h2 class="k2h2">Utseende</h2><div class="k2seg">${[["light", "Ljust"], ["dark", "Mörkt"], ["auto", "Telefonen"]].map(([v, t]) => `<button data-a="theme" data-v="${v}" aria-pressed="${tm === v}">${t}</button>`).join("")}</div>
       <div class="k2more"><button data-a="logout">${li("people")}<span>Byt användare</span>${li("chev", "ch")}</button></div></div>`;
   }
@@ -251,7 +297,7 @@ window.__K2 = function (A) {
   function viewLxDone(c) {
     const t = S.tasks.find(x => x.id === ui.k2lxDone) || {};
     const g = GOALS.find(x => x[0] === t.goal);
-    return `<div class="k2 k2done"><div class="k2conf">${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}<span class="k2big">${li("check")}</span></div>
+    return `<div class="k2 k2done"><div class="k2conf">${document.documentElement.classList.contains("nobav") ? "" : `<img src="${bavSrc(c)}" alt="">`}<span class="k2big">${li("check")}</span></div>
       <h1>Du är klar!</h1><p>Du har gjort klart ${esc((t.subject ? t.subject + " – " : "") + (t.title || "läxan"))}.</p>
       <div class="k2res">${g ? `<div>${stars(g[2])}<span>Mål: ${g[1]}</span></div>` : ""}<div>${li("bell")}<span>Mamma och pappa har fått en notis</span></div></div>
       <button class="k2main" data-a="k2lxOk">Klart!</button></div>`;
@@ -270,6 +316,13 @@ window.__K2 = function (A) {
   function onAct(a, v, b, c) {
     switch (a) {
       case "k2lxMode": ui.k2lxMode = v; render(); return true;
+      case "k2bav": ui.k2bav = null; ui.k2bavOpen = 1; render(); window.scrollTo({ top: 0 }); return true;
+      case "k2bavc": { const [pt, id] = v.split(":"); ui.k2bav = { ...(ui.k2bav || {}), [pt]: id }; render(); return true; }
+      case "k2bavsave": { const all = { ...((S.settings && S.settings.bavStyle) || {}) };
+        if (v === "back") { ui.k2bav = null; ui.k2bavOpen = 0; render(); return true; }
+        const d = ui.k2bav || {}; all[c] = v === "skip" ? { ...(all[c] || {}), set: 1 } : { cap: d.cap || "", hood: d.hood || "", set: 1 };
+        ui.k2bavSet = { ...(ui.k2bavSet || {}), [c]: all[c] }; safe(Store.settings({ bavStyle: all }));
+        ui.k2bav = null; ui.k2bavOpen = 0; if (v !== "skip") toast("Snygg bäver!"); render(); window.scrollTo({ top: 0 }); return true; }
       case "k2lx": ui.k2lx = v || null; ui.k2lxDone = null; if (v !== "ny") ui.k2draft = null; render(); window.scrollTo({ top: 0 }); return true;
       case "k2dk": keepDraft(); ui.k2draft.kind = v; render(); return true;
       case "k2dg": keepDraft(); ui.k2draft.goal = v; render(); return true;
@@ -300,5 +353,5 @@ window.__K2 = function (A) {
     return false;
   }
 
-  return { viewHome, viewRutin, viewWeek, viewGoals, viewMore, viewLaxor, sheet, onAct, li };
+  return { viewHome, viewRutin, viewWeek, viewGoals, viewMore, viewLaxor, viewBav, needBav: c => ui.k2bavOpen || (!document.documentElement.classList.contains("nobav") && !bavOf(c).set), sheet, onAct, li };
 };

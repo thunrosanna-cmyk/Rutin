@@ -1080,6 +1080,30 @@ html.dk .obr.p4 .obt{background:#355A86}html.dk .obr.p4 .obt .li{color:#CFE3FF}
 html.dk .obch{color:#C4CAD8}
 html.dk .obfoot{display:block;aspect-ratio:1206/110;margin:8px -16px 0;background:url(img/natt-fot.jpg) center bottom/100% auto no-repeat}
 html.dk body:has(.setup),html.dk body:has(.setup) #app{background:#11172B!important}
+/* Min bäver */
+.k2bsub{margin:-4px 2px 10px;color:var(--muted);font-weight:600}
+.k2bprev{display:grid;place-items:center;background:linear-gradient(180deg,#FFF3E6,#F7E6D6);border-radius:26px;padding:14px;margin-bottom:6px}
+.k2bprev img{width:min(62vw,240px);height:auto;border-radius:20px;display:block}
+.k2sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;margin-bottom:6px}
+.k2sw button{border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);padding:2px}
+.k2sw i{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);display:block}
+.k2sw small{font-size:11.5px;font-weight:700}
+.k2sw button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg,#F3EDE7),0 0 0 5.5px var(--accent)}
+.k2sw button[aria-pressed=true] small{color:var(--ink)}
+.k2bbtn{display:flex;gap:10px;margin-top:14px}.k2bbtn .k2main{flex:1.4}
+.k2ghost{flex:1;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:800;min-height:48px}
+.k2bavi{width:30px;height:30px;border-radius:9px;object-fit:cover;object-position:60% 15%}
+html.dk .k2bprev{background:linear-gradient(180deg,#1E2A3C,#16202E)}
+html.dk .k2sw button[aria-pressed=true] i{box-shadow:0 0 0 3px #0E1824,0 0 0 5.5px var(--accent)}
+/* Boende-val */
+.obpts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.obpty{border:1.5px solid var(--line);border-radius:16px;background:var(--surface,#fff);padding:10px 8px;text-align:left;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:3px;min-height:76px}
+.obpty b{font-size:14.5px;line-height:1.15}.obpty small{font-size:11.5px;color:var(--muted);line-height:1.25}
+.obpty[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:rgba(31,58,82,.06)}
+.obinfo{margin:8px 0 0;font-weight:600;font-size:15px;line-height:1.45}
+html.dk .obpty{background:rgba(255,255,255,.04)!important}html.dk .obpty[aria-pressed=true]{background:rgba(95,227,194,.12)!important}
+.setup{overflow-x:hidden}.obhero{margin-left:0!important;margin-right:0!important;border-radius:24px}
+html.dk .obfoot{margin-left:0!important;margin-right:0!important;border-radius:0 0 18px 18px}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -1123,7 +1147,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.9 · 4 dec";
+const APPVER="App 2.1 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1298,6 +1322,7 @@ const atitle=id=>{if(id==="both")return"Båda";if(id==="split")return"Delat";con
 const hico=id=>id==="both"||id==="split"||!id?"schema":"home"+aidx(id);
 const hosTxt=id=>id==="both"?"Hos båda":id==="split"?"Delad dag":id?"Hos "+((adult(id)||{}).label||aname(id)).toLowerCase():"Inte satt";
 const parPill=id=>id?`<span class="par ${pcls(id)}"><i></i>${esc(atitle(id))}</span>`:`<span class="pill neutral">Inte satt</span>`;
+const PTYPES=[["vv","Varannan vecka","En vecka hos var"],["2255","2-2-5-5","Fasta vardagar, helger varannan"],["egen","Ändras ofta","Vi lägger in dagarna själva"]],WDN=["Måndag","Tisdag","Onsdag","Torsdag","Fredag","Lördag","Söndag"];
 const DEFPAT={mon:"alex",tue:"alex",wed:"rosanna",thu:"rosanna",wkEven:"rosanna",wkOdd:"alex"};
 const pat=()=>({...DEFPAT,...(S.settings.pattern||{})});
 /* who the children are with: a period (summer, swap) wins over the regular pattern; weekend = fre-sön, even/odd ISO week */
@@ -1307,7 +1332,10 @@ function whoOn(k){
   const dp=(S.settings.dagplan||{})[k];if(dp&&dp.st==="spikat")return{a:dp.p,per:{kind:[5,6,7].includes(parseK(k).getMonth())?"Sommarlov":"Lov"}};
   const per=pers.find(p=>p.from<=k&&k<=p.to);
   if(per)return{a:per.parent,per};
-  const d=parseK(k).getDay(),P=pat(),m={1:"mon",2:"tue",3:"wed",4:"thu"};
+  const P=pat();
+  if(P.type==="egen")return{a:null};
+  if(P.type==="vv"){const sh=parseK(k);sh.setDate(sh.getDate()-(((Number(P.vvDay)||5)+6)%7));const ev=isoWeek(dkey(sh))%2===0,A2=adults().slice(0,2).map(x=>x.id),o=A2.find(x=>x!==P.vvEven)||P.vvEven;return{a:ev?P.vvEven||A2[0]:o}}
+  const d=parseK(k).getDay(),m={1:"mon",2:"tue",3:"wed",4:"thu"};
   if(m[d])return{a:P[m[d]]};
   return{a:isoWeek(k)%2===0?P.wkEven:P.wkOdd};
 }
@@ -1433,7 +1461,8 @@ function render(){applyLook();
   h+=navHtml;
   if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&ui.tab==="skola"))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
   const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child)}:{};
-  h+=(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
+  const BAV=!P&&ui.child&&((ui.tab==="mer"&&ui.k2bavOpen)||(ui.tab==="idag"&&!ui.sub&&!ui.k2rut&&k2().needBav(ui.child)));
+  h+=BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
   if(!P)h+=k2().sheet();
   h+=`<p class="ver">RUTIN ${APPVER}</p>`;
   app.innerHTML=h;
@@ -1460,8 +1489,12 @@ function viewSetup(){const o=obInit(),st=o.step,steps=["Välkommen","Vuxna","Bar
     <div class="chips">${["Bonusmamma","Bonuspappa","Mormor","Morfar","Farmor","Farfar"].map(x=>`<button class="chip" data-a="obAddA" data-v="${x}">+ ${x}</button>`).join("")}</div></div>`;
   if(st===2)h+=`<div class="card plan"><div class="list">${o.kids.map((k,i)=>`<div class="item obrow" style="flex-wrap:wrap"><span class="obn">${i+1}</span><input class="obkn" aria-label="Barnets namn" value="${esc(k.name||"")}" placeholder="Namn" style="flex:1"><label class="obchk"><input type="checkbox" class="obkh" ${k.adhd?"checked":""}> Extra stöd (ADHD)</label>${o.kids.length>1?`<button class="x" data-a="obDelK" data-v="${i}" aria-label="Ta bort">×</button>`:""}</div>`).join("")}</div>
     <button class="btn small" data-a="obAddK">+ Lägg till barn</button></div>`;
-  if(st===3){const P2=o.adults.slice(0,2);h+=`<div class="card plan"><p class="muted small" style="margin:0">En vanlig vecka. Sommar, lov och byten lägger ni in sedan under Veckan.</p>
-    ${[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label class="obsel">${l}<select class="obpt" data-k="${k}">${P2.map(a=>`<option value="${esc(a.id)}" ${o.pattern[k]===a.id?"selected":""}>${esc((a.label?a.label+" ":"")+a.name)}</option>`).join("")}</select></label>`).join("")}</div>`}
+  if(st===3){const P2=o.adults.slice(0,2),ty=o.pattern.type||"2255",opt=k=>P2.map(a=>`<option value="${esc(a.id)}" ${o.pattern[k]===a.id?"selected":""}>${esc((a.label?a.label+" ":"")+a.name)}</option>`).join("");
+    h+=`<div class="card plan"><p class="muted small" style="margin:0">Hur brukar ni dela veckorna? Lov, sommar och byten lägger ni in sedan under Schema.</p>
+    <div class="obpts">${PTYPES.map(([v,t,d2])=>`<button class="obpty" data-a="obPt" data-v="${v}" aria-pressed="${ty===v}"><b>${t}</b><small>${d2}</small></button>`).join("")}</div>
+    ${ty==="vv"?`<label class="obsel">Jämna veckor hos<select class="obpt" data-k="vvEven">${opt("vvEven")}</select></label><label class="obsel">Byte på<select class="obpt" data-k="vvDay">${WDN.map((n,i)=>`<option value="${i+1}" ${String(o.pattern.vvDay||5)===String(i+1)?"selected":""}>${n}</option>`).join("")}</select></label>`
+    :ty==="egen"?`<p class="obinfo">Inga fasta dagar. Ni lägger in dagarna i Schema när ni bestämt dem, till exempel 7 eller 10 dagar i taget. Det går att ändra när som helst.</p>`
+    :[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label class="obsel">${l}<select class="obpt" data-k="${k}">${opt(k)}</select></label>`).join("")}</div>`}
   if(st===4)h+=HOST()?`<div class="card plan"><p style="margin:0;font-weight:700">Så bjuder du in ${esc(o.adults.slice(1).map(a=>a.name).join(", ")||"de andra")}:</p>
     <ol class="lxsteps"><li><span class="k2ich t1">${L("bell")}</span><span><b>1.</b> Tryck på <b>Bjud in</b> nedan och skapa en kod för varje vuxen och för barnens telefoner.</span></li><li><span class="k2ich t2">${L("people")}</span><span><b>2.</b> Skicka koden i ett sms. Vuxna skapar ett konto och skriver koden. Barnen trycker <b>Är du barn?</b> och skriver sin kod, de behöver inget konto.</span></li><li><span class="k2ich t3">${L("cal")}</span><span><b>3.</b> Alla lägger RUTIN på hemskärmen och fyller i skolschema, träningar, läxor och prov.</span></li></ol>
     <button class="btn primary" data-a="hostFam">Bjud in</button>
@@ -2595,8 +2628,12 @@ function viewSettings(){
     <div class="row"><label for="exLabel" style="flex:1;min-width:120px">Roll<input type="text" id="exLabel" value="${esc(ui.exRole||"")}" placeholder="T.ex. Mormor"></label><label for="exName" style="flex:1;min-width:120px">Namn<input type="text" id="exName" placeholder="T.ex. Lena"></label></div>
     <button class="btn" data-a="exAdd">Lägg till vuxen</button>
     <p class="small muted">Appen är privat. Personen behöver också en inbjudningskod under Familj och inbjudningar.</p></div>
-  <div class="card"><h2>Vanligt veckoschema</h2><p class="muted">Vem barnen är hos en vanlig vecka. Helgen räknas fredag till söndag. Sommar och byten lägger du in som perioder under Schema.</p>
-    <div class="row">${[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label for="pt_${k}" style="flex:1;min-width:140px">${l}<select id="pt_${k}" class="pt" data-k="${k}">${adults().map(a=>`<option value="${esc(a.id)}" ${pat()[k]===a.id?"selected":""}>${esc(atitle(a.id))}</option>`).join("")}</select></label>`).join("")}</div></div>
+  <div class="card"><h2>Vanligt veckoschema</h2><p class="muted">Hur ni brukar dela veckorna. Lov, sommar och byten lägger du in under Schema.</p>
+    <div class="obpts">${PTYPES.map(([v,t,d2])=>`<button class="obpty" data-a="setPt" data-v="${v}" aria-pressed="${(pat().type||"2255")===v}"><b>${t}</b><small>${d2}</small></button>`).join("")}</div>
+    <input type="hidden" class="pt" data-k="type" value="${esc(pat().type||"2255")}">
+    ${pat().type==="vv"?`<div class="row"><label style="flex:1;min-width:140px">Jämna veckor hos<select class="pt" data-k="vvEven">${adults().map(a=>`<option value="${esc(a.id)}" ${pat().vvEven===a.id?"selected":""}>${esc(atitle(a.id))}</option>`).join("")}</select></label><label style="flex:1;min-width:140px">Byte på<select class="pt" data-k="vvDay">${WDN.map((n,i)=>`<option value="${i+1}" ${String(pat().vvDay||5)===String(i+1)?"selected":""}>${n}</option>`).join("")}</select></label></div>`
+    :pat().type==="egen"?`<p class="small muted" style="margin:0">Inga fasta dagar. Lägg in dagarna i Schema, till exempel 7 eller 10 dagar i taget.</p>`
+    :`<div class="row">${[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label for="pt_${k}" style="flex:1;min-width:140px">${l}<select id="pt_${k}" class="pt" data-k="${k}">${adults().map(a=>`<option value="${esc(a.id)}" ${pat()[k]===a.id?"selected":""}>${esc(atitle(a.id))}</option>`).join("")}</select></label>`).join("")}</div>`}</div>
   <div class="card"><h2>Övrigt</h2>
     <label for="setPass">Gräns för godkänt i pluggquiz (procent rätt)<input type="number" id="setPass" min="50" max="100" step="5" value="${passPct()}"></label>
     <label for="setPin">Ny PIN-kod för ${esc(atitle(ui.adult))} (4 siffror)<input type="password" id="setPin" inputmode="numeric" maxlength="4" placeholder="${(adult(ui.adult)||{}).pin?"••••":"Nu: 1234"}"></label>
@@ -2630,6 +2667,8 @@ document.addEventListener("click",e=>{
       safe(Store.settings({extraAdults:extras().map(a=>a.id===ui.adult?{...a,pin}:a)}));toast("PIN-koden är sparad");render();break}
     case"phDel":{const ph={...photos()};delete ph[v];safe(Store.settings({photos:ph}));render();break}
     case"obNext":obCollect();ui.ob.step=Math.min(4,ui.ob.step+1);render();window.scrollTo({top:0});break;
+    case"obPt":obCollect();ui.ob.pattern={...ui.ob.pattern,type:v};render();break;
+    case"setPt":safe(Store.settings({pattern:{...pat(),type:v}}));break;
     case"obGo":obCollect();ui.ob.step=+v;render();window.scrollTo({top:0});break;
     case"obBack":obCollect();ui.ob.step=Math.max(0,ui.ob.step-1);render();window.scrollTo({top:0});break;
     case"obSkip":ui.obSkip=true;ui.obForce=false;render();break;
@@ -2643,7 +2682,7 @@ document.addEventListener("click",e=>{
     case"obDone":{obCollect();const o=ui.ob;const ids=[];const ad=o.adults.filter(a=>a.name).map(a=>{const id=a.id&&!ids.includes(a.id)?a.id:slug(a.name,ids);ids.push(id);return{...a,id}});
       const kidIds=[];const ch=o.kids.filter(k=>k.name).map(k=>{const id=k.id||slug(k.name,kidIds.concat(kids().map(x=>x.id)));kidIds.push(id);return{...k,id}});
       if(ad.length<2||!ch.length){toast("Fyll i två vuxna och minst ett barn.");return}
-      const P2=ad.slice(0,2).map(a=>a.id),pattern={...o.pattern};Object.keys(pattern).forEach(k=>{if(!P2.includes(pattern[k]))pattern[k]=P2[0]});
+      const P2=ad.slice(0,2).map(a=>a.id),pattern={...o.pattern};["mon","tue","wed","thu","wkEven","wkOdd","vvEven"].forEach(k=>{if(!P2.includes(pattern[k]))pattern[k]=P2[0]});
       safe(Store.settings({adults:ad.slice(0,2),extraAdults:ad.slice(2),children:ch,pattern,setupDone:true}));ui.ob=null;ui.obForce=false;ui.obSkip=true;celebrate("Familjen är klar!","Nu kan alla logga in och fylla i sina scheman.",0);render();break}
     case"obRestart":ui.ob=null;ui.obForce=true;ui.obSkip=false;ui.role=null;ui.adult=null;ui.child=null;try{sessionStorage.clear()}catch(e){}render();window.scrollTo({top:0});break;
     case"hideStart":safe(Store.settings({hideStart:true}));render();break;
@@ -2868,7 +2907,7 @@ document.addEventListener("click",e=>{
       ui.confirmDel=null;safe(Store.settings({children:collectKids().filter(k=>k.id!==id)}));break}
     case"saveSettings":{const pin=$("#setPin").value.trim();if(pin&&!/^\d{4}$/.test(pin)){toast("PIN-koden ska vara 4 siffror.");return}
       const ad=adults().map(a=>{const el=document.querySelector(`.an[data-adult="${a.id}"]`);const i=[...document.querySelectorAll(".an")].indexOf(el);const lab=document.querySelectorAll(".al")[i];return{...a,name:(el&&el.value.trim())||a.name,label:lab?lab.value.trim():a.label||"",...(pin&&a.id===ui.adult?{pin}:{})}});
-      const pattern={};document.querySelectorAll(".pt").forEach(el=>pattern[el.dataset.k]=el.value);
+      const pattern={...pat()};document.querySelectorAll(".pt").forEach(el=>pattern[el.dataset.k]=el.value);
       const d={children:collectKids(),adults:ad,pattern,passPct:Math.min(100,Math.max(50,Number($("#setPass").value)||80))};
       safe(Store.settings(d)).then(()=>toast("Sparat!"));break}
   }
