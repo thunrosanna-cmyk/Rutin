@@ -1162,14 +1162,14 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 2.5 · 4 dec";
+const APPVER="App 2.6 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
 let mode="loading", db=null, sample=null, tts=null, loaded=false, storeError="";
 const ui={aType:"traning",aWds:[],wday:null,role:null,child:null,adult:null,schOff:0,actKind:"weekly",pinFor:null,tab:null,pin:"",pinErr:false,pinMode:false,taskKind:"läxa",weekOff:0,
   study:null,aiBusy:false,aiErr:"",prefill:null,timer:null,showDone:false,open:{},confirmDel:null};
-try{const r=JSON.parse(sessionStorage.getItem("rutin-role")||"null");if(r){ui.role=r.role;ui.child=r.child;ui.adult=r.adult||null}}catch(e){}
+try{const r=JSON.parse(localStorage.getItem("rutin-role")||sessionStorage.getItem("rutin-role")||"null");if(r){ui.role=r.role;ui.child=r.child;ui.adult=r.adult||null}}catch(e){}
 
 const MOODS=[{v:1,l:"Jättedåligt"},{v:2,l:"Dåligt"},{v:3,l:"Okej"},{v:4,l:"Bra"},{v:5,l:"Jättebra"}];
 const TAGS=["Pigg","Trött","Glad","Fokuserad","Stressad","Orolig","Arg","Ledsen","Rastlös","Stolt"];
@@ -1449,7 +1449,7 @@ function applyLook(){const H=document.documentElement,k=ui.role==="child"&&ui.ch
 const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.","Börja med det lättaste."],dag:["Snyggt jobbat hittills!","Ta en paus och drick vatten.","Du är på gång!"],kvall:["Bra jobbat idag!","Lugn kväll, bra sömn.","Imorgon är en ny chans."]};
 function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
   return`<div class="bavc"><img src="img/baver-tumme.jpg" alt=""><div><b>${esc(msg)}</b>${all?`<span>${done} av ${all} klara idag</span><i class="bavbar"><i style="width:${Math.round(100*done/Math.max(1,all))}%"></i></i>`:""}</div></div>`}
-function render(){applyLook();
+function render(){if(loaded&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
@@ -2673,7 +2673,7 @@ document.addEventListener("click",e=>{
     case"pinback":ui.pin=ui.pin.slice(0,-1);render();break;
     case"pinclear":ui.pin="";render();break;
     case"pincancel":ui.pinMode=false;render();break;
-    case"logout":ui.role=null;ui.child=null;ui.adult=null;ui.study=null;ui.tab=null;try{sessionStorage.removeItem("rutin-role")}catch(e){}render();break;
+    case"logout":ui.role=null;ui.child=null;ui.adult=null;ui.study=null;ui.tab=null;try{sessionStorage.removeItem("rutin-role");localStorage.removeItem("rutin-role")}catch(e){}render();break;
     case"home":ui.child=null;ui.tab="hem";ui.study=null;render();break;
     case"canIt":{const s=S.study.find(x=>x.id===id);if(!s)return;safe(Store.update("study",id,{kan:Date.now()}));notify(s.child,"kan",`${kname(s.child)} säger att hen kan "${s.title}" nu! Förhör gärna eller kör quizet tillsammans.`);celebrate("Grymt!","Mamma eller pappa har fått en notis om att du kan det.",3);render();break}
     case"exRole":ui.exRole=ui.exRole===v?null:v;render();break;
@@ -2703,7 +2703,7 @@ document.addEventListener("click",e=>{
       if(ad.length<2||!ch.length){toast("Fyll i två vuxna och minst ett barn.");return}
       const P2=ad.slice(0,2).map(a=>a.id),pattern={...o.pattern};["mon","tue","wed","thu","wkEven","wkOdd","vvEven"].forEach(k=>{if(!P2.includes(pattern[k]))pattern[k]=P2[0]});
       safe(Store.settings({adults:ad.slice(0,2),extraAdults:ad.slice(2),children:ch,pattern,setupDone:true,...(o.fam?{familyName:o.fam}:{})}));ui.ob=null;ui.obForce=false;ui.obSkip=true;celebrate("Familjen är klar!","Nu kan alla logga in och fylla i sina scheman.",0);render();break}
-    case"obRestart":ui.ob=null;ui.obForce=true;ui.obSkip=false;ui.role=null;ui.adult=null;ui.child=null;try{sessionStorage.clear()}catch(e){}render();window.scrollTo({top:0});break;
+    case"obRestart":ui.ob=null;ui.obForce=true;ui.obSkip=false;ui.role=null;ui.adult=null;ui.child=null;try{sessionStorage.clear();localStorage.removeItem("rutin-role")}catch(e){}render();window.scrollTo({top:0});break;
     case"hideStart":safe(Store.settings({hideStart:true}));render();break;
     case"goSchool":ui.child=v;ui.tab="skola";render();window.scrollTo({top:0});break;
     case"lxWk":ui.lxOff=v==="0"?0:(ui.lxOff||0)+Number(v);render();break;
@@ -2936,7 +2936,7 @@ function collectGuide(){const g=JSON.parse(JSON.stringify(guides().find(x=>x.id=
 function saveGuide(g,close){const next=guides().map(x=>x.id===g.id?g:x);if(!S.settings.guides)S.settings.guides=next;safe(Store.settings({guides:next})).then(()=>{if(close)toast("Guiden är sparad")});if(mode==="db"){S.settings={...S.settings,guides:next}}if(close)ui.gEdit=null;render()}
 function collectKids(){const q=c=>[...document.querySelectorAll(c)],names=q(".kn"),lims=q(".kp"),ad=q(".kadhd"),le=q(".klearn"),fo=q(".kfocus"),go=q(".kgoal"),re=q(".kreward"),lk=q(".klook"),bv=q(".kbav"),ag=q(".kage");
   if(!names.length)return kids();return names.map((el,i)=>({...kid(el.dataset.kid),id:el.dataset.kid,name:el.value.trim()||kid(el.dataset.kid).name,playLimit:Number(lims[i].value)||60,adhd:ad[i].checked,learn:le[i].value,focus:Number(fo[i].value)||10,goal:Number(go[i].value)||50,reward:re[i].value.trim(),...(()=>{const old=kid(el.dataset.kid),age=ag[i]?Number(ag[i].value)||0:old.age||0,byAge=age?(age<=10?"small":age<=14?"mid":"teen"):"",lv=lk[i]?lk[i].value:(old.look||"mid");return{age:age||undefined,look:byAge&&age!==Number(old.age||0)?byAge:lv}})(),bav:bv[i]?bv[i].checked:kid(el.dataset.kid).bav}))}
-function setRole(r,c,a){ui.role=r;ui.child=c;ui.adult=a||null;ui.tab=null;try{sessionStorage.setItem("rutin-role",JSON.stringify({role:r,child:c,adult:a||null}))}catch(e){}render();window.scrollTo({top:0})}
+function setRole(r,c,a){ui.role=r;ui.child=c;ui.adult=a||null;ui.tab=null;try{localStorage.setItem("rutin-role",JSON.stringify({role:r,child:c,adult:a||null}))}catch(e){}render();window.scrollTo({top:0})}
 setInterval(()=>{if(ui.play&&ui.sub==="spel"){const p=ui.play,left=Math.max(0,Math.ceil((p.end-Date.now())/1000)),t=document.getElementById("playT"),a=document.getElementById("playArc"),lb=document.getElementById("playLbl");if(t)t.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(a){const C=2*Math.PI*84;a.setAttribute("stroke-dashoffset",C*(1-left/(p.min*60)))}if(lb&&left>0)lb.lastChild.textContent=" "+Math.ceil(left/60)+" min kvar av speltiden";if(left===0&&!p.rang){p.rang=true;toast("Speltiden är slut!");render()}}if(!ui.timer)return;const box=document.getElementById("timerBox");if(box)box.innerHTML=timerHtml();if(ui.timer.end<=Date.now()&&!ui.timer.rang){ui.timer.rang=true;toast("Pausdags! "+(ui.timer.move||""))}},1000);
 
 function confetti(){
