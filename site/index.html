@@ -1138,6 +1138,8 @@ html.dk .obph{background:rgba(255,255,255,.06)!important;border-color:rgba(255,2
 html.dk .swel{background:linear-gradient(160deg,#1F2B3D,#18222F)!important}html.dk .swel-h b{color:#F1F3F8}html.dk .swel-h p,html.dk .swel-n{color:#B8C4D2}
 html.dk .swel-r{background:rgba(255,255,255,.06)!important;color:#E9F0F6}html.dk .swel-r small{color:#B8C4D2}html.dk .swel-r.done{background:rgba(255,255,255,.03)!important}
 html.dk .swel-num{background:rgba(255,255,255,.1);color:#E9F0F6}html.dk .swel-r.next .swel-go{background:#5FE3C2;color:#0E1824}html.dk .swel-go{color:#E9F0F6}
+.apphead .brand::before{content:none!important;display:none!important}
+.apphead .brand{font-size:22px!important;line-height:1.05}.apphead .brand .famn{font-size:12.5px;margin-top:1px}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -1181,7 +1183,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 2.8 · 4 dec";
+const APPVER="App 2.9 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1482,7 +1484,7 @@ function render(){if(loaded&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults
   if(ui.tab!=="plugga"&&ui.study)ui.study=null;
   const unread=S.notiser.filter(n=>!n.read).length;
   const kidIc=id=>"kid"+(kids().findIndex(x=>x.id===id)%2);
-  let h=!P?"":`<header class="apphead"><div class="toprow"><div class="brand">RUTIN${S.settings.familyName?`<small class="famn">${esc(S.settings.familyName)}</small>`:""}</div><div class="row" style="gap:8px">
+  let h=!P?"":`<header class="apphead"><div class="toprow"><div class="brand">RUTIN${S.settings.familyName?`<small class="famn">för ${/^familjen\s/i.test(S.settings.familyName)?"f"+esc(S.settings.familyName).slice(1):"familjen "+esc(S.settings.familyName)}</small>`:""}</div><div class="row" style="gap:8px">
     ${P?`<button class="hbtn" data-a="tab" data-v="prata" aria-label="Prata om" ${ui.tab==="prata"?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></button><button class="hbtn" data-a="tab" data-v="installningar" aria-label="Inställningar" ${ui.tab==="installningar"?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>`:""}${P?`<button class="bell2" data-a="home" aria-label="Notiser, ${unread} olästa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>${unread?`<span class="count">${unread}</span>`:""}</button>`:""}
     <button class="avatarbtn" data-a="logout" aria-label="Byt användare, inloggad som ${esc(P?aname(ui.adult):kname(ui.child))}">${ava(P?ui.adult:ui.child)}</button></div></div>
     ${P&&["hem","plugga","skola","guider"].includes(ui.tab)?`<div class="kidswitch"><button data-a="pick" data-v="" aria-pressed="${!ui.child}">${ic("schema")}Alla</button>${kids().map(k=>`<button data-a="pick" data-v="${esc(k.id)}" aria-pressed="${ui.child===k.id}">${ava(k.id)}${esc(k.name)}</button>`).join("")}</div>`:""}</header>`;
