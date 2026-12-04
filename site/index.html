@@ -1191,6 +1191,13 @@ html.dk .swel-r{background:rgba(255,255,255,.12)!important}html.dk .swel-r.done{
 html.dk .swel-r.next{background:rgba(255,255,255,.16)!important}
 html.dk .swel-bar{background:rgba(255,255,255,.15)!important}html.dk .swel-bar i{background:#5FE3C2}
 html.dk .aibtn{background:linear-gradient(150deg,#26364D,#2C2E4E)!important;color:#E9F0F6!important}html.dk .aibtn b{color:#E9F0F6!important}html.dk .aibtn small{color:#B8C4D2!important}
+.inkpay{gap:6px;flex-wrap:wrap}.inkpay input{flex:1 1 90px;min-width:90px;max-width:140px}.inkpay .btn{white-space:nowrap}
+.inksum{margin-top:14px;padding:12px;border-radius:14px;background:rgba(27,46,74,.05);display:flex;flex-direction:column;gap:10px}
+.inksum .seg{margin:0}.inksum .seg button{padding:6px 10px;font-size:13px;white-space:nowrap}
+.inkbar span{font-weight:600}.inktrack{height:8px;border-radius:6px;background:rgba(27,46,74,.1);margin:5px 0 3px;overflow:hidden}.inktrack i{display:block;height:100%;border-radius:6px;background:#1B2E4A}
+.inktot{border-top:1px solid rgba(27,46,74,.12);padding-top:8px}.inkdiff{margin:0;font-size:14px}
+html.dk .inksum{background:rgba(255,255,255,.06)}html.dk .inktrack{background:rgba(255,255,255,.12)}html.dk .inktot{border-color:rgba(255,255,255,.14)}
+.inktrack i.p0{background:var(--pa)}.inktrack i.p1{background:var(--pb)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1217,7 +1224,7 @@ html.dk .aibtn{background:linear-gradient(150deg,#26364D,#2C2E4E)!important;colo
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 3.2 · 4 dec";
+const APPVER="App 3.3 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1655,12 +1662,21 @@ function inkCard(){const me=ui.adult,A=adults(),open=S.inkop.filter(x=>x.status!
   const kr=n=>n?Number(n).toLocaleString("sv-SE")+" kr":"";
   return `<div class="card plan"><h2>${ic("bag")}Inköp som behövs</h2><p class="muted small" style="margin:0">Till exempel ny vinterjacka. Bestäm vem som köper. När den är köpt läggs den in under Pengar så att ni delar på kostnaden.</p>
     <div class="list">${open.length?open.map(x=>`<div class="item"><div class="grow"><div class="t">${esc(x.item)}${x.price?` · ${esc(kr(x.price))}`:""}</div><div class="row small">${x.child?`<span class="pill neutral">${esc(kname(x.child))}</span>`:""}${x.who?`<span class="pill ${pcls(x.who)}">${esc(plab(x.who))} köper</span>`:`<span class="pill warn">Ingen har tagit den</span>`}<span class="muted">${esc(aname(x.by))}</span></div>
-      <div class="row" style="margin-top:4px">${x.who!==me?`<button class="btn small" data-a="inkTake" data-id="${esc(x.id)}">Jag köper</button>`:""}${x.who===me?`<button class="btn small primary" data-a="inkDone" data-id="${esc(x.id)}">Köpt ✓</button>`:""}</div></div><button class="x" data-a="del" data-c="inkop" data-id="${esc(x.id)}" aria-label="Ta bort">×</button></div>`).join(""):`<div class="empty">Inget behöver köpas just nu.</div>`}</div>
+      <div class="row inkpay" style="margin-top:6px">${x.who&&x.who!==me?"":`<input type="number" inputmode="decimal" id="inkPaid-${esc(x.id)}" value="${esc(x.price||"")}" placeholder="kr" aria-label="Hur mycket betalade du?"><button class="btn small primary" data-a="inkDone" data-id="${esc(x.id)}">Jag har köpt ✓</button>`}${x.who!==me?`<button class="btn small" data-a="inkTake" data-id="${esc(x.id)}">Jag köper</button>`:""}</div></div><button class="x" data-a="del" data-c="inkop" data-id="${esc(x.id)}" aria-label="Ta bort">×</button></div>`).join(""):`<div class="empty">Inget behöver köpas just nu.</div>`}</div>
     <div class="row"><input type="text" id="inkItem" value="${esc((ui.inkDraft||{}).item||"")}" placeholder="Vad behövs? T.ex. ny vinterjacka" style="flex:2;min-width:160px"><input type="number" id="inkPrice" value="${esc((ui.inkDraft||{}).price||"")}" placeholder="Pris, kr" style="flex:1;min-width:90px"></div>
     <div class="chips">${kids().map(k=>`<button class="chip" data-a="inkKid" data-v="${esc(k.id)}" aria-pressed="${ui.inkKid===k.id}">${esc(k.name)}</button>`).join("")}</div>
     <div class="seg">${A.map(a=>`<button data-a="inkWho" data-v="${esc(a.id)}" aria-pressed="${ui.inkWho===a.id}">${esc(plab(a.id))} köper</button>`).join("")}<button data-a="inkWho" data-v="" aria-pressed="${!ui.inkWho}">Bestäm sen</button></div>
     <button class="btn primary" data-a="inkAdd">Lägg till</button>
-    ${done.length?`<div class="grp">Köpt</div><div class="list">${done.map(x=>`<div class="item done"><div class="grow"><div class="t" style="font-size:15px">✓ ${esc(x.item)}${x.price?` · ${esc(kr(x.price))}`:""}</div><div class="small muted">${esc(aname(x.who))} köpte</div></div></div>`).join("")}</div>`:""}</div>`}
+    ${done.length?`<div class="grp">Köpt</div><div class="list">${done.map(x=>`<div class="item done"><div class="grow"><div class="t" style="font-size:15px">✓ ${esc(x.item)}${inkAmt(x)?` · ${esc(kr(inkAmt(x)))}`:""}</div><div class="small muted">${esc(aname(x.who))} köpte${x.child?" · "+esc(kname(x.child)):""}${x.doneTs?" · "+new Date(x.doneTs).toLocaleDateString("sv-SE",{day:"numeric",month:"short"}):""}</div></div></div>`).join("")}</div>`:""}${inkSum()}</div>`}
+const inkAmt=x=>Number(x.paid!=null?x.paid:x.price)||0;
+function inkSum(){const all=S.inkop.filter(x=>x.status==="done");if(!all.length)return"";const A=adults(),now=new Date(),mk=d=>{const t=new Date(d);return t.getFullYear()+"-"+t.getMonth()};
+  const per=ui.inkPer||"man",list=per==="man"?all.filter(x=>x.doneTs&&mk(x.doneTs)===mk(now)):all;
+  const kr=n=>Math.round(n).toLocaleString("sv-SE")+" kr";const sums=A.map(a=>{const xs=list.filter(x=>x.who===a.id);return{a,n:xs.length,sum:xs.reduce((t,x)=>t+inkAmt(x),0)}});
+  const tot=sums.reduce((t,r)=>t+r.sum,0),max=Math.max(1,...sums.map(r=>r.sum));let diff="";
+  if(sums.length===2&&tot){const [a,b]=sums,d=Math.abs(a.sum-b.sum);diff=d<1?`<p class="inkdiff">Ni har köpt för lika mycket 👌</p>`:`<p class="inkdiff">${esc(aname((a.sum>b.sum?a:b).a.id))} har köpt för <b>${kr(d)}</b> mer. Jämnt blir det om ${esc(aname((a.sum>b.sum?b:a).a.id))} betalar ${kr(d/2)}.</p>`}
+  const kidsum=kids().map(k=>({k,sum:list.filter(x=>x.child===k.id).reduce((t,x)=>t+inkAmt(x),0)})).filter(r=>r.sum);
+  return `<div class="inksum"><div class="row between"><div class="grp" style="margin:0">Sammanställning</div><div class="seg small">${[["man","Denna månad"],["allt","Totalt"]].map(([v,l])=>`<button data-a="inkPer" data-v="${v}" aria-pressed="${per===v}">${l}</button>`).join("")}</div></div>
+    ${list.length?sums.map(r=>`<div class="inkbar"><div class="row between"><span>${esc(aname(r.a.id))}</span><b>${kr(r.sum)}</b></div><div class="inktrack"><i class="${pcls(r.a.id)}" style="width:${Math.round(r.sum/max*100)}%"></i></div><div class="small muted">${r.n} ${r.n===1?"sak":"saker"}</div></div>`).join("")+`<div class="row between inktot"><span>Totalt</span><b>${kr(tot)}</b></div>`+(kidsum.length?`<div class="small muted">${kidsum.map(r=>esc(r.k.name)+": "+kr(r.sum)).join(" · ")}</div>`:"")+diff:`<div class="empty">Inget köpt ${per==="man"?"den här månaden":"än"}.</div>`}</div>`}
 function famPage(){const wk=weekDays(0),t=dkey();
   const din=`<div class="card plan"><div class="row between"><h2>${ic("bowl")}Veckans middagar</h2><button class="btn small ghost" data-a="tab" data-v="mat">Ändra</button></div><div class="famdin">${wk.map(d=>{const m=dinnerOn(d.k)||{};return `<div class="${d.k===t?"today":""}"><b>${esc(d.label.charAt(0).toUpperCase()+d.label.slice(1,3))}</b><span>${m.dish?femo(m.dish)+" "+esc(m.dish):"–"}</span></div>`}).join("")}</div></div>`;
   return `<p class="muted small" style="margin:0 0 4px">Det här ser både du och ${esc(aname(otherAdult(ui.adult).id))}.</p>`+din+viewTalk()+inkCard()+`<button class="btn" data-a="tab" data-v="plan" style="width:100%">Lov, sommar och byten finns under Schema →</button>`}
@@ -2832,7 +2848,8 @@ document.addEventListener("click",e=>{
     case"inkAdd":{const item=$("#inkItem").value.trim();if(!item){$("#inkItem").focus();return}const price=Number($("#inkPrice").value)||0;
       safe(Store.add("inkop",{item,price,child:ui.inkKid||"",who:ui.inkWho||"",by:ui.adult,status:"open"}));safe(Store.add("notiser",{child:"",kind:"inkop",read:false,text:`${aname(ui.adult)} lade till inköp: ${item}${price?" ("+price+" kr)":""}${ui.inkWho?", "+aname(ui.inkWho)+" köper":""}.`}));ui.inkKid=null;ui.inkWho=null;ui.inkDraft=null;toast("Inköpet är tillagt");render();break}
     case"inkTake":{const x=S.inkop.find(y=>y.id===id);if(!x)return;safe(Store.update("inkop",id,{who:ui.adult}));safe(Store.add("notiser",{child:"",kind:"inkop",read:false,text:`${aname(ui.adult)} köper ${x.item}.`}));render();break}
-    case"inkDone":{const x=S.inkop.find(y=>y.id===id);if(!x)return;safe(Store.update("inkop",id,{status:"done",doneTs:Date.now()}));if(x.price>0)safe(Store.add("utgifter",{what:x.item,amount:x.price,paidBy:ui.adult,mine:50,settled:false,date:dkey()}));safe(Store.add("notiser",{child:"",kind:"inkop",read:false,text:`${aname(ui.adult)} har köpt ${x.item}${x.price?" för "+x.price+" kr. Det ligger under Pengar.":"."}`}));toast("Snyggt! Inlagt under Pengar");render();break}
+    case"inkPer":ui.inkPer=v;keepInk();render();break;
+    case"inkDone":{const x=S.inkop.find(y=>y.id===id);if(!x)return;const pe=document.getElementById("inkPaid-"+id),pv=pe&&pe.value!==""?Number(pe.value)||0:Number(x.price)||0;x.price=pv;safe(Store.update("inkop",id,{status:"done",doneTs:Date.now(),who:ui.adult,paid:pv}));if(pv>0)safe(Store.add("utgifter",{what:x.item,amount:pv,paidBy:ui.adult,mine:50,settled:false,date:dkey()}));safe(Store.add("notiser",{child:"",kind:"inkop",read:false,text:`${aname(ui.adult)} har köpt ${x.item}${x.price?" för "+x.price+" kr. Det ligger under Pengar.":"."}`}));toast("Snyggt! Inlagt under Pengar");render();break}
     case"lvChg":ui.lvChg=id||null;render();break;
     case"lvChgSend":{const p=S.perioder.find(x=>x.id===id);if(!p)return;const from=$("#lcFrom").value,to=$("#lcTo").value||from,par=$("#lcPar").value,note=$("#lcNote").value.trim();if(!from||to<from){toast("Kolla datumen.");return}
       safe(Store.update("perioder",id,{from,to,parent:par,status:"forslag",by:ui.adult,note:note?("Ändring: "+note):(p.note||""),prev:{from:p.from,to:p.to,parent:p.parent}}));
