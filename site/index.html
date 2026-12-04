@@ -1157,6 +1157,15 @@ html.dk .lhero .lcap{background:#1A2638}html.dk .lbrand{color:#E9F0F6}html.dk .l
 html.dk .bnav button[aria-current=page] svg{color:var(--accent)!important}
 html.dk .ic image,html.dk img{filter:none}
 html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,html.dk .mday[aria-pressed=true] .n,html.dk .sch-h .seg2 button[aria-pressed=true]{background:var(--accent)!important;color:var(--accent-ink)!important}
+
+/* v3.0: PIN screen centred, below the iPhone status bar */
+.pinv{min-height:calc(100dvh - 150px - env(safe-area-inset-top,0px));justify-content:center!important;gap:14px!important;max-width:420px!important;width:100%}
+.pintop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pintop .backbtn{color:var(--ink)}
+.pintop .lbrand.sm{font-size:21px;gap:8px}.pintop .lbrand.sm img{width:34px}
+.pincard{align-items:center;text-align:center;gap:12px!important;padding:22px 18px!important}
+.pinava{display:inline-flex;width:76px;height:76px}.pinava>*{width:100%!important;height:100%!important}
+.pinv .pinpad button{min-height:58px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1183,10 +1192,11 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 2.9 · 4 dec";
+const APPVER="App 3.0 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
+let gotSettings=false;
 let mode="loading", db=null, sample=null, tts=null, loaded=false, storeError="";
 const ui={aType:"traning",aWds:[],wday:null,role:null,child:null,adult:null,schOff:0,actKind:"weekly",pinFor:null,tab:null,pin:"",pinErr:false,pinMode:false,taskKind:"läxa",weekOff:0,
   study:null,aiBusy:false,aiErr:"",prefill:null,timer:null,showDone:false,open:{},confirmDel:null};
@@ -1410,8 +1420,8 @@ async function init(){
     const done=()=>{if(++n===COLLS.length+1){clearTimeout(t);loaded=true}};
     COLLS.forEach(c=>{let f=true;db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));if(f){f=false;done()}changed()},
       e=>{storeError="Kunde inte hämta data ("+e.code+").";loaded=true;changed()})});
-    let f=true;db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?(s.data()||{}):{};if(f){f=false;done()}changed()},()=>{});
-  }else{mode="local";loadLocal();loaded=true}
+    let f=true;db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?(s.data()||{}):{};gotSettings=true;if(f){f=false;done()}changed()},()=>{});
+  }else{mode="local";loadLocal();gotSettings=true;loaded=true}
   changed();
 }
 let pending=false;
@@ -1470,7 +1480,7 @@ function applyLook(){const H=document.documentElement,k=ui.role==="child"&&ui.ch
 const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.","Börja med det lättaste."],dag:["Snyggt jobbat hittills!","Ta en paus och drick vatten.","Du är på gång!"],kvall:["Bra jobbat idag!","Lugn kväll, bra sömn.","Imorgon är en ny chans."]};
 function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
   return`<div class="bavc"><img src="img/baver-tumme.jpg" alt=""><div><b>${esc(msg)}</b>${all?`<span>${done} av ${all} klara idag</span><i class="bavbar"><i style="width:${Math.round(100*done/Math.max(1,all))}%"></i></i>`:""}</div></div>`}
-function render(){if(loaded&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
+function render(){if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
@@ -1620,14 +1630,13 @@ function famPage(){const wk=weekDays(0),t=dkey();
 const keepInk=()=>{const a=$("#inkItem"),b=$("#inkPrice");ui.inkDraft={item:a?a.value:"",price:b?b.value:""}};
 function viewLogin(){
   if(ui.pinMode){
-    return `<div class="login"><div class="brand">RUT<b>I</b>N</div>
-    <div class="card" style="align-items:center"><h2>${esc(atitle(ui.pinFor))}</h2><p class="muted">Skriv din PIN-kod</p>
+    return `<div class="login pinv"><div class="pintop"><button class="backbtn" data-a="pincancel">‹ Tillbaka</button><div class="lbrand sm"><img src="img/baver-huvud.png" alt="">RUTIN</div></div>
+    <div class="card pincard"><span class="pinava">${ava(ui.pinFor)}</span><h2>${esc(atitle(ui.pinFor))}</h2><p class="muted">Skriv din PIN-kod</p>
     <div class="pindots">${[0,1,2,3].map(i=>`<i class="${ui.pin.length>i?"on":""}"></i>`).join("")}</div>
-    ${ui.pinErr?`<p style="color:var(--bad);font-weight:800">Fel kod, försök igen.</p>`:""}
+    ${ui.pinErr?`<p style="color:var(--bad);font-weight:800;margin:0">Fel kod, försök igen.</p>`:""}
     <div class="pinpad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="pin" data-v="${n}">${n}</button>`).join("")}
       <button data-a="pinback" aria-label="Sudda">←</button><button data-a="pin" data-v="0">0</button><button data-a="pinclear" aria-label="Rensa">C</button></div>
-    ${!(adult(ui.pinFor)||{}).pin&&!S.settings.parentPin?`<p class="small muted">Första gången är koden 1234. Byt den under Inställningar.</p>`:""}
-    <button class="btn ghost" data-a="pincancel">Avbryt</button></div></div>`;
+    ${!(adult(ui.pinFor)||{}).pin&&!S.settings.parentPin?`<p class="small muted" style="margin:0">Första gången är koden 1234. Byt den under Inställningar.</p>`:`<p class="small muted" style="margin:0">Du behöver bara skriva koden en gång. Telefonen kommer ihåg dig.</p>`}</div></div>`;
   }
   const w0=whoOn(dkey());
   return `<div class="login"><div class="lhero"><div class="lcap"><div class="lbrand"><img src="img/baver-huvud.png" alt="">RUTIN</div><p>Din vardag – på ditt sätt</p></div><img class="lbav" src="img/baver-hero.jpg" alt=""></div><div class="lwho"><h1>Vem är du?</h1><span class="homepill ${pcls(w0.a)}">${ic(hico(w0.a))}${esc(hosTxt(w0.a))} idag</span></div>
