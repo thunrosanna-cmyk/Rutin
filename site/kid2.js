@@ -209,9 +209,79 @@ window.__K2 = function (A) {
       <button class="k2x" data-a="k2close">Stäng</button></div></div>`;
   }
 
+  /* ---------- Läxor & prov ---------- */
+  const GOALS = [["godkant", "Godkänt", 1, "Jag vill bara klara det"], ["mellan", "Mellan", 2, "Jag vill förstå det mesta"], ["mktbra", "Mycket bra", 3, "Jag vill bli riktigt grym"]];
+  const stars = n => `<span class="k2stars">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}">★</i>`).join("")}</span>`;
+  const gN = t => (GOALS.find(g => g[0] === t.goal) || [0, 0, 0])[2];
+  const whenTxt = t => { const n = daysUntil(t.due); return n < 0 ? "Sen" : n === 0 ? "Idag" : n === 1 ? "Imorgon" : parseK(t.due).toLocaleDateString("sv-SE", { weekday: "short", day: "numeric", month: "short" }).replace(".", ""); };
+  function viewLaxor(c) {
+    if (ui.k2lx === "ny") return viewLxAdd(c);
+    if (ui.k2lxDone) return viewLxDone(c);
+    if (ui.k2lx) return viewLxTask(c, ui.k2lx);
+    const all = S.tasks.filter(t => t.child === c), mode = ui.k2lxMode || "akt";
+    const list = mode === "akt" ? all.filter(t => !t.done && daysUntil(t.due) <= 7).concat(all.filter(t => t.done && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 1)) : all.filter(t => !t.done && daysUntil(t.due) > 7);
+    list.sort((a, b) => String(a.due).localeCompare(String(b.due)));
+    return `<div class="k2"><div class="k2top"><h1>Läxor & prov</h1></div>
+      <div class="k2seg"><button data-a="k2lxMode" data-v="akt" aria-pressed="${mode === "akt"}">Aktuellt</button><button data-a="k2lxMode" data-v="kom" aria-pressed="${mode === "kom"}">Kommande</button></div>
+      <div class="k2wl">${list.map(t => `<button class="k2lxr ${t.done ? "done" : ""}" data-a="k2lx" data-v="${esc(t.id)}"><span class="k2ich ${t.kind === "prov" ? "t4" : "t1"}">${li(t.kind === "prov" ? "trophy" : "book")}</span><span class="k2tx"><b>${esc((t.subject ? t.subject + " – " : "") + t.title)}</b><small>${t.kind === "prov" ? "Prov · " : ""}${esc(whenTxt(t))}${t.min ? " · " + t.min + " min" : ""}</small>${t.done ? `<span class="k2klar">${li("check")} Klar</span>` : t.goal ? stars(gN(t)) : ""}</span>${li("chev", "ch")}</button>`).join("") || `<p class="k2none">${mode === "akt" ? "Inga läxor den här veckan" : "Inget inlagt längre fram"}</p>`}</div>
+      <button class="k2main" data-a="k2lx" data-v="ny">Lägg till läxa ${li("plus")}</button></div>`;
+  }
+  function viewLxAdd(c) {
+    const d = ui.k2draft = ui.k2draft || { kind: "läxa", goal: "mellan", due: (() => { const x = new Date(); x.setDate(x.getDate() + 1); return dkey(x); })() };
+    return `<div class="k2"><div class="k2top"><button class="k2back" data-a="k2lx" data-v="" aria-label="Tillbaka">${li("back")}</button><h1 style="flex:1;font-size:22px">Lägg till ${d.kind === "prov" ? "prov" : "läxa"}</h1></div>
+      <div class="k2seg"><button data-a="k2dk" data-v="läxa" aria-pressed="${d.kind === "läxa"}">Läxa</button><button data-a="k2dk" data-v="prov" aria-pressed="${d.kind === "prov"}">Prov</button></div>
+      <label class="k2photo">${d.photo ? `<img src="${d.photo}" alt="Fotot på läxan">` : `<span class="k2cam">${li("sparkle")}<b>Fota läxan</b><small>Eller välj en bild</small></span>`}<input type="file" accept="image/*" capture="environment" id="k2photo" hidden></label>
+      <div class="k2form"><label>Ämne<input id="k2sub" list="k2subs" value="${esc(d.sub || "")}" placeholder="T.ex. Matte"></label><datalist id="k2subs">${["Svenska", "Matte", "Engelska", "SO", "NO", "Biologi", "Historia", "Geografi", "Fysik", "Kemi"].map(x => `<option value="${x}"></option>`).join("")}</datalist>
+      <label>Vad ska göras?<input id="k2ti" value="${esc(d.ti || "")}" placeholder="${d.kind === "prov" ? "T.ex. Kapitel 4" : "T.ex. Kapitel 4, uppgift 1–10"}"></label></div>
+      <b class="k2lab">Sätt mål</b><div class="k2goals">${GOALS.map(g => `<button data-a="k2dg" data-v="${g[0]}" aria-pressed="${d.goal === g[0]}">${stars(g[2])}<span>${g[1]}</span></button>`).join("")}</div>
+      <label class="k2form1">${d.kind === "prov" ? "Provdag" : "Klar senast"}<input type="date" id="k2due" value="${esc(d.due)}"></label>
+      <button class="k2main" data-a="k2save">Spara ${d.kind === "prov" ? "provet" : "läxan"} ${li("check")}</button></div>`;
+  }
+  function viewLxTask(c, id) {
+    const t = S.tasks.find(x => x.id === id); if (!t) { ui.k2lx = null; return viewLaxor(c); }
+    return `<div class="k2"><div class="k2top"><button class="k2back" data-a="k2lx" data-v="" aria-label="Tillbaka">${li("back")}</button><h1 style="flex:1;font-size:22px">${esc((t.subject ? t.subject + " – " : "") + t.title)}</h1></div>
+      <p class="k2sd">${t.kind === "prov" ? "Prov" : "Läxa"} · ${esc(whenTxt(t))}</p>
+      ${t.photo ? `<img class="k2tph" src="${t.photo}" alt="Fotot på läxan">` : ""}
+      <b class="k2lab">${li("trophy")} Vad är ditt mål?</b>
+      <div class="k2gl3">${GOALS.map(g => `<button data-a="k2tg" data-v="${g[0]}" data-id="${esc(t.id)}" aria-pressed="${t.goal === g[0]}">${stars(g[2])}<span><b>${g[1]}</b><small>${g[3]}</small></span><span class="k2c">${t.goal === g[0] ? li("check") : ""}</span></button>`).join("")}</div>
+      <b class="k2lab">Hur vill du träna?</b>
+      <div class="k2more"><button data-a="studyFor" data-id="${esc(t.id)}">${li("game")}<span>Öva som test</span>${li("chev", "ch")}</button><button data-a="studyFor" data-id="${esc(t.id)}">${li("menu")}<span>Steg för steg</span>${li("chev", "ch")}</button></div>
+      ${t.done ? `<div class="k2foot ok">${li("check")}<div><b>Klar!</b><small>Bra jobbat</small></div></div>` : `<button class="k2main" data-a="k2klar" data-id="${esc(t.id)}">Jag är klar ${li("check")}</button>`}</div>`;
+  }
+  function viewLxDone(c) {
+    const t = S.tasks.find(x => x.id === ui.k2lxDone) || {};
+    const g = GOALS.find(x => x[0] === t.goal);
+    return `<div class="k2 k2done"><div class="k2conf">${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}<span class="k2big">${li("check")}</span></div>
+      <h1>Du är klar!</h1><p>Du har gjort klart ${esc((t.subject ? t.subject + " – " : "") + (t.title || "läxan"))}.</p>
+      <div class="k2res">${g ? `<div>${stars(g[2])}<span>Mål: ${g[1]}</span></div>` : ""}<div>${li("bell")}<span>Mamma och pappa har fått en notis</span></div></div>
+      <button class="k2main" data-a="k2lxOk">Klart!</button></div>`;
+  }
+  document.addEventListener("change", e => {
+    if (e.target.id !== "k2photo" || !e.target.files || !e.target.files[0]) return;
+    const f = e.target.files[0], img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const m = Math.min(1, 900 / Math.max(img.width, img.height)), cv = document.createElement("canvas"); cv.width = Math.round(img.width * m); cv.height = Math.round(img.height * m); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u);
+      keepDraft(); ui.k2draft.photo = cv.toDataURL("image/jpeg", .7); render(); };
+    img.src = u;
+  });
+  function keepDraft() { const d = ui.k2draft || {}; const g = id => { const el = document.getElementById(id); return el ? el.value : null; };
+    if (g("k2sub") != null) d.sub = g("k2sub"); if (g("k2ti") != null) d.ti = g("k2ti"); if (g("k2due") != null) d.due = g("k2due"); ui.k2draft = d; }
+
   /* ---------- klick ---------- */
   function onAct(a, v, b, c) {
     switch (a) {
+      case "k2lxMode": ui.k2lxMode = v; render(); return true;
+      case "k2lx": ui.k2lx = v || null; ui.k2lxDone = null; if (v !== "ny") ui.k2draft = null; render(); window.scrollTo({ top: 0 }); return true;
+      case "k2dk": keepDraft(); ui.k2draft.kind = v; render(); return true;
+      case "k2dg": keepDraft(); ui.k2draft.goal = v; render(); return true;
+      case "k2save": { keepDraft(); const d = ui.k2draft; if (!(d.ti || "").trim() && !(d.sub || "").trim()) { const el = document.getElementById("k2ti"); if (el) el.focus(); return true; }
+        safe(Store.add("tasks", { child: c, kind: d.kind, title: (d.ti || "").trim().slice(0, 120) || d.kind, subject: (d.sub || "").trim().slice(0, 40), due: d.due, done: false, goal: d.goal, ...(d.photo ? { photo: d.photo } : {}), ...(d.kind === "prov" ? { prep: 2 } : {}), by: c }));
+        notify(c, "lx", `${kname(c)} lade in ${d.kind === "prov" ? "ett prov" : "en läxa"}: ${(d.sub ? d.sub + " – " : "") + (d.ti || "")}.`);
+        ui.k2draft = null; ui.k2lx = null; render(); window.scrollTo({ top: 0 }); toast(d.kind === "prov" ? "Provet är inlagt" : "Läxan är inlagd"); return true; }
+      case "k2tg": safe(Store.update("tasks", b.dataset.id, { goal: v })); return true;
+      case "k2klar": { const t = S.tasks.find(x => x.id === b.dataset.id); if (!t) return true; safe(Store.update("tasks", t.id, { done: true, doneTs: Date.now() }));
+        const g = GOALS.find(x => x[0] === t.goal); notify(c, "klar", `${kname(c)} har klarat ${(t.subject ? t.subject + " – " : "") + t.title}${g ? " (mål: " + g[1] + ")" : ""}!`);
+        ui.k2lxDone = t.id; plusOne(3); render(); window.scrollTo({ top: 0 }); return true; }
+      case "k2lxOk": ui.k2lxDone = null; ui.k2lx = null; render(); return true;
       case "k2rut": ui.k2rut = v || null; render(); window.scrollTo({ top: 0 }); return true;
       case "k2day": ui.k2day = v; render(); return true;
       case "k2add": ui.k2sheet = true; render(); return true;
@@ -230,5 +300,5 @@ window.__K2 = function (A) {
     return false;
   }
 
-  return { viewHome, viewRutin, viewWeek, viewGoals, viewMore, sheet, onAct, li };
+  return { viewHome, viewRutin, viewWeek, viewGoals, viewMore, viewLaxor, sheet, onAct, li };
 };
