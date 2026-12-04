@@ -1,0 +1,228 @@
+/* RUTIN – barnets sidor i nya designen (Hem, Rutin, Min vecka, Mål, Mer, Lägg till).
+   Laddas inne i appens IIFE via window.__K2(api). */
+window.__K2 = function (A) {
+  "use strict";
+  const { S, ui, esc, kid, kname, getLog, setLog, dkey, parseK, actsOn, atype, aicon, lessonsFor, dinnerOn, dinnerTime, jobTxt,
+    dayAnchors, toMin, toHM, tdot, guides, nowGuide, whoOn, hosTxt, weekDays, isoWeek, ava, render, routsFor, status,
+    lateTasks, openTasks, daysUntil, gamCard, celebrate, toast, cheer, plusOne, notify, Store, safe } = A;
+
+  /* ---------- linjeikoner ---------- */
+  const P = {
+    home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    plus: '<path d="M12 6v12M6 12h12"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+    menu: '<path d="M5 7h14M5 12h14M5 17h14"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>', check: '<path d="M6 12.5l4 4 8-9"/>',
+    school: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2.4 8 2.4 11 0v-4.5M21.5 9.5v5"/>',
+    dumbbell: '<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+    food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',
+    book: '<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 7v13"/>',
+    game: '<rect x="2.5" y="7.5" width="19" height="10" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/>',
+    bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M6.5 11.5h.01"/>',
+    alarm: '<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M4 5l3-2M20 5l-3-2"/>',
+    car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2M7.5 13h.01M16.5 13h.01"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.5M17.5 14a5 5 0 0 1 3 5"/>',
+    shirt: '<path d="M8 4l4 2 4-2 4 3-2 3-2-1v11H8V9L6 10 4 7z"/>',
+    tooth: '<path d="M7 4c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 6-.6 2-1.4 3-2 6-.4 2-1 4-2 4-1.5 0-1.5-5-4-5s-2.5 5-4 5c-1 0-1.6-2-2-4-.6-3-1.4-4-2-6-1-3 0-6 3-6z"/>',
+    bag: '<path d="M6 9a6 6 0 0 1 12 0v11H6zM9 9V6a3 3 0 0 1 6 0v3M9 14h6"/>',
+    bowl: '<path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+    bus: '<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7 20v-3M17 20v-3M8 14h.01M16 14h.01"/>',
+    moon: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+    star: '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',
+    drop: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+    pill: '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/>',
+    shoe: '<path d="M3 16v-5l4 1 3-4 3 3c2 2 5 2 8 3v2zM3 18h18"/>',
+    shower: '<path d="M5 20V8a4 4 0 0 1 8 0M10 8h6M11 12v.01M14 12v.01M17 12v.01M12 15v.01M15 15v.01"/>',
+    bottle: '<path d="M10 3h4M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"/>',
+    apple: '<path d="M12 7c-2-2-7-1-7 5 0 4 3 8 5 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-6-5-7-7-5zM12 7c0-2 1-3 3-4"/>',
+    ball: '<circle cx="12" cy="12" r="8"/><path d="M12 8l3 2-1 3.5h-4L9 10zM12 4v4M20 11l-5-1M4 11l5-1M8 19l2-5.5M16 19l-2-5.5"/>',
+    sofa: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2M19 17v2"/>',
+    clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+    coin: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M14.5 9.5c-1-1-4-1-4.5.5s1 2 2 2 3 .5 2.5 2-3.5 1.5-4.5.5"/>',
+    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'
+  };
+  const li = (n, cls) => `<svg class="li ${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.clock}</svg>`;
+  const MAP = { alarm: "alarm", hands: "drop", tshirt: "shirt", bowl: "bowl", medicin: "pill", tooth: "tooth", skolatab: "school", snacks: "apple", shoe: "shoe",
+    traning: "dumbbell", bottle: "bottle", shower: "shower", plate: "food", bag: "bag", book: "book", relax: "sofa", ball: "ball", speltid: "game",
+    toilet: "drop", pyjamas: "shirt", lamp: "moon", somn: "bed", vila: "bed", car: "car", plugga: "book", morgon: "sun", upp: "alarm", idag: "star",
+    cook: "food", table: "food", paw: "star", spel: "game", star: "star", hamtning: "car", coin: "coin" };
+  const lic = (clay, title) => {
+    const t = String(title || "").toLowerCase();
+    if (/middag|lunch|frukost|mellis|kvällsmat|äta|ät /.test(t)) return /frukost|mellis/.test(t) ? "bowl" : "food";
+    if (/fotboll|träning|match|gym|simning|dans|hand/.test(t)) return "dumbbell";
+    if (/skola/.test(t)) return "school";
+    if (/läx|plugg|prov/.test(t)) return "book";
+    if (/spel|gaming|dator/.test(t)) return "game";
+    if (/nedvarv|sov|säng|natt/.test(t)) return "bed";
+    if (/vakna/.test(t)) return "alarm";
+    if (/kompis|vän/.test(t)) return "people";
+    if (/buss|promen/.test(t)) return /buss/.test(t) ? "bus" : "shoe";
+    return MAP[clay] || "clock";
+  };
+  const TONE = { school: "sky", dumbbell: "mint", food: "rose", bowl: "rose", book: "lilac", game: "sun", bed: "lilac2", people: "sun", alarm: "sky", car: "peach", bus: "peach", shoe: "peach" };
+  A.li = li;
+
+  /* ---------- dagens rader ---------- */
+  function dayItems(c, k) {
+    const acts = actsOn(k, c), les = lessonsFor(c, k), din = dinnerOn(k), out = [];
+    if (les.length) { const le = les[les.length - 1]; out.push({ t: les[0].t, e: le.e || le.t, title: "Skola", sub: les.length + " lektioner", li: "school", go: "skola" }); }
+    acts.filter(a => !(les.length && atype(a) === "skola")).forEach(a => out.push({ t: a.time, e: a.end, title: a.title, li: lic(aicon(a), a.title) }));
+    const job = din ? jobTxt(din, c) : "";
+    if (!out.some(x => x.li === "food" && toMin(x.t) >= 15 * 60)) out.push({ t: dinnerTime(), title: "Middag", sub: [din && din.dish, job].filter(Boolean).join(" · "), li: "food", go: "mat" });
+    dayAnchors(k, [...acts.map(a => a.time), ...les.map(x => x.t)]).forEach(x => out.push({ t: x.t, title: x.title, li: lic(x.icon, x.title) }));
+    return out.filter(x => toMin(x.t) != null).sort((a, b) => toMin(a.t) - toMin(b.t));
+  }
+  A.dayItems = dayItems;
+  const tt = x => tdot(x.t) + (x.e ? "–" + tdot(x.e) : "");
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- dagens mål ---------- */
+  function goalsToday(c, k) {
+    const acts = actsOn(k, c), les = lessonsFor(c, k), g = [];
+    const wd = parseK(k).getDay();
+    if (les.length || (wd > 0 && wd < 6 && acts.some(a => atype(a) === "skola"))) g.push(["skola", "Till skolan i tid"]);
+    const due = openTasks(c).filter(t => daysUntil(t.due) <= 1).slice(0, 1);
+    due.forEach(t => g.push(["lx_" + t.id, "Göra klart " + (t.subject ? t.subject.toLowerCase() : t.title.toLowerCase())]));
+    if (acts.some(a => atype(a) === "traning" || /träning|fotboll|match/i.test(a.title))) g.push(["trana", "Träna"]);
+    if (g.length < 3) g.push(["kvall", "Kvällsrutinen klar"]);
+    if (g.length < 3) g.push(["rora", "Röra på mig 30 min"]);
+    return g.slice(0, 4);
+  }
+
+  /* ---------- Hem ---------- */
+  function viewHome(c) {
+    const k = dkey(), d = new Date(), nowm = d.getHours() * 60 + d.getMinutes(), l = getLog(c) || {}, w = whoOn(k);
+    const date = d.toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
+    const unread = S.notiser.filter(n => !n.read && (!n.child || n.child === c)).length;
+    let h = `<div class="k2">
+      <div class="k2h"><span class="k2av">${ava(c)}</span><div class="k2ht"><h1>Hej ${esc(kname(c))}!</h1><p>Idag är det ${esc(date)} · ${esc(hosTxt(w.a))}</p></div>
+        <button class="k2icon" data-a="k2notis" aria-label="Notiser">${li("bell")}${unread ? `<i class="k2dot"></i>` : ""}</button></div>
+      <div class="k2seg"><button aria-pressed="true">Idag</button><button data-a="tab" data-v="vecka">Vecka</button><button data-a="tab" data-v="skola">Planera</button></div>`;
+    // Dagens mål
+    const gs = goalsToday(c, k), md = l.mal || [];
+    h += `<div class="k2goal"><div class="k2gs">${li("sun", "sun")}</div><div class="k2gl"><b>Dagens mål</b>${gs.map(([id, t]) => `<button class="k2gc" data-a="k2mal" data-v="${esc(id)}" aria-pressed="${md.includes(id)}"><span>${md.includes(id) ? li("check") : ""}</span>${esc(t)}</button>`).join("")}</div></div>`;
+    // larm: sena läxor och prov
+    const lt = lateTasks(c);
+    if (lt.length) h += `<button class="k2alert" data-a="tab" data-v="skola">${li("alarm")}<span>${lt.length > 1 ? lt.length + " läxor är sena" : "En läxa är sen"}: ${esc(lt.map(x => x.subject || x.title).join(", "))}</span>${li("chev", "ch")}</button>`;
+    const prov = openTasks(c).filter(t => t.kind === "prov" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7)[0];
+    if (prov) { const n = daysUntil(prov.due); h += `<button class="k2alert pv" data-a="tab" data-v="skola">${li("book")}<span><b>${esc(prov.subject || prov.title)}prov</b> ${n === 0 ? "idag" : n === 1 ? "imorgon" : "om " + n + " dagar"}${prov.prep ? ` · plugga ${prov.prep} gånger innan` : ""}</span>${li("chev", "ch")}</button>`; }
+    // tidslinje
+    const g = nowGuide(c), rows = [];
+    if (g) { const dn = ((l.guides || {})[g.id] || []).length; rows.push({ t: toHM(nowm), title: g.title, sub: `${dn} av ${g.steps.length} klara`, li: "check", rut: g.id, cur: true }); }
+    dayItems(c, k).forEach(x => rows.push(x));
+    rows.sort((a, b) => (toMin(a.t) - toMin(b.t)) || (a.cur ? -1 : b.cur ? 1 : 0));
+    const lx = openTasks(c).filter(t => daysUntil(t.due) >= 0 && daysUntil(t.due) <= 1);
+    if (lx.length) rows.push({ t: "", title: "Läxor", sub: lx.map(t => (t.subject ? t.subject + ": " : "") + t.title).join(", "), li: "book", go: "skola" });
+    h += `<div class="k2list">${rows.map(x => {
+      const past = x.t && !x.cur && (x.e ? toMin(x.e) : toMin(x.t) + 1) <= nowm && !x.go;
+      const act = x.rut ? `data-a="k2rut" data-v="${esc(x.rut)}"` : x.go ? `data-a="tab" data-v="${x.go}"` : "";
+      const tag = act ? "button" : "div";
+      return `<div class="k2row ${past ? "past" : ""}"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><${tag} class="k2card ${x.cur ? "cur" : ""}" ${act}>${x.cur ? `<span class="k2ok">${li("check")}</span>` : li(x.li)}<span class="k2tx"><b>${esc(x.title)}</b>${x.cur ? `<small>${esc(x.sub)}</small>` : (x.e || x.sub) ? `<small>${esc([x.e ? tt(x) : "", x.sub].filter(Boolean).join(" · "))}</small>` : ""}</span>${act ? li("chev", "ch") : ""}</${tag}></div>`;
+    }).join("")}</div>`;
+    // pepp
+    const items = routsFor(c).filter(r => !r.parent), dc = items.filter(r => status(r, l, c)).length;
+    const gd = gs.filter(([id]) => md.includes(id)).length;
+    if (!document.documentElement.classList.contains("nobav")) h += `<div class="k2pep"><img src="img/baver-tumme.jpg" alt=""><div><b>${gd >= gs.length ? "Du är grym!" : gd ? "Snyggt, fortsätt så!" : "Ett steg i taget!"}</b><small>${gd} av ${gs.length} mål klara idag</small><i class="k2bar"><i style="width:${Math.round(100 * gd / Math.max(1, gs.length))}%"></i></i></div></div>`;
+    else h += `<div class="k2pep plain">${li("star")}<div><b>${gd} av ${gs.length} mål klara idag</b><i class="k2bar"><i style="width:${Math.round(100 * gd / Math.max(1, gs.length))}%"></i></i></div></div>`;
+    h += `<div class="k2quick"><button data-a="sub" data-v="checkin">${li("sparkle")}Checka in<small>${dc} av ${items.length}</small></button><button data-a="sub" data-v="spel">${li("game")}Speltid</button><button data-a="tab" data-v="plugga">${li("book")}Plugga</button></div>`;
+    return h + `</div>`;
+  }
+
+  /* ---------- Rutin ---------- */
+  function viewRutin(c, gid) {
+    const g = guides().find(x => x.id === gid); if (!g) { ui.k2rut = null; return viewHome(c); }
+    const l = getLog(c) || {}, done = (l.guides || {})[g.id] || [], n = g.steps.length, dn = done.length;
+    const night = g.id === "kvall";
+    const d = new Date(), nowm = d.getHours() * 60 + d.getMinutes();
+    const nx = actsOn(dkey(), c).filter(a => a.time && toMin(a.time) > nowm && ["skola", "traning", "aktivitet", "hamtning"].includes(atype(a)))[0];
+    const les = lessonsFor(c, dkey()), st = les.length && toMin(les[0].t) > nowm ? { m: toMin(les[0].t), t: "gå till skolan" } : null;
+    const tgt = st || (nx ? { m: toMin(nx.time), t: nx.title.toLowerCase() } : null);
+    let foot = "";
+    if (dn >= n) foot = `<div class="k2foot ok">${li("star")}<div><b>Bra jobbat!</b><small>Alla steg är klara</small></div></div>`;
+    else if (tgt && tgt.m - nowm <= 120) foot = `<div class="k2foot">${li(st ? "bus" : "clock")}<div><b>${tgt.m - nowm} minuter kvar</b><small>Dags att ${esc(tgt.t)}!</small></div></div>`;
+    else if (dn) foot = `<div class="k2foot ok">${li("star")}<div><b>Bra jobbat!</b><small>Ta nästa steg →</small></div></div>`;
+    return `<div class="k2 k2rut ${night ? "night" : ""}"><button class="k2back" data-a="k2rut" data-v="" aria-label="Tillbaka">${li("back")}</button>
+      <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}</div>
+      <div class="k2steps">${g.steps.map((s, j) => { const ok = done.includes(j); return `<button class="k2step ${ok ? "ok" : ""}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span>${li(lic(s[0], s[1]))}<span class="k2st">${esc(s[1])}</span>${s[2] ? `<small>${s[2]} min</small>` : ""}</button>`; }).join("")}</div>
+      ${foot}</div>`;
+  }
+
+  /* ---------- Min vecka ---------- */
+  function viewWeek(c) {
+    const wk = weekDays(ui.weekOff || 0), t = dkey();
+    const sel = ui.k2day && wk.some(d => d.k === ui.k2day) ? ui.k2day : (wk.some(d => d.k === t) ? t : wk[0].k);
+    const DN = ["Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön"];
+    const w = whoOn(sel), sd = parseK(sel).toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
+    const items = dayItems(c, sel);
+    const tasks = S.tasks.filter(x => x.child === c && x.due === sel);
+    let h = `<div class="k2"><div class="k2top"><h1>Min vecka</h1><button class="k2icon" data-a="k2add" aria-label="Lägg till">${li("plus")}</button></div>
+      <div class="k2wk"><button data-a="wk" data-v="-1" aria-label="Förra veckan">${li("back")}</button><b>Vecka ${isoWeek(wk[0].k)}</b><button data-a="wk" data-v="1" aria-label="Nästa vecka">${li("chev")}</button></div>
+      <div class="k2days">${wk.map((d, i) => { const a = whoOn(d.k).a; return `<button data-a="k2day" data-v="${d.k}" aria-pressed="${d.k === sel}" class="${d.k === t ? "today" : ""}"><small>${DN[i]}</small><b>${parseK(d.k).getDate()}</b><i class="hd ${a === (S.settings.adults || [])[0]?.id ? "p0" : a ? "p1" : ""}"></i></button>`; }).join("")}</div>
+      <p class="k2sd">${esc(cap(sd))} · ${esc(hosTxt(w.a))}</p>
+      <div class="k2wl">${tasks.map(x => `<button class="k2wr rose" data-a="tab" data-v="skola">${li("book")}<span><b>${x.kind === "prov" ? "Prov" : "Läxa"}: ${esc(x.subject || x.title)}</b><small>${esc(x.subject ? x.title : "")}${x.done ? " · klar" : ""}</small></span></button>`).join("")}
+      ${items.map(x => `<div class="k2wr ${TONE[x.li] || "gray"}">${li(x.li)}<span><b>${esc(x.title)}</b><small>${esc([tt(x), x.sub].filter(Boolean).join(" · "))}</small></span></div>`).join("") || `<p class="k2none">Inget inlagt den här dagen</p>`}</div>
+      <button class="k2addrow" data-a="k2add">Lägg till aktivitet ${li("plus")}</button></div>`;
+    return h;
+  }
+
+  /* ---------- Mål ---------- */
+  const goalsOf = c => { const g = (S.settings.kidGoals || {})[c]; return Array.isArray(g) && g.length ? g : [{ id: "trana", text: "Träna", per: 3 }, { id: "lasa", text: "Läsa", per: 4 }, { id: "nyttigt", text: "Äta nyttigt", per: 5 }]; };
+  function weekCount(c, gid) { return weekDays(0).filter(d => { const l = getLog(c, d.k); return l && (l.gd || {})[gid]; }).length; }
+  function viewGoals(c) {
+    const G = goalsOf(c), tot = G.reduce((s, g) => s + g.per, 0), got = G.reduce((s, g) => s + Math.min(g.per, weekCount(c, g.id)), 0);
+    const pct = Math.round(100 * got / Math.max(1, tot)), today = (getLog(c) || {}).gd || {};
+    const R = 42, C = 2 * Math.PI * R;
+    return `<div class="k2"><div class="k2top"><h1>${li("trophy", "tr")} Mina mål</h1></div>
+      <div class="k2ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${pct}%</text></svg>
+        <div><small>Veckans mål</small><b>${got} av ${tot}</b><p>Tryck på ett mål när du har gjort det idag.</p></div></div>
+      <div class="k2gl2">${G.map(g => { const n = weekCount(c, g.id), on = !!today[g.id]; return `<button class="k2gr ${on ? "ok" : ""}" data-a="k2gd" data-v="${esc(g.id)}" aria-pressed="${on}"><span class="k2c">${on ? li("check") : ""}</span><span class="k2st">${esc(g.text)} ${g.per} ggr</span><small>${Math.min(n, g.per)}/${g.per}</small></button>`; }).join("")}</div>
+      <div class="k2new"><input id="k2gtxt" placeholder="Nytt mål, t.ex. Läsa 20 min" maxlength="40"><select id="k2gper" aria-label="Gånger per vecka">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option ${n === 3 ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <button class="k2main" data-a="k2gadd">Lägg till mål ${li("plus")}</button>
+      <h2 class="k2h2">${li("star")} Belöningar</h2>${gamCard(c)}</div>`;
+  }
+
+  /* ---------- Mer ---------- */
+  function viewMore(c) {
+    const tm = (window.RUTIN_THEME && RUTIN_THEME.get()) || "auto";
+    const L = [["tab", "skola", "book", "Läxor och prov"], ["tab", "plugga", "sparkle", "Plugga med coachen"], ["tab", "mat", "food", "Mat och middagar"], ["tab", "schema", "home", "Mina hem"],
+      ["tab", "guider", "check", "Rutiner"], ["sub", "spel", "game", "Speltid"], ["sub", "checkin", "star", "Checka in"]];
+    return `<div class="k2"><div class="k2top"><h1>Mer</h1></div><div class="k2more">${L.map(([a, v, i, t]) => `<button data-a="${a}" data-v="${v}">${li(i)}<span>${t}</span>${li("chev", "ch")}</button>`).join("")}</div>
+      <h2 class="k2h2">Utseende</h2><div class="k2seg">${[["light", "Ljust"], ["dark", "Mörkt"], ["auto", "Telefonen"]].map(([v, t]) => `<button data-a="theme" data-v="${v}" aria-pressed="${tm === v}">${t}</button>`).join("")}</div>
+      <div class="k2more"><button data-a="logout">${li("people")}<span>Byt användare</span>${li("chev", "ch")}</button></div></div>`;
+  }
+
+  /* ---------- Lägg till (plusknappen) ---------- */
+  function sheet() {
+    if (!ui.k2sheet) return "";
+    return `<div class="k2sheet" data-a="k2close"><div class="k2sh" role="dialog" aria-label="Lägg till"><b>Lägg till</b>
+      <button data-a="tab" data-v="skola">${li("book")}Läxa eller prov</button><button data-a="tab" data-v="mat">${li("food")}Önska mat</button>
+      <button data-a="sub" data-v="checkin">${li("sparkle")}Checka in</button><button data-a="tab" data-v="mal">${li("trophy")}Nytt mål</button>
+      <button class="k2x" data-a="k2close">Stäng</button></div></div>`;
+  }
+
+  /* ---------- klick ---------- */
+  function onAct(a, v, b, c) {
+    switch (a) {
+      case "k2rut": ui.k2rut = v || null; render(); window.scrollTo({ top: 0 }); return true;
+      case "k2day": ui.k2day = v; render(); return true;
+      case "k2add": ui.k2sheet = true; render(); return true;
+      case "k2close": ui.k2sheet = false; render(); return true;
+      case "k2notis": ui.tab = "schema"; render(); return true;
+      case "k2mal": { const l = getLog(c) || {}, m = [...(l.mal || [])], on = m.includes(v); setLog(c, { mal: on ? m.filter(x => x !== v) : [...m, v] }); if (!on) { toast(cheer()); plusOne(1); } return true; }
+      case "k2tog": { const g = guides().find(x => x.id === b.dataset.g), i = Number(v), l = getLog(c) || {}, pr = { ...(l.guides || {}) }; let d = [...(pr[g.id] || [])];
+        const on = d.includes(i); d = on ? d.filter(x => x !== i) : [...d, i]; pr[g.id] = d; setLog(c, { guides: pr });
+        if (!on) { if (d.length >= g.steps.length) { celebrate(`${g.title} klar!`, cheer() + " Du fixade alla steg!", 3); notify(c, "guide", `${kname(c)} klarade "${g.title}"!`); } else { toast(cheer()); plusOne(1); } }
+        return true; }
+      case "k2gd": { const l = getLog(c) || {}, gd = { ...(l.gd || {}) }; gd[v] = !gd[v]; if (!gd[v]) delete gd[v]; setLog(c, { gd }); if (gd[v]) { toast(cheer()); plusOne(1); } return true; }
+      case "k2gadd": { const el = document.getElementById("k2gtxt"), t = el ? el.value.trim() : ""; if (!t) { if (el) el.focus(); return true; }
+        const per = Number(document.getElementById("k2gper").value) || 3, all = { ...(S.settings.kidGoals || {}) }; all[c] = [...goalsOf(c), { id: "g" + Date.now().toString(36), text: t.slice(0, 40), per }];
+        safe(Store.settings({ kidGoals: all })); toast("Målet är tillagt"); return true; }
+    }
+    return false;
+  }
+
+  return { viewHome, viewRutin, viewWeek, viewGoals, viewMore, sheet, onAct, li };
+};

@@ -892,6 +892,93 @@ html.st-teen .rball,html.st-teen .rball.big{background:var(--surface-2)!importan
 html.st-teen .ic{filter:saturate(.55)}
 html.st-teen .bavc{background:var(--surface-2);box-shadow:none}html.st-teen .bavc img{width:44px;height:44px;border-radius:12px}html.st-teen .bavc b{font-size:15px}
 html.nobav .brand::before{display:none!important}
+
+/* ===== Barnets sidor i nya designen (k2) ===== */
+.k2{display:flex;flex-direction:column;gap:12px;padding-bottom:8px;--sky:#DEE7F2;--mintc:#E0E9D1;--rose:#F6DCDC;--lilacc:#E7DDF0;--sunc:#F7E5CF;--grayc:#E6E9EF}
+html.dk .k2{--sky:#1E3350;--mintc:#1B3A30;--rose:#3A2430;--lilacc:#2C2948;--sunc:#3A3020;--grayc:#223248}
+.k2 .li{width:24px;height:24px;flex:none;color:var(--ink)}
+.k2h{display:flex;align-items:center;gap:12px;margin-top:6px}.k2av{width:52px;height:52px;flex:none;display:block}.k2av .ic{width:52px!important;height:52px!important}
+.k2ht{flex:1;min-width:0}.k2ht h1{margin:0;font-size:24px;line-height:1.15}.k2ht p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+.k2icon{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;flex:none;color:var(--ink)}
+.k2dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#E5735E;box-shadow:0 0 0 2px var(--surface)}
+.k2seg{display:flex;gap:8px;background:transparent}.k2seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+.k2seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.k2goal{position:relative;display:flex;gap:12px;align-items:flex-start;border-radius:22px;padding:16px 16px 18px;color:#fff;background:url(img/landskap.svg) center/cover,#8C9CB4;box-shadow:var(--shadow);overflow:hidden;min-height:132px}
+html.dk .k2goal{background:url(img/natt.svg) center/cover,#1B2C4A}
+.k2gs .li{width:46px;height:46px;color:#FFD15C;stroke-width:2.2}
+.k2gl{display:flex;flex-direction:column;gap:6px;min-width:0}.k2gl b{font-size:19px;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.k2gc{display:flex;align-items:center;gap:9px;border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:2px 0;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.k2gc>span{width:20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;flex:none;background:rgba(255,255,255,.12)}
+.k2gc>span .li{width:15px;height:15px;color:#fff;stroke-width:3}.k2gc[aria-pressed=true]{opacity:.85}.k2gc[aria-pressed=true]>span{background:rgba(255,255,255,.35)}
+.k2alert{display:flex;align-items:center;gap:10px;border:0;width:100%;text-align:left;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:#F8DCD3;border-radius:16px;padding:10px 12px}
+.k2alert.pv{background:var(--lilacc)}html.dk .k2alert{background:#3A2430}.k2alert span{flex:1}.k2alert .ch{width:18px;height:18px;opacity:.5}
+.k2list{display:flex;flex-direction:column;gap:9px}
+.k2row{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:6px}.k2row.past{opacity:.5}
+.k2t{font-weight:800;font-size:14px;color:var(--ink)}
+.k2card{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border-radius:16px;padding:11px 12px;box-shadow:var(--shadow);min-height:56px}
+.k2card.cur{background:#DCE8CF}html.dk .k2card.cur{background:#183B33}
+.k2ok{width:26px;height:26px;border-radius:50%;background:#6FAF6F;display:grid;place-items:center;flex:none}.k2ok .li{width:17px;height:17px;color:#fff;stroke-width:3}
+html.dk .k2ok{background:var(--accent)}html.dk .k2ok .li{color:var(--accent-ink)}
+.k2tx{flex:1;min-width:0;display:flex;flex-direction:column}.k2tx b{font-size:16px;line-height:1.2}.k2tx small{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k2card .ch{width:18px;height:18px;opacity:.45}
+.k2pep{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#FBE9D2,#F8E2C8);border-radius:20px;padding:10px 14px 10px 10px;box-shadow:var(--shadow)}
+html.dk .k2pep{background:linear-gradient(120deg,#2A3346,#33384A)}
+.k2pep img{width:62px;height:62px;border-radius:16px;object-fit:cover;flex:none}.k2pep>div{flex:1;display:flex;flex-direction:column;gap:3px}.k2pep b{font-size:17px}.k2pep small{color:var(--muted);font-weight:700;font-size:13px}
+.k2pep.plain{background:var(--surface)}.k2pep.plain .li{width:30px;height:30px;color:#E0A43A}
+.k2bar{display:block;height:7px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden}html.dk .k2bar{background:rgba(255,255,255,.1)}.k2bar i{display:block;height:100%;border-radius:9px;background:#6FAF6F}html.dk .k2bar i{background:var(--accent)}
+.k2quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.k2quick button{border:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);font:inherit;font-weight:700;font-size:14px;color:var(--ink);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.k2quick small{color:var(--muted);font-size:12px}
+/* rutin */
+.k2back{width:44px;height:44px;border:0;background:none;padding:0;margin:4px 0 -4px -6px;color:var(--ink)}
+.k2rh{display:flex;align-items:flex-end;gap:10px}.k2rh>div{flex:1;min-width:0}.k2rh h1{margin:0;font-size:28px}.k2rh p{margin:2px 0 8px;color:var(--muted);font-weight:700}
+.k2rh img{width:104px;height:104px;object-fit:cover;border-radius:22px;flex:none}
+.k2steps{display:flex;flex-direction:column;gap:9px}
+.k2step,.k2gr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--surface);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:left;min-height:56px}
+.k2c{width:26px;height:26px;border-radius:50%;border:2px solid #C9CFD8;display:grid;place-items:center;flex:none}.k2c .li{width:16px;height:16px;color:#fff;stroke-width:3}
+.k2step.ok .k2c,.k2gr.ok .k2c{background:#6FAF6F;border-color:#6FAF6F}html.dk .k2step.ok .k2c,html.dk .k2gr.ok .k2c{background:var(--accent);border-color:var(--accent)}html.dk .k2c .li{color:var(--accent-ink)}
+.k2st{flex:1;min-width:0}.k2step small,.k2gr small{color:var(--muted);font-weight:700;font-size:13px}
+.k2foot{display:flex;align-items:center;gap:12px;background:#F9E4CF;border-radius:20px;padding:14px 16px;margin-top:4px}html.dk .k2foot{background:#1F3047;box-shadow:inset 0 0 0 2px var(--accent)}
+.k2foot .li{width:34px;height:34px}.k2foot b{display:block;font-size:19px}.k2foot small{color:var(--muted);font-weight:700}.k2foot.ok .li{color:#E0A43A}
+.k2rut.night{--surface:#22344F;--ink:#E9F0F6;--muted:#A3B3C6;color:#E9F0F6;background:url(img/natt.svg) top/cover;margin:-10px -16px 0;padding:10px 16px 16px;border-radius:0 0 28px 28px}
+.k2rut.night .k2foot{background:rgba(255,255,255,.1)}
+/* vecka */
+.k2top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.k2top h1{margin:0;font-size:28px;display:flex;align-items:center;gap:8px}.k2top .tr{width:28px;height:28px;color:#E0A43A}
+.k2wk{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:999px;box-shadow:var(--shadow);padding:4px}.k2wk button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--ink)}.k2wk b{font-size:17px}
+.k2days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.k2days button{border:0;background:none;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 7px;border-radius:14px}
+.k2days small{font-size:12px;font-weight:700;color:var(--muted)}.k2days b{font-size:18px}
+.k2days button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}.k2days button[aria-pressed=true] small{color:inherit;opacity:.8}
+.k2days button.today:not([aria-pressed=true]) b{color:#E5735E}
+.k2days .hd{width:6px;height:6px;border-radius:50%;background:transparent}.k2days .hd.p0{background:var(--pa,#C4553A)}.k2days .hd.p1{background:var(--pb,#4F7A45)}
+.k2sd{margin:0;font-weight:700;color:var(--muted);font-size:14px}
+.k2wl{display:flex;flex-direction:column;gap:9px}
+.k2wr{display:flex;align-items:center;gap:14px;border:0;width:100%;text-align:left;font:inherit;color:var(--ink);border-radius:16px;padding:12px 14px;background:var(--grayc);min-height:58px}
+.k2wr span{display:flex;flex-direction:column;min-width:0}.k2wr b{font-size:16px}.k2wr small{font-size:13px;color:var(--muted);font-weight:600}
+.k2wr.sky{background:var(--sky)}.k2wr.mint{background:var(--mintc)}.k2wr.rose{background:var(--rose)}.k2wr.lilac,.k2wr.lilac2{background:var(--lilacc)}.k2wr.sun,.k2wr.peach{background:var(--sunc)}
+.k2none{color:var(--muted);text-align:center;margin:10px 0}
+.k2addrow{align-self:center;border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px}.k2addrow .li{width:18px;height:18px}
+/* mål */
+.k2ring{display:flex;align-items:center;gap:16px;background:var(--surface);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.k2ring svg{width:112px;height:112px;flex:none}.k2ring .bg{fill:none;stroke:var(--surface-2);stroke-width:10}.k2ring .fg{fill:none;stroke:#6FAF6F;stroke-width:10;stroke-linecap:round}html.dk .k2ring .fg{stroke:var(--accent)}
+.k2ring text{font-size:22px;font-weight:900;fill:var(--ink);font-family:inherit}.k2ring small{color:var(--muted);font-weight:700}.k2ring b{display:block;font-size:26px}.k2ring p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.k2gl2{display:flex;flex-direction:column;gap:8px}
+.k2new{display:flex;gap:8px}.k2new input{flex:1;min-width:0}.k2new select{width:70px}
+.k2main{border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;font-size:16px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px}.k2main .li{color:inherit;width:20px;height:20px}
+.k2h2{display:flex;align-items:center;gap:8px;font-size:19px;margin:8px 0 0}.k2h2 .li{color:#E0A43A}
+/* mer */
+.k2more{display:flex;flex-direction:column;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.k2more button{display:flex;align-items:center;gap:14px;border:0;background:none;padding:15px 16px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);text-align:left;border-top:1px solid var(--line)}.k2more button:first-child{border-top:0}
+.k2more span{flex:1}.k2more .ch{width:18px;height:18px;opacity:.45}
+/* lägg till */
+.k2sheet{position:fixed;inset:0;z-index:60;background:rgba(15,25,40,.35);display:flex;align-items:flex-end;justify-content:center}
+.k2sh{width:100%;max-width:520px;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.k2sh b{font-size:19px;margin-bottom:4px}.k2sh button{display:flex;align-items:center;gap:12px;border:0;background:var(--surface);border-radius:16px;padding:14px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);box-shadow:var(--shadow)}
+.k2sh .li{width:24px;height:24px}.k2sh .k2x{justify-content:center;background:transparent;box-shadow:none;color:var(--muted)}
+/* meny med plusknapp */
+.k2nav button.k2plus{font-size:0!important;gap:0!important}
+.k2nav button.k2plus svg{width:26px!important;height:26px!important;padding:12px!important;border-radius:50%!important;background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:0 6px 16px rgba(31,58,82,.3)}
+html.st-small .k2 .li{width:28px;height:28px}html.st-small .k2tx b,html.st-small .k2step{font-size:18px}html.st-small .k2pep img{width:84px;height:84px}
+html.st-teen .k2goal{min-height:0}html.st-teen .k2gs{display:none}html.st-teen .k2pep{background:var(--surface)}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -931,10 +1018,11 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="gate.js"></script>
+<script src="kid2.js"></script>
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.1 · 4 dec";
+const APPVER="App 1.2 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1225,8 +1313,8 @@ function render(){applyLook();
   let tabs;
   if(P){if(ui.tab==="idag")ui.tab="hem";if(ui.tab==="vecka")ui.tab="plan"}
   if(P)tabs=[["hem","Start"],["plan","Schema"],["plugga","Läxa"],["mat","Mat"],["schema","Familjen AB"]];
-  else tabs=[["idag","Idag"],["vecka","Veckan"],["plugga","Läxa"],["mat","Mat"],["schema","Mina hem"]];
-  const hiddenOk=(ui.child&&["skola","guider"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
+  else tabs=[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mal","Mål"],["mer","Mer"]];
+  const hiddenOk=(!P&&ui.child&&["skola","guider","plugga","mat","schema"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
   if(!hiddenOk&&!tabs.some(t=>t[0]===ui.tab))ui.tab=tabs[0][0];
   if(ui.tab!=="plugga"&&ui.study)ui.study=null;
   const unread=S.notiser.filter(n=>!n.read).length;
@@ -1238,17 +1326,21 @@ function render(){applyLook();
   if(mode==="local")h+=`<div class="banner">Delad lagring är inte tillgänglig här, så allt sparas bara i den här webbläsaren. Koppla appen till familjens konto för att föräldrar och barn ska se samma saker.</div>`;
   if(storeError)h+=`<div class="banner">${esc(storeError)}</div>`;
   const NI={plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',plugga:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 7v13"/>',mat:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',idag:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',hem:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',vecka:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',schema:'<path d="M2 12l6-5 6 5v8H2zM10 9l6-5 6 5v11h-6"/>',skola:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/>',plugga:'<path d="M12 3a6 6 0 0 0-3.5 11c.8.6 1.5 1.6 1.5 3h4c0-1.4.7-2.4 1.5-3A6 6 0 0 0 12 3zM10 20h4"/>',prata:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',installningar:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
-  const navHtml=`<nav class="bnav" aria-label="Meny">${tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" ${ui.tab===t[0]||(hiddenOk&&ui.child&&!P&&t[0]==="idag")?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[t[0]]||NI.idag}</svg>${t[1]}</button>`).join("")}</nav>`;
+  NI.ny='<path d="M12 6v12M6 12h12"/>';NI.mal='<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>';NI.mer='<path d="M5 7h14M5 12h14M5 17h14"/>';
+  const navHtml=`<nav class="bnav ${P?"":"k2nav"}" aria-label="Meny">${tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" ${t[0]==="ny"?'class="k2plus" aria-label="Lägg till"':""} ${ui.tab===t[0]||(hiddenOk&&ui.child&&!P&&t[0]==="idag")?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[t[0]]||NI.idag}</svg>${t[1]}</button>`).join("")}</nav>`;
   if(!loaded)h+=`<p class="muted">Hämtar…</p>`;
   h+=navHtml;
-  if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab))h+=`<button class="backbtn" data-a="tab" data-v="idag">‹ Idag</button>`;
-  h+=({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab]();
+  if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
+  const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child)}:{};
+  h+=(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
+  if(!P)h+=k2().sheet();
   h+=`<p class="ver">RUTIN ${APPVER}</p>`;
   app.innerHTML=h;
   drawBubblePaths();
   gamCheck();
   setTimeout(lateCheck,0);
 }
+let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,dinnerOn,dinnerTime,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe}));
 const APPLINK=location.origin+location.pathname.replace(/index\.html$/,"");const HOST=()=>window.RUTIN_HOST||null;
 const slug=(n,taken)=>{const b=(n||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")||"person";let id=b,i=2;while(taken.includes(id))id=b+i++;return id};
 function obInit(){if(!ui.ob)ui.ob={step:0,adults:allAdults().map(a=>({...a})),kids:kids().map(k=>({...k})),pattern:{...pat()}};return ui.ob}
@@ -2416,6 +2508,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-hype]")||e.target.id==="hype"){$("#hype").hidden=true;return}
   const b=e.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id, c=ui.child;
+  if(a.startsWith("k2")&&ui.role==="child"&&k2().onAct(a,v,b,c))return;
   switch(a){
     case"login":if(v==="__adult"){ui.pinMode=true;ui.pinFor=id;ui.pin="";ui.pinErr=false;render()}else setRole("child",v);break;
     case"pin":if(ui.pin.length<4){ui.pin+=v;ui.pinErr=false}if(ui.pin.length===4){if(ui.pin===((adult(ui.pinFor)||{}).pin||S.settings.parentPin||"1234")){ui.pinMode=false;setRole("parent",null,ui.pinFor);return}ui.pinErr=true;ui.pin=""}render();break;
@@ -2499,7 +2592,7 @@ document.addEventListener("click",e=>{
     case"hwOff":ui.hwOff=(ui.hwOff||0)+Number(v);render();break;
     case"hwDay":ui.hview="dag";ui.hday=v===dkey()?null:v;render();window.scrollTo({top:0});break;
     case"pick":ui.child=v||null;ui.tab=ui.role==="parent"&&["hem","plugga"].includes(ui.tab)?ui.tab:null;ui.study=null;ui.weekOff=0;render();window.scrollTo({top:0});break;
-    case"tab":ui.tab=ui.role==="parent"&&v==="idag"?"hem":ui.role==="parent"&&v==="vecka"?"plan":v;ui.sub=null;ui.guide=null;ui.gEdit=null;if(v!=="plugga")ui.study=null;render();window.scrollTo({top:0});break;
+    case"tab":ui.k2sheet=false;ui.k2rut=null;if(ui.role==="child"&&v==="ny"){ui.k2sheet=true;render();break}ui.tab=ui.role==="parent"&&v==="idag"?"hem":ui.role==="parent"&&v==="vecka"?"plan":v;ui.sub=null;ui.guide=null;ui.gEdit=null;if(v!=="plugga")ui.study=null;render();window.scrollTo({top:0});break;
     case"set":{const k=b.dataset.k;let val=v;
       if(k==="mood"||k==="speltid"||k==="trainMin")val=Number(v);if(k==="extraMed")val=v==="1";
       const prev=getLog(c)||{};const patch={[k]:val};
