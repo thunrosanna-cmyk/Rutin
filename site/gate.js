@@ -28,8 +28,31 @@
     else state.code = localStorage.getItem("rutin-kod") || "";
   } catch (e) {}
 
+  /* ---------- AI (Edge Function "ai" i Supabase) ---------- */
+  function b64(blob) {
+    return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1] || ""); }; r.onerror = no; r.readAsDataURL(blob); });
+  }
+  function grabJson(t) {
+    t = String(t || "").replace(/```(?:json)?/g, "");
+    var a = t.indexOf("{"), b = t.lastIndexOf("}");
+    if (a < 0 || b < a) throw Object.assign(new Error("Inget JSON-svar"), { code: "empty" });
+    return JSON.parse(t.slice(a, b + 1));
+  }
+  var sample = {
+    limits: function () { return Promise.resolve({ images: true }); },
+    text: async function (prompt, opts) {
+      var imgs = [];
+      for (var i = 0; i < ((opts && opts.images) || []).length; i++) {
+        var bl = opts.images[i]; imgs.push({ media_type: bl.type || "image/jpeg", data: await b64(bl) });
+      }
+      var r = await sb.functions.invoke("ai", { body: { prompt: prompt, images: imgs } });
+      if (r.error) { var e = new Error("AI svarade inte"); e.code = "ai"; e.cause = r.error; throw e; }
+      return (r.data && r.data.text) || "";
+    },
+    json: async function (prompt, opts) { return grabJson(await sample.text(prompt, opts)); }
+  };
   window.claude = {
-    use: function (name) { return name === "db" ? dbReady : Promise.resolve(null); }
+    use: function (name) { return name === "db" ? dbReady : name === "sample" ? Promise.resolve(sample) : Promise.resolve(null); }
   };
 
   /* ---------- db-shim ---------- */
