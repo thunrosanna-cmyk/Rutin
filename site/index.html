@@ -1048,6 +1048,22 @@ html.dk .k2card.cur{background:var(--surface);box-shadow:0 0 0 2px var(--accent)
 
 .k2 input:not([type=checkbox]):not([type=file]),.k2 select{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);width:100%}
 .k2 input:focus,.k2 select:focus{outline:none;border-color:var(--accent)}
+/* Kom igång i nya stilen */
+.setup .obdots{margin-bottom:14px}
+.setup .obtop{display:flex;justify-content:center;margin:2px 0 8px}
+.lbrand.sm{font-size:22px;gap:8px}.lbrand.sm img{width:34px}
+.setup .obhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 2px 10px}
+.setup .obhead h1{font-size:30px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.setup .obico{width:52px;height:52px;border-radius:16px}.setup .obico .li{width:28px!important;height:28px!important}
+.obintro{margin:0 2px 12px;font-weight:600;font-size:16px;line-height:1.4;color:var(--ink)}
+.obrows{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.obr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;font-size:14px;color:#3B4656}
+.obr b{display:block;font-size:16px;color:#1C2E40}
+.obr.p1{background:#E6F1FF}.obr.p2{background:#E5F6DE}.obr.p3{background:#FFF4D2}.obr.p4{background:#F1E8FF}
+.obr .k2ich{background:rgba(255,255,255,.75)}
+.setup .lxsteps li>.k2ich{flex:none}
+html.dk .obr{background:var(--surface-2)!important;color:#B8C4D2}html.dk .obr b{color:#E9F0F6}
+html.dk .obr .k2ich{background:rgba(255,255,255,.08)!important}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -1091,7 +1107,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.6 · 4 dec";
+const APPVER="App 1.7 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1418,10 +1434,11 @@ function obCollect(){const o=obInit();
   if(o.step===2){const N=[...document.querySelectorAll(".obkn")],H=[...document.querySelectorAll(".obkh")];o.kids=o.kids.map((k,i)=>({...k,name:N[i]?(N[i].value.trim()||k.name):k.name,adhd:H[i]?H[i].checked:k.adhd}))}
   if(o.step===3)document.querySelectorAll(".obpt").forEach(el=>o.pattern[el.dataset.k]=el.value)}
 function viewSetup(){const o=obInit(),st=o.step,steps=["Välkommen","Vuxna","Barn","Boende","Bjud in"];
-  let h=`<div class="login setup"><div class="loginhead"><div><div class="brand" style="font-size:22px">RUTIN</div><h1>${["Kom igång","Vilka vuxna finns?","Vilka barn?","Var bor barnen?","Bjud in"][st]}</h1><p class="lsub">Steg ${st+1} av ${steps.length}</p></div>${ic(["morgon","home0","kid0","vecka","chat"][st])}</div>
+  const L=k2().li,T=["sun","people","star","cal","bell"][st];
+  let h=`<div class="login setup">${st===0?`<div class="lhero"><div class="lcap"><div class="lbrand"><img src="img/baver-huvud.png" alt="">RUTIN</div><p>Din vardag – på ditt sätt</p></div><img class="lbav" src="img/baver-hero.jpg" alt=""></div>`:`<div class="obtop"><div class="lbrand sm"><img src="img/baver-huvud.png" alt="">RUTIN</div></div>`}<div class="obhead"><div><h1>${["Kom igång","Vilka vuxna finns?","Vilka barn?","Var bor barnen?","Bjud in"][st]}</h1><p class="lsub">Steg ${st+1} av ${steps.length}</p></div><span class="k2ich t${st+1} obico">${L(T)}</span></div>
     <div class="obdots">${steps.map((x,i)=>`<span class="${i<st?"done":i===st?"on":""}">${esc(x)}</span>`).join("")}</div>`;
-  if(st===0)h+=`<div class="card plan"><p style="margin:0;font-weight:600">Så här sätter du upp familjen. Det tar ett par minuter, och allt går att ändra sedan.</p>
-    <ol class="lxsteps"><li>${ic("home0")}<span><b>Vuxna:</b> mamma, pappa och andra som hjälper till</span></li><li>${ic("kid0")}<span><b>Barn:</b> namn och om de behöver extra stöd</span></li><li>${ic("vecka")}<span><b>Boende:</b> vilka dagar barnen bor hos vem</span></li><li>${ic("chat")}<span><b>Bjud in:</b> skicka länken så fyller de i sina scheman och träningar</span></li></ol></div>`;
+  if(st===0)h+=`<p class="obintro">Så här sätter du upp familjen. Det tar ett par minuter, och allt går att ändra sedan.</p>
+    <div class="obrows"><div class="obr p1"><span class="k2ich t1">${L("people")}</span><span><b>Vuxna</b>Mamma, pappa och andra som hjälper till</span></div><div class="obr p2"><span class="k2ich t2">${L("star")}</span><span><b>Barn</b>Namn och om de behöver extra stöd</span></div><div class="obr p3"><span class="k2ich t3">${L("home")}</span><span><b>Boende</b>Vilka dagar barnen bor hos vem</span></div><div class="obr p4"><span class="k2ich t4">${L("bell")}</span><span><b>Bjud in</b>Skicka en kod så fyller de i scheman och träningar</span></div></div>`;
   if(st===1)h+=`<div class="card plan"><p class="muted small" style="margin:0">De två första är föräldrarna som barnen bor hos. Lägg till fler, till exempel bonuspappa eller mormor, så får de en egen inloggning.</p>
     <div class="list">${o.adults.map((a,i)=>`<div class="item obrow"><span class="obn">${i+1}</span><input class="obal" aria-label="Roll" value="${esc(a.label||"")}" placeholder="${i===0?"Mamma":i===1?"Pappa":"Mormor"}"><input class="oban" aria-label="Namn" value="${esc(a.name||"")}" placeholder="Namn">${i>1?`<button class="x" data-a="obDelA" data-v="${i}" aria-label="Ta bort">×</button>`:""}</div>`).join("")}</div>
     <div class="chips">${["Bonusmamma","Bonuspappa","Mormor","Morfar","Farmor","Farfar"].map(x=>`<button class="chip" data-a="obAddA" data-v="${x}">+ ${x}</button>`).join("")}</div></div>`;
@@ -1430,7 +1447,7 @@ function viewSetup(){const o=obInit(),st=o.step,steps=["Välkommen","Vuxna","Bar
   if(st===3){const P2=o.adults.slice(0,2);h+=`<div class="card plan"><p class="muted small" style="margin:0">En vanlig vecka. Sommar, lov och byten lägger ni in sedan under Veckan.</p>
     ${[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label class="obsel">${l}<select class="obpt" data-k="${k}">${P2.map(a=>`<option value="${esc(a.id)}" ${o.pattern[k]===a.id?"selected":""}>${esc((a.label?a.label+" ":"")+a.name)}</option>`).join("")}</select></label>`).join("")}</div>`}
   if(st===4)h+=HOST()?`<div class="card plan"><p style="margin:0;font-weight:700">Så bjuder du in ${esc(o.adults.slice(1).map(a=>a.name).join(", ")||"de andra")}:</p>
-    <ol class="lxsteps"><li>${ic("chat")}<span><b>1.</b> Tryck på <b>Bjud in</b> nedan och skapa en kod för varje vuxen och för barnens telefoner.</span></li><li>${ic("save")}<span><b>2.</b> Skicka koden i ett sms. Vuxna skapar ett konto och skriver koden. Barnen trycker <b>Är du barn?</b> och skriver sin kod, de behöver inget konto.</span></li><li>${ic("vecka")}<span><b>3.</b> Alla lägger RUTIN på hemskärmen och fyller i skolschema, träningar, läxor och prov.</span></li></ol>
+    <ol class="lxsteps"><li><span class="k2ich t1">${L("bell")}</span><span><b>1.</b> Tryck på <b>Bjud in</b> nedan och skapa en kod för varje vuxen och för barnens telefoner.</span></li><li><span class="k2ich t2">${L("people")}</span><span><b>2.</b> Skicka koden i ett sms. Vuxna skapar ett konto och skriver koden. Barnen trycker <b>Är du barn?</b> och skriver sin kod, de behöver inget konto.</span></li><li><span class="k2ich t3">${L("cal")}</span><span><b>3.</b> Alla lägger RUTIN på hemskärmen och fyller i skolschema, träningar, läxor och prov.</span></li></ol>
     <button class="btn primary" data-a="hostFam">Bjud in</button>
     <p class="small muted" style="margin:0">Du hittar inbjudningarna senare under Inställningar → Familj och inbjudningar.</p></div>`
     :`<div class="card plan"><p style="margin:0;font-weight:700">Dela appen</p><div class="linkbox"><code>${APPLINK}</code><button class="btn small primary" data-a="obCopy">Kopiera länk</button></div>
