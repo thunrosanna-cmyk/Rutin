@@ -1010,6 +1010,15 @@ html.dk .k2step.big.now{box-shadow:0 0 0 2.5px var(--accent),var(--shadow)}
 .k2foot{background:linear-gradient(120deg,#FFE3C8,#FFD2C2)}
 .k2card.cur{background:linear-gradient(120deg,#DFF1D2,#CFEBD9)}
 .k2goal{background:url(img/landskap.svg) center/cover,#8C9CB4}
+
+/* enhetlig Hem */
+.k2ich.uni{background:var(--accent-soft)}.k2ich.uni .li{color:var(--accent)}
+.k2 .k2alert,.k2 .k2alert.pv{background:var(--surface);box-shadow:var(--shadow)}
+.k2alert>.li:not(.ch){width:38px;height:38px;padding:8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);flex:none}
+.k2alert.rem[aria-pressed=true]{opacity:.7}
+.k2card.cur{background:var(--surface);box-shadow:0 0 0 2.5px #7BC86C,var(--shadow)}
+html.dk .k2card.cur{background:var(--surface);box-shadow:0 0 0 2px var(--accent)}
+.k2min{white-space:nowrap}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -1053,7 +1062,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.4 · 4 dec";
+const APPVER="App 1.5 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1132,7 +1141,7 @@ const DEFGUIDES=[
  {id:"morgon",title:"Morgonen",icon:"morgon",steps:[["alarm","Vakna och sträck på dig"],["hands","Toa och tvätta ansiktet"],["tshirt","Klä på dig"],["bowl","Ät frukost"],["medicin","Ta medicinen"],["tooth","Borsta tänderna"],["skolatab","Packa väskan"],["snacks","Ta med snacks"],["shoe","Skor och jacka på"]]},
  {id:"traning",title:"Träningsdag",icon:"traning",steps:[["tshirt","Packa träningskläderna"],["bottle","Fyll vattenflaskan"],["snacks","Ta med en snack"],["shoe","Skor på och iväg"],["traning","Träna och ha kul!"],["shower","Duscha"],["plate","Ät något gott"]]},
  {id:"efter",title:"Efter skolan",icon:"bag",steps:[["shoe","Skor och jacka av",2],["skolatab","Packa upp väskan",2],["bowl","Ät mellis",10],["hands","Tvätta händerna",1],["book","Läxor en stund",15],["relax","Paus och vila",10],["ball","Rör på dig eller lek",20]]},
- {id:"kvall",title:"Kvällsrutin",icon:"lamp",steps:[["speltid","Stäng av spelet",2],["toilet","Gå på toaletten",2],["pyjamas","Ta på pyjamas",2],["tooth","Borsta tänderna",2],["book","Välj en bok",3],["lamp","Släck lampan",1]]}
+ {id:"kvall",title:"Kvällsrutin",icon:"lamp",steps:[["speltid","Stäng av spelet",2],["tshirt","Lägg fram kläder till imorgon",3],["skolatab","Packa väskan till imorgon",5],["toilet","Gå på toaletten",2],["pyjamas","Ta på pyjamas",2],["tooth","Borsta tänderna",2],["book","Välj en bok",3],["lamp","Släck lampan",1]]}
 ];
 const guides=()=>{const g=S.settings.guides;if(!(Array.isArray(g)&&g.length))return DEFGUIDES;return g.some(x=>x.id==="efter")?g:[...g,DEFGUIDES.find(x=>x.id==="efter")]};
 function stars(c){let n=0;S.logs.filter(l=>l.child===c).forEach(l=>{n+=routsFor(c).filter(r=>!r.parent&&status(r,l,c)).length;Object.entries(l.guides||{}).forEach(([g,d])=>{const G=guides().find(x=>x.id===g);if(G&&d.length>=G.steps.length)n+=3})});

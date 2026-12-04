@@ -109,6 +109,10 @@ window.__K2 = function (A) {
     if (lt.length) h += `<button class="k2alert" data-a="tab" data-v="skola">${li("alarm")}<span>${lt.length > 1 ? lt.length + " läxor är sena" : "En läxa är sen"}: ${esc(lt.map(x => x.subject || x.title).join(", "))}</span>${li("chev", "ch")}</button>`;
     const prov = openTasks(c).filter(t => t.kind === "prov" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7)[0];
     if (prov) { const n = daysUntil(prov.due); h += `<button class="k2alert pv" data-a="tab" data-v="skola">${li("book")}<span><b>${esc(prov.subject || prov.title)}prov</b> ${n === 0 ? "idag" : n === 1 ? "imorgon" : "om " + n + " dagar"}${prov.prep ? ` · plugga ${prov.prep} gånger innan` : ""}</span>${li("chev", "ch")}</button>`; }
+    // påminnelse kvällen innan skoldag
+    { const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm), twd = tm.getDay(), school = lessonsFor(c, tk).length || (twd > 0 && twd < 6 && actsOn(tk, c).some(a => atype(a) === "skola"));
+      const lk = "klader_" + tk;
+      if (d.getHours() >= 17 && school) h += `<button class="k2alert rem" data-a="k2mal" data-v="${lk}" aria-pressed="${(l.mal || []).includes(lk)}">${li("shirt")}<span>${(l.mal || []).includes(lk) ? "Kläder och väska är klara till imorgon" : "Lägg fram kläder och packa väskan till imorgon"}</span>${(l.mal || []).includes(lk) ? li("check", "ch") : ""}</button>`; }
     // tidslinje
     const g = nowGuide(c), rows = [];
     if (g) { const dn = ((l.guides || {})[g.id] || []).length; rows.push({ t: toHM(nowm), title: g.title, sub: `${dn} av ${g.steps.length} klara`, li: "check", rut: g.id, cur: true }); }
@@ -120,7 +124,7 @@ window.__K2 = function (A) {
       const past = x.t && !x.cur && (x.e ? toMin(x.e) : toMin(x.t) + 1) <= nowm && !x.go;
       const act = x.rut ? `data-a="k2rut" data-v="${esc(x.rut)}"` : x.go ? `data-a="tab" data-v="${x.go}"` : "";
       const tag = act ? "button" : "div";
-      return `<div class="k2row ${past ? "past" : ""}"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><${tag} class="k2card ${x.cur ? "cur" : ""}" ${act}>${x.cur ? `<span class="k2ok">${li("check")}</span>` : `<span class="k2ich ${TONE[x.li] || "gray"}">${li(x.li)}</span>`}<span class="k2tx"><b>${esc(x.title)}</b>${x.cur ? `<small>${esc(x.sub)}</small>` : (x.e || x.sub) ? `<small>${esc([x.e ? tt(x) : "", x.sub].filter(Boolean).join(" · "))}</small>` : ""}</span>${act ? li("chev", "ch") : ""}</${tag}></div>`;
+      return `<div class="k2row ${past ? "past" : ""}"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><${tag} class="k2card ${x.cur ? "cur" : ""}" ${act}>${x.cur ? `<span class="k2ok">${li("check")}</span>` : `<span class="k2ich uni">${li(x.li)}</span>`}<span class="k2tx"><b>${esc(x.title)}</b>${x.cur ? `<small>${esc(x.sub)}</small>` : (x.e || x.sub) ? `<small>${esc([x.e ? tt(x) : "", x.sub].filter(Boolean).join(" · "))}</small>` : ""}</span>${act ? li("chev", "ch") : ""}</${tag}></div>`;
     }).join("")}</div>`;
     // pepp
     const items = routsFor(c).filter(r => !r.parent), dc = items.filter(r => status(r, l, c)).length;
@@ -132,6 +136,8 @@ window.__K2 = function (A) {
   }
 
   /* ---------- Rutin ---------- */
+  const EST = { alarm: 2, hands: 3, tshirt: 5, bowl: 15, medicin: 1, tooth: 3, skolatab: 5, snacks: 2, shoe: 3, bottle: 1, shower: 10, plate: 15, speltid: 2, toilet: 2, pyjamas: 3, book: 5, lamp: 1, relax: 10, ball: 20 };
+  const est = s => Number(s[2]) || EST[s[0]] || 3;
   function viewRutin(c, gid) {
     const g = guides().find(x => x.id === gid); if (!g) { ui.k2rut = null; return viewHome(c); }
     const l = getLog(c) || {}, done = (l.guides || {})[g.id] || [], n = g.steps.length, dn = done.length;
@@ -145,8 +151,8 @@ window.__K2 = function (A) {
     else if (tgt && tgt.m - nowm <= 120) foot = `<div class="k2foot">${li(st ? "bus" : "clock")}<div><b>${tgt.m - nowm} minuter kvar</b><small>Dags att ${esc(tgt.t)}!</small></div></div>`;
     else if (dn) foot = `<div class="k2foot ok">${li("star")}<div><b>Bra jobbat!</b><small>Ta nästa steg →</small></div></div>`;
     return `<div class="k2 k2rut ${night ? "night" : ""}"><button class="k2back" data-a="k2rut" data-v="" aria-label="Tillbaka">${li("back")}</button>
-      <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}</div>
-      <div class="k2steps">${(() => { const open = g.steps.map((_, j) => j).filter(j => !done.includes(j)), big = open.slice(0, 3); return g.steps.map((s, j) => { const ok = done.includes(j), sz = ok ? "sm" : j === big[0] ? "big now" : big.includes(j) ? "big" : "sm"; return `<button class="k2step ${ok ? "ok" : ""} ${sz}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span><span class="k2ich t${j % 6}">${li(lic(s[0], s[1]))}</span><span class="k2st">${esc(s[1])}</span>${s[2] ? `<small>${s[2]} min</small>` : ""}</button>`; }).join(""); })()}</div>
+      <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara${dn < n ? ` · ca ${g.steps.filter((_, j) => !done.includes(j)).reduce((t, x) => t + est(x), 0)} min kvar` : ""}</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}</div>
+      <div class="k2steps">${(() => { const open = g.steps.map((_, j) => j).filter(j => !done.includes(j)), big = open.slice(0, 3); return g.steps.map((s, j) => { const ok = done.includes(j), sz = ok ? "sm" : j === big[0] ? "big now" : big.includes(j) ? "big" : "sm"; return `<button class="k2step ${ok ? "ok" : ""} ${sz}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span><span class="k2ich t${j % 6}">${li(lic(s[0], s[1]))}</span><span class="k2st">${esc(s[1])}</span><small class="k2min">${ok ? "" : "ca " + est(s) + " min"}</small></button>`; }).join(""); })()}</div>
       ${foot}</div>`;
   }
 
