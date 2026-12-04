@@ -146,7 +146,7 @@ window.__K2 = function (A) {
     else if (dn) foot = `<div class="k2foot ok">${li("star")}<div><b>Bra jobbat!</b><small>Ta nästa steg →</small></div></div>`;
     return `<div class="k2 k2rut ${night ? "night" : ""}"><button class="k2back" data-a="k2rut" data-v="" aria-label="Tillbaka">${li("back")}</button>
       <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="img/baver-tumme.jpg" alt="">`}</div>
-      <div class="k2steps">${g.steps.map((s, j) => { const ok = done.includes(j); return `<button class="k2step ${ok ? "ok" : ""}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span>${li(lic(s[0], s[1]))}<span class="k2st">${esc(s[1])}</span>${s[2] ? `<small>${s[2]} min</small>` : ""}</button>`; }).join("")}</div>
+      <div class="k2steps">${(() => { const open = g.steps.map((_, j) => j).filter(j => !done.includes(j)), big = open.slice(0, 3); return g.steps.map((s, j) => { const ok = done.includes(j), sz = ok ? "sm" : j === big[0] ? "big now" : big.includes(j) ? "big" : "sm"; return `<button class="k2step ${ok ? "ok" : ""} ${sz}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span>${li(lic(s[0], s[1]))}<span class="k2st">${esc(s[1])}</span>${s[2] ? `<small>${s[2]} min</small>` : ""}</button>`; }).join(""); })()}</div>
       ${foot}</div>`;
   }
 

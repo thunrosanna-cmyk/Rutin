@@ -979,6 +979,15 @@ html.dk .k2pep{background:linear-gradient(120deg,#2A3346,#33384A)}
 .k2nav button.k2plus svg{width:26px!important;height:26px!important;padding:12px!important;border-radius:50%!important;background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:0 6px 16px rgba(31,58,82,.3)}
 html.st-small .k2 .li{width:28px;height:28px}html.st-small .k2tx b,html.st-small .k2step{font-size:18px}html.st-small .k2pep img{width:84px;height:84px}
 html.st-teen .k2goal{min-height:0}html.st-teen .k2gs{display:none}html.st-teen .k2pep{background:var(--surface)}
+
+.k2steps{gap:7px}
+.k2step{transition:all .25s ease}
+.k2step.sm{min-height:0;padding:7px 12px;font-size:14px;font-weight:600;border-radius:12px;box-shadow:none;background:var(--surface-2);gap:10px}
+.k2step.sm .li{width:18px;height:18px;opacity:.7}.k2step.sm .k2c{width:20px;height:20px}.k2step.sm .k2c .li{width:13px;height:13px;opacity:1}
+.k2step.sm.ok .k2st{text-decoration:line-through;opacity:.55}.k2step.sm small{font-size:12px}
+.k2step.big{min-height:64px;font-size:17px;padding:14px 16px}
+.k2step.big.now{min-height:76px;font-size:19px;box-shadow:0 0 0 2.5px var(--accent),var(--shadow)}
+.k2step.big .li{width:26px;height:26px}.k2step.big.now .li{width:30px;height:30px}.k2step.big.now .k2c{width:30px;height:30px}
 /* ===== Mörkt läge (html.dk): marinblått och mint ===== */
 html.dk{color-scheme:dark;--bg:#0E1824;--surface:#172536;--surface-2:#1F3047;--ink:#E9F0F6;--muted:#93A3B6;--line:#2B3C53;
   --accent:#5FE3C2;--accent-ink:#0E1824;--accent-soft:#1D3B41;--good:#5FE3C2;--good-soft:#173A36;--bad-soft:#3A2228;--warn-soft:#3A3020;
@@ -1022,7 +1031,7 @@ html.dk .pindots i.on,html.dk .bar.today i,html.dk .toast,html.dk .wkd.today b,h
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 1.2 · 4 dec";
+const APPVER="App 1.3 · 4 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
