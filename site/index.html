@@ -1248,6 +1248,9 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .whtrips{display:flex;flex-direction:column;gap:4px}.whtrips span{background:rgba(245,184,46,.16);border:2px solid #F5B82E;border-radius:10px;padding:6px 10px;font-size:14px}
 .whd.sel{outline:3px solid #fff;outline-offset:1px;transform:scale(1.06)}.whd u{position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:50%;background:#EC4899;border:1px solid #fff}
 .whpan{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:rgba(127,127,127,.12)}.whpan .note{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.giftrow.bought .t{opacity:.7}.giftpay{margin-top:6px;gap:6px}.giftpay input{max-width:110px}.giftadd{gap:6px;margin-top:8px;flex-wrap:wrap}.giftadd input{flex:1;min-width:140px}
+.glink2{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;padding:0 4px;cursor:pointer;min-height:0}
+.giftkh>*:first-child:not(h2){width:40px!important;height:40px!important;flex:none}.giftkh img{width:40px;height:40px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1274,9 +1277,9 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 5.5 · 5 dec";
-const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
-const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
+const APPVER="App 5.6 · 5 dec";
+const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
+const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
 let gotSettings=false;
 let mode="loading", db=null, sample=null, tts=null, loaded=false, storeError="";
@@ -1583,7 +1586,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   if(P){if(ui.tab==="idag")ui.tab="hem";if(ui.tab==="vecka")ui.tab="plan"}
   if(P)tabs=[["hem","Start"],["plan","Schema"],["plugga","Läxa"],["mat","Mat"],["schema","Familjen AB"]];
   else tabs=[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mat","Mat"],["mal","Mål"],["mer","Mer"]];
-  const hiddenOk=(!P&&ui.child&&["skola","guider","plugga","mat","schema"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
+  const hiddenOk=(!P&&ui.child&&["skola","guider","plugga","mat","schema","onska"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
   if(!hiddenOk&&!tabs.some(t=>t[0]===ui.tab))ui.tab=tabs[0][0];
   if(ui.tab!=="plugga"&&ui.study)ui.study=null;
   const unread=S.notiser.filter(n=>!n.read).length;
@@ -1600,7 +1603,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   if(!loaded)h+=`<p class="muted">Hämtar…</p>`;
   h+=navHtml;
   if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&(ui.tab==="skola"||ui.tab==="mat")))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
-  const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child)}:{};
+  const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child),onska:()=>`<div class="k2">${giftView()}</div>`}:{};
   const BAV=!P&&ui.child&&((ui.tab==="mer"&&ui.k2bavOpen)||(ui.tab==="idag"&&!ui.sub&&!ui.k2rut&&k2().needBav(ui.child)));
   h+=(P&&ui.guide)?viewGuide():BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
   if(!P)h+=k2().sheet();
@@ -1739,6 +1742,25 @@ function inkSum(){const all=S.inkop.filter(x=>x.status==="done");if(!all.length)
   const kidsum=kids().map(k=>({k,sum:list.filter(x=>x.child===k.id).reduce((t,x)=>t+inkAmt(x),0)})).filter(r=>r.sum);
   return `<div class="inksum"><div class="row between"><div class="grp" style="margin:0">Sammanställning</div><div class="seg small">${[["man","Denna månad"],["allt","Totalt"]].map(([v,l])=>`<button data-a="inkPer" data-v="${v}" aria-pressed="${per===v}">${l}</button>`).join("")}</div></div>
     ${list.length?sums.map(r=>`<div class="inkbar"><div class="row between"><span>${esc(plab(r.a.id))} · ${esc(aname(r.a.id))}</span><b>${kr(r.sum)}</b></div><div class="inktrack"><i class="${pcls(r.a.id)}" style="width:${Math.round(r.sum/max*100)}%"></i></div><div class="small muted">${r.n} ${r.n===1?"sak":"saker"}</div></div>`).join("")+`<div class="row between inktot"><span>Totalt</span><b>${kr(tot)}</b></div>`+(kidsum.length?`<div class="small muted">${kidsum.map(r=>esc(r.k.name)+": "+kr(r.sum)).join(" · ")}</div>`:"")+diff:`<div class="empty">Inget köpt ${per==="man"?"den här månaden":"än"}.</div>`}</div>`}
+/* ---------- önskelistor (jul, födelsedag) ---------- */
+function giftOccs(){const n=new Date(),y=n.getMonth()===11&&n.getDate()>25?n.getFullYear()+1:n.getFullYear(),out=[["jul-"+y,"🎄 Jul "+y]];
+  kids().forEach(k=>{if(!k.born)return;const m=Number(k.born.slice(5,7))-1;let by=n.getFullYear();if(m<n.getMonth())by++;out.push(["fodd-"+k.id+"-"+by,"🎂 "+k.name+" "+by,k.id])});
+  const extra=[...new Set(S.onskelista.map(x=>x.occ))].filter(o=>!out.some(x=>x[0]===o));return out}
+const giftLab=o=>(giftOccs().find(x=>x[0]===o)||[o,o.startsWith("jul")?"🎄 Jul "+o.slice(4):"🎂 Födelsedag"])[1];
+function giftView(){const P=ui.role==="parent",occs=giftOccs().filter(x=>P||!x[2]||x[2]===ui.child),occ=ui.gOcc&&occs.some(x=>x[0]===ui.gOcc)?ui.gOcc:occs[0][0],cur=occs.find(x=>x[0]===occ);
+  const L=S.onskelista.filter(x=>x.occ===occ).sort((a,b)=>(a.ts||0)-(b.ts||0)),ks=P?kids().filter(k=>!cur[2]||k.id===cur[2]):[kid(ui.child)].filter(Boolean);
+  let h=`<div class="card plan gift"><h2>🎁 ${P?"Önskelistor":"Min önskelista"}</h2><div class="chips">${occs.map(([o,l])=>`<button class="chip" data-a="gOcc" data-v="${esc(o)}" aria-pressed="${o===occ}">${esc(l)}</button>`).join("")}</div>
+    ${P?`<p class="small muted" style="margin:0">Barnen ser bara sina önskningar, inte vad som är köpt eller vad det kostar.</p>`:`<p class="small muted" style="margin:0">Skriv vad du önskar dig. Mamma och pappa ser listan.</p>`}</div>`;
+  ks.forEach(k=>{const mine=L.filter(x=>x.child===k.id);
+    h+=`<div class="card"><div class="row giftkh" style="gap:10px;align-items:center">${P?ava(k.id):""}<h2 style="margin:0">${esc(P?k.name:"Mina önskningar")}</h2>${P?`<span class="pill">${mine.filter(x=>x.boughtBy).length} av ${mine.length} köpta</span>`:""}</div><div class="list">${mine.length?mine.map(x=>{const b=P&&x.boughtBy;
+      return `<div class="item giftrow ${b?"bought":""}"><div class="grow"><div class="t">${b?"✓ ":""}${esc(x.text)}</div>${x.link?`<a class="small" href="${esc(/^https?:\/\//.test(x.link)?x.link:"https://"+x.link)}" target="_blank" rel="noopener">Länk</a>`:""}
+        ${P?(b?`<div class="small muted">Köpt av ${esc(aname(x.boughtBy))}${x.paid?" · "+x.paid+" kr":""} <button class="glink2" data-a="giftUndo" data-id="${esc(x.id)}">Ångra</button></div>`:`<div class="row giftpay"><input type="number" inputmode="decimal" id="gp-${esc(x.id)}" placeholder="kr" value="${esc(x.price||"")}" aria-label="Kostnad"><button class="btn small primary" data-a="giftBuy" data-id="${esc(x.id)}">Jag har köpt ✓</button></div>`):""}</div>
+        ${!b?`<button class="x" data-a="del" data-c="onskelista" data-id="${esc(x.id)}" aria-label="Ta bort">×</button>`:""}</div>`}).join(""):`<div class="empty">${P?"Inga önskningar än.":"Inget önskat än. Skriv nedan!"}</div>`}</div>
+      <div class="row giftadd"><input type="text" id="gw-${esc(k.id)}" placeholder="${P?"Lägg till önskning":"Jag önskar mig…"}" maxlength="80"><input type="text" id="gl-${esc(k.id)}" placeholder="Länk (frivilligt)"><button class="btn small primary" data-a="giftAdd" data-v="${esc(k.id)}">Lägg till</button></div></div>`});
+  if(P){const tot={},per={};L.filter(x=>x.boughtBy).forEach(x=>{const v=Number(x.paid)||0;tot[x.boughtBy]=(tot[x.boughtBy]||0)+v;per[x.child]=(per[x.child]||0)+v});const all=Object.values(tot).reduce((a,b)=>a+b,0);
+    h+=`<div class="card"><h2>Kostnad ${esc(cur[1].replace(/^\S+\s/,""))}</h2><div class="row">${adults().map(a=>`<div class="stat"><b>${tot[a.id]||0} kr</b><span class="small muted">${esc(atitle(a.id))}</span></div>`).join("")}</div>
+      <div class="small muted">${ks.map(k=>`${esc(k.name)}: ${per[k.id]||0} kr`).join(" · ")} · Totalt ${all} kr</div></div>`}
+  return h}
 function famPage(){const wk=weekDays(0),t=dkey();
   const din=`<div class="card plan"><div class="row between"><h2>${ic("bowl")}Veckans middagar</h2><button class="btn small ghost" data-a="tab" data-v="mat">Ändra</button></div><div class="famdin">${wk.map(d=>{const m=dinnerOn(d.k)||{};return `<div class="${d.k===t?"today":""}"><b>${esc(d.label.charAt(0).toUpperCase()+d.label.slice(1,3))}</b><span>${m.dish?femo(m.dish)+" "+esc(m.dish):"–"}</span></div>`}).join("")}</div></div>`;
   return `<p class="muted small" style="margin:0 0 4px">Det här ser både du och ${esc(aname(otherAdult(ui.adult).id))}.</p>`+din+viewTalk()+inkCard()+`<button class="btn" data-a="tab" data-v="plan" style="width:100%">Lov, sommar och byten finns under Schema →</button>`}
@@ -2692,12 +2714,13 @@ function summerCard(){const y=summerYear();
 function viewSchedule(){
   if(ui.role==="child")return `<div class="row between"><h1>Mina hem</h1><button class="avatarbtn" data-a="logout">${ava(ui.child)}Byt användare</button></div><div class="item phrow" style="margin-bottom:8px">${ava(ui.child)}<div class="grow"><div class="t">Din bild</div><div class="small muted">Välj ett foto på dig själv</div></div>${photoBtn(ui.child,photos()[ui.child]?"Byt":"Ladda upp")}</div>`+packCard()+viewScheduleInner()+contactsCard(true);
   let seg=ui.mh||(isExtra()?"packa":"familj");if(seg==="schema")seg=isExtra()?"packa":"familj";
-  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
+  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["packa","Packa","bag"],["kontakter","Kontakter","phone"],["onska","Önskelistor","book"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
   let h=`<h1>Familjen AB</h1><div class="segnav">${segs.map(x=>`<button data-a="mh" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`;
   if(seg==="familj"&&!isExtra())return h+famPage();
   if(seg==="pengar"&&!isExtra())return h+vpCard()+expCard();
   if(seg==="packa")return h+packCard();
   if(seg==="kontakter")return h+contactsCard(false);
+  if(seg==="onska")return h+giftView();
   return h+viewScheduleInner();
 }
 /* ---------- screen-free days ---------- */
@@ -3131,6 +3154,11 @@ document.addEventListener("click",e=>{
     case"sch":ui.schOff=Number(v)===0?0:ui.schOff+Number(v);render();break;
     case"akind":ui.actKind=v;render();break;
     case"wkSwap":{const P=pat();safe(Store.settings({pattern:{...P,wkEven:P.wkOdd,wkOdd:P.wkEven}}));toast("Helgerna är bytta");break}
+    case"gOcc":ui.gOcc=v;render();break;
+    case"giftAdd":{const t=($("#gw-"+v)||{}).value||"",l=($("#gl-"+v)||{}).value||"";if(!t.trim()){($("#gw-"+v)||{focus(){}}).focus();return}const occ=ui.gOcc&&giftOccs().some(x=>x[0]===ui.gOcc)?ui.gOcc:giftOccs().filter(x=>ui.role==="parent"||!x[2]||x[2]===ui.child)[0][0];
+      safe(Store.add("onskelista",{child:v,occ,text:t.trim().slice(0,80),link:l.trim().slice(0,300),by:ui.role==="parent"?ui.adult:v}));toast(ui.role==="parent"?"Tillagd":"Önskat! 🎁");if(ui.role==="child")plusOne(1);break}
+    case"giftBuy":{const x=S.onskelista.find(y=>y.id===id);if(!x)return;const e=document.getElementById("gp-"+id),pv=e&&e.value!==""?Number(e.value)||0:0;safe(Store.update("onskelista",id,{boughtBy:ui.adult,paid:pv,boughtTs:Date.now()}));toast("Köpt ✓");break}
+    case"giftUndo":safe(Store.update("onskelista",id,{boughtBy:null,paid:0}));break;
     case"whEdit":ui.whEdit=!ui.whEdit;render();break;
     case"whTap":ui.whSel=ui.whSel===v?null:v;ui.helpFor=null;render();break;
     case"whSwap":{const k=v,ad=adults().map(a=>a.id);if(ad.length<2)break;const ex=S.perioder.filter(p=>p.from===k&&p.to===k);const cur=whoOn(k).a,nxt=ad[(ad.indexOf(cur)+1)%ad.length];

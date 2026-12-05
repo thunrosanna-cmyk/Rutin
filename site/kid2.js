@@ -245,7 +245,7 @@ window.__K2 = function (A) {
   /* ---------- Mer ---------- */
   function viewMore(c) {
     const tm = (window.RUTIN_THEME && RUTIN_THEME.get()) || "auto";
-    const L = [["k2sch", "", "school", "Mitt skolschema"], ["tab", "skola", "book", "Läxor, prov och coachen"], ["tab", "schema", "home", "Mina hem"],
+    const L = [["k2sch", "", "school", "Mitt skolschema"], ["tab", "skola", "book", "Läxor, prov och coachen"], ["tab", "onska", "star", "Min önskelista"], ["tab", "schema", "home", "Mina hem"],
       ["tab", "guider", "check", "Rutiner"], ["sub", "spel", "game", "Speltid"], ["sub", "checkin", "star", "Checka in"]];
     return `<div class="k2"><div class="k2top"><h1>Mer</h1></div><div class="k2more">${L.map(([a, v, i, t]) => `<button data-a="${a}" data-v="${v}">${li(i)}<span>${t}</span>${li("chev", "ch")}</button>`).join("")}</div>
       <div class="k2more"><button data-a="k2bav">${document.documentElement.classList.contains("nobav") ? li("star") : `<img class="k2bavi" src="${bavSrc(c)}" alt="">`}<span>Min bäver</span>${li("chev", "ch")}</button></div>
