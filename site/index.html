@@ -1486,7 +1486,7 @@ html .card.dincard .dtime.own,html.dk body .card.dincard .dtime.own{color:#18212
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 7.9 · 6 dec";
+const APPVER="App 8.0 · 6 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2845,8 +2845,8 @@ function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
 /* ---------- food: wishes, dinners and kitchen helpers ---------- */
 const dinnerTime=k=>(k&&(dinnerOn(k)||{}).time)||S.settings.dinnerTime||"17:30";
 const dinnerOn=k=>S.middag.find(m=>m.id===k||m.date===k)||null;
-const pname=id=>kids().some(k=>k.id===id)?kname(id):aname(id);
-function jobTxt(m,c){const j=[];if((m.cook||[]).includes(c))j.push("du hjälper till att laga");if(m.set===c)j.push("du dukar");if(m.clear===c)j.push("du dukar av");if(m.disk===c)j.push("du diskar");return j.join(", ")}
+const pname=id=>id==="alla"?"Alla":kids().some(k=>k.id===id)?kname(id):aname(id);
+function jobTxt(m,c){const j=[],A="alla";if((m.cook||[]).includes(A))j.push("alla lagar tillsammans");else if((m.cook||[]).includes(c))j.push("du hjälper till att laga");if(m.set===A)j.push("alla dukar");else if(m.set===c)j.push("du dukar");if(m.clear===A)j.push("alla dukar av");else if(m.clear===c)j.push("du dukar av");if(m.disk===A)j.push("alla diskar");else if(m.disk===c)j.push("du diskar");return j.join(", ")}
 const FEMO=[["tacos","🌮"],["pasta","🍝"],["spaget","🍝"],["lasagne","🍝"],["pizza","🍕"],["köttbull","🧆"],["lax","🐟"],["fisk","🐟"],["soppa","🍲"],["pannkak","🥞"],["kyckling","🍗"],["hamburg","🍔"],["sushi","🍣"],["korv","🌭"],["gröt","🥣"],["fil","🥣"],["yoghurt","🥣"],["flingor","🥣"],["müsli","🥣"],["smörgås","🥪"],["macka","🥪"],["ägg","🍳"],["sallad","🥗"],["wrap","🌯"],["ris","🍚"],["skol","🏫"],["frukt","🍎"],["smoothie","🥤"],["toast","🍞"],["potatis","🥔"],["burrito","🌯"],["nudlar","🍜"],["gryta","🍛"],["curry","🍛"],["paj","🥧"],["glass","🍦"],["kebab","🥙"],["pommes","🍟"],["biff","🥩"],["stek","🥩"],["fläsk","🥓"],["bacon","🥓"],["räk","🦐"],["mos","🥔"],["dumpling","🥟"],["ramen","🍜"],["thai","🍜"],["falafel","🧆"],["paella","🥘"],["omelett","🍳"],["våffl","🧇"],["kladdkak","🍰"],["tårta","🎂"],["fruktsallad","🍓"]];
 const femo=t=>{const l=(t||"").toLowerCase();const f=FEMO.find(x=>l.includes(x[0]));return f?f[1]:"🍽️"};
 const pini=id=>{const n=pname(id)||"?",all=[...kids().map(k=>k.name),...adults().map(a=>a.name)].filter(Boolean);return all.filter(x=>x.charAt(0)===n.charAt(0)).length>1?n.slice(0,2):n.charAt(0)};
@@ -3351,8 +3351,8 @@ document.addEventListener("click",e=>{
     case"dinDel":safe(Store.remove("middag",v));ui.matEdit=null;render();break;
     case"dinTime":{ui.matEdit=null;const cur=dinnerTime();const opts=["17:00","17:30","18:00","18:30","19:00"];const nx=opts[(opts.indexOf(cur)+1)%opts.length];safe(Store.settings({dinnerTime:nx}));toast("Middag kl "+tdot(nx));break}
     case"dinJob":{const k=v,job=b.dataset.c,m=dinnerOn(k)||{date:k},ks=kids().map(x=>x.id);let nv;
-      if(job==="cook"){const cur=m.cook||[],opts=[[],...ks.map(x=>[x]),...(ks.length>1?[ks]:[])],i=opts.findIndex(o=>o.length===cur.length&&o.every(x=>cur.includes(x)));nv=opts[(i+1)%opts.length]}
-      else{const opts=["",...ks],i=opts.indexOf(m[job]||"");nv=opts[(i+1)%opts.length]}
+      if(job==="cook"){const cur=m.cook||[],opts=[[],...ks.map(x=>[x]),...(ks.length>1?[ks]:[]),["alla"]],i=opts.findIndex(o=>o.length===cur.length&&o.every(x=>cur.includes(x)));nv=opts[(i+1)%opts.length]}
+      else{const opts=["",...ks,"alla"],i=opts.indexOf(m[job]||"");nv=opts[(i+1)%opts.length]}
       safe(Store.put("middag",k,{...m,date:k,cook:m.cook||[],[job]:nv,by:ui.adult}));render();break}
     case"dinRotate":{const wk=weekDays(ui.matOff||0),ks=kids().map(k=>k.id);if(!ks.length)return;
       wk.forEach((d,i)=>{const m=dinnerOn(d.k)||{date:d.k};const a=ks[i%ks.length],b=ks[(i+1)%ks.length];safe(Store.put("middag",d.k,{...m,date:d.k,cook:[a],set:b,disk:b,clear:"",by:ui.adult}))});toast("Köksjobben är fördelade");break}
