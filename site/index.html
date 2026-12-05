@@ -1272,7 +1272,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 5.0 · 5 dec";
+const APPVER="App 5.1 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2794,7 +2794,7 @@ function whereCard(){
   const editor=ed?`<div class="whedit"><b>Vanliga upplägget</b><div class="obpts">${PTYPES.map(([v,tt,d2])=>`<button class="obpty" data-a="setPt" data-v="${v}" aria-pressed="${ty===v}"><b>${tt}</b><small>${d2}</small></button>`).join("")}</div>
     ${ty==="vv"?`<div class="row"><label style="flex:1;min-width:140px">Jämna veckor hos<select class="pt2" data-k="vvEven">${opt("vvEven")}</select></label><label style="flex:1;min-width:140px">Byte på<select class="pt2" data-k="vvDay">${WDN.map((n,i)=>`<option value="${i+1}" ${String(P.vvDay||5)===String(i+1)?"selected":""}>${n}</option>`).join("")}</select></label></div>`
     :ty==="egen"?`<p class="small muted" style="margin:0">Inga fasta dagar. Tryck på dagarna ovan för att välja vem som har barnen.</p>`
-    :`<div class="row">${[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label style="flex:1;min-width:140px">${l}<select class="pt2" data-k="${k}">${opt(k)}</select></label>`).join("")}</div>`}
+    :`<div class="row">${[["mon","Måndag"],["tue","Tisdag"],["wed","Onsdag"],["thu","Torsdag"],["wkEven","Helg, jämn vecka"],["wkOdd","Helg, udda vecka"]].map(([k,l])=>`<label style="flex:1;min-width:140px">${l}<select class="pt2" data-k="${k}">${opt(k)}</select></label>`).join("")}</div><button class="btn small" data-a="wkSwap">⇄ Byt helger (jämna ↔ udda)</button>`}
     <p class="small muted" style="margin:0">Sparas direkt. Gäller alla veckor utom dagar ni bytt.</p></div>`:"";
   return `<div class="card plan wherec"><h2>${ic("home0")}Var är barnen?</h2>
     <p class="whnow">Idag hos <b>${esc(w.a?atitle(w.a):"inte bestämt")}</b>${ho?` · byte ${ho.days===0?"idag":ho.days===1?"imorgon":esc(fmtDay(ho.k))} till ${esc(((adult(ho.to)||{}).label||atitle(ho.to)).toLowerCase())}`:""}</p>
@@ -3119,6 +3119,7 @@ document.addEventListener("click",e=>{
       if(d.length>=g.steps.length){celebrate(`${g.title} klar!`,cheer()+" Du fixade alla steg!",3);if(ui.role==="child")notify(c,"guide",`${kname(c)} klarade "${g.title}"!`)}else{toast(cheer());plusOne(1)}break}
     case"sch":ui.schOff=Number(v)===0?0:ui.schOff+Number(v);render();break;
     case"akind":ui.actKind=v;render();break;
+    case"wkSwap":{const P=pat();safe(Store.settings({pattern:{...P,wkEven:P.wkOdd,wkOdd:P.wkEven}}));toast("Helgerna är bytta");break}
     case"whEdit":ui.whEdit=!ui.whEdit;render();break;
     case"whTap":{const k=v,ad=adults().map(a=>a.id);if(ad.length<2)break;const ex=S.perioder.filter(p=>p.from===k&&p.to===k);const cur=whoOn(k).a,nxt=ad[(ad.indexOf(cur)+1)%ad.length];
       ex.forEach(p=>safe(Store.remove("perioder",p.id)));S.perioder=S.perioder.filter(p=>!(p.from===k&&p.to===k));
