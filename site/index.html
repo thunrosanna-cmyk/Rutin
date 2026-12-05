@@ -1251,6 +1251,8 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .giftrow.bought .t{opacity:.7}.giftpay{margin-top:6px;gap:6px}.giftpay input{max-width:110px}.giftadd{gap:6px;margin-top:8px;flex-wrap:wrap}.giftadd input{flex:1;min-width:140px}
 .glink2{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;padding:0 4px;cursor:pointer;min-height:0}
 .giftkh>*:first-child:not(h2){width:40px!important;height:40px!important;flex:none}.giftkh img{width:40px;height:40px}
+.whd.help{box-shadow:0 0 0 3px #EC4899 inset,0 0 0 2px #EC4899}.whd.help.trip{box-shadow:0 0 0 3px #F5B82E inset,0 0 0 3px #EC4899}
+.mday.help,.cwd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1277,7 +1279,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 5.6 · 5 dec";
+const APPVER="App 5.7 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2548,7 +2550,7 @@ function calView(focus){
     const y=sd.getFullYear(),m=sd.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,st=new Date(y,m,1-off);
     title=`<h2>${MON[m].charAt(0).toUpperCase()+MON[m].slice(1)} <span>${y}</span></h2>`;
     body=`<div class="mgrid">${["M","T","O","T","F","L","S"].map(x=>`<div class="wdh">${x}</div>`).join("")}${Array.from({length:42},(_,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);const k=dkey(d),w=whoOn(k),acts=actsOn(k,focus),ts=tasksOn(k,focus);
-      return `<button class="mday ${d.getMonth()!==m?"out":""} ${k===t?"today":""} ${isLov(k)?"lov":""}" data-a="cd" data-v="${k}" aria-pressed="${k===sel}" aria-label="${esc(fmtDay(k))}, ${esc(hosTxt(w.a))}"><span class="n">${d.getDate()}</span><span class="dots">${[...new Set([...ts.map(x=>x.kind==="prov"?"#E5484D":"#8B5CF6"),...acts.map(a=>byKid&&a.child!=="alla"?kidc(a.child):evc(a))])].slice(0,4).map(c=>`<i style="background:${c}"></i>`).join("")}</span><span class="bar ${pcls(w.a)}"></span></button>`}).join("")}</div>
+      return `<button class="mday ${d.getMonth()!==m?"out":""} ${k===t?"today":""} ${isLov(k)?"lov":""} ${P&&helpOn(k).length?"help":""}" data-a="cd" data-v="${k}" aria-pressed="${k===sel}" aria-label="${esc(fmtDay(k))}, ${esc(hosTxt(w.a))}"><span class="n">${d.getDate()}</span><span class="dots">${[...new Set([...ts.map(x=>x.kind==="prov"?"#E5484D":"#8B5CF6"),...acts.map(a=>byKid&&a.child!=="alla"?kidc(a.child):evc(a))])].slice(0,4).map(c=>`<i style="background:${c}"></i>`).join("")}</span><span class="bar ${pcls(w.a)}"></span></button>`}).join("")}</div>
       <div class="wklegend">${adults().map(a=>`<span class="par ${pcls(a.id)}"><i></i>${esc(atitle(a.id))}</span>`).join("")}</div>${legend}
       <h3 style="margin-top:4px">${esc(fmtDay(sel).charAt(0).toUpperCase()+fmtDay(sel).slice(1))}</h3>${evRows(sel)}`;
   }else if(v==="vecka"){
@@ -2561,7 +2563,7 @@ function calView(focus){
       actsOn(k,c).filter(a=>["traning","aktivitet","hamtning"].includes(atype(a))).forEach(a=>{const key=a.title+a.time;if(seen.has(key))return;seen.add(key);out.push({e:KI(a.title)||(atype(a)==="hamtning"?"🚗":atype(a)==="aktivitet"?"⭐":"🏃"),l:tdot(a.time)||"",col:byKid&&a.child!=="alla"?kidc(a.child):"",cls:"tr"})});
       return out};
     const noSchool=P?kids().filter(kd=>!Object.keys(((S.settings.lessons||{})[kd.id])||{}).length):[];
-    body=`<div class="cwk">${days.map(d=>{const k=dkey(d),w=whoOn(k),its=imp(k,focus);return `<button class="cwd ${pcls(w.a)} ${k===t?"today":""}" data-a="cd" data-v="${k}" aria-pressed="${k===sel}" aria-label="${esc(fmtDay(k))}"><span class="dn">${"MTOTFLS"[(d.getDay()+6)%7]}</span><b>${d.getDate()}</b><span class="ics">${its.slice(0,5).map(x=>`<i class="${x.cls} ${x.dn?"done":""}" ${x.col?`style="box-shadow:inset 0 -3px 0 ${x.col}"`:""}>${x.e}<small>${esc(x.l)}</small></i>`).join("")}${its.length>5?`<em>+${its.length-5}</em>`:""}</span></button>`}).join("")}</div>
+    body=`<div class="cwk">${days.map(d=>{const k=dkey(d),w=whoOn(k),its=imp(k,focus);return `<button class="cwd ${pcls(w.a)} ${k===t?"today":""} ${P&&helpOn(k).length?"help":""}" data-a="cd" data-v="${k}" aria-pressed="${k===sel}" aria-label="${esc(fmtDay(k))}"><span class="dn">${"MTOTFLS"[(d.getDay()+6)%7]}</span><b>${d.getDate()}</b><span class="ics">${its.slice(0,5).map(x=>`<i class="${x.cls} ${x.dn?"done":""}" ${x.col?`style="box-shadow:inset 0 -3px 0 ${x.col}"`:""}>${x.e}<small>${esc(x.l)}</small></i>`).join("")}${its.length>5?`<em>+${its.length-5}</em>`:""}</span></button>`}).join("")}</div>
       <div class="wklegend">${adults().map(a=>`<span class="par ${pcls(a.id)}"><i></i>${esc(atitle(a.id))}</span>`).join("")}</div>${byKid?`<div class="klegend">${kids().map(k=>`<span><i style="background:${kidc(k.id)}"></i>${esc(k.name)}</span>`).join("")}</div>`:""}
       ${noSchool.length?`<div class="schoolnudge">🏫<div class="grow"><b>Vill du lägga in skolschemat?</b><span>Fota schemat så läser AI av lektionerna, eller skriv in dem.</span></div><div class="row" style="gap:6px">${noSchool.map(kd=>`<button class="btn small" data-a="goSchool" data-v="${esc(kd.id)}">${esc(kd.name)}</button>`).join("")}</div></div>`:""}
       <h3 class="selday">${esc(fmtDay(sel).charAt(0).toUpperCase()+fmtDay(sel).slice(1).replace(/\.$/,""))}</h3>${evRows(sel)}`;
@@ -2819,7 +2821,7 @@ function whereCard(){
   const col=a=>a==="both"?"var(--good)":aidx(a)?"var(--pb)":"var(--pa)";
   const weeks=[0,1,2,3].map(o=>{const ks=Array.from({length:7},(_,i)=>{const x=new Date(base);x.setDate(base.getDate()+o*7+i);return dkey(x)});
     return `<div class="whw"><span class="whn">v.${isoWeek(ks[0])}</span>${ks.map(k=>{const v=whoOn(k),ch=S.perioder.some(p=>p.from===k&&p.to===k),d=parseK(k),tr=tripsOn(k);
-      return `<button class="whd ${k===t?"today":""} ${k<t?"past":""} ${tr.length?"trip":""} ${ui.whSel===k?"sel":""}" style="--wc:${v.a?col(v.a):"var(--surface-2)"}" data-a="whTap" data-v="${k}" aria-label="${esc(fmtDay(k))}: ${esc(v.a?atitle(v.a):"inte bestämt")}${tr.map(r=>", "+esc(aname(r.adult))+" bortrest").join("")}. Tryck för att byta"><small>${WD[d.getDay()].slice(0,1).toUpperCase()}</small><b>${d.getDate()}</b>${ch?"<i>⇄</i>":""}${tr.length?`<em>✈</em>`:""}${helpOn(k).length?`<u></u>`:""}</button>`}).join("")}</div>`}).join("");
+      return `<button class="whd ${k===t?"today":""} ${k<t?"past":""} ${tr.length?"trip":""} ${helpOn(k).length?"help":""} ${ui.whSel===k?"sel":""}" style="--wc:${v.a?col(v.a):"var(--surface-2)"}" data-a="whTap" data-v="${k}" aria-label="${esc(fmtDay(k))}: ${esc(v.a?atitle(v.a):"inte bestämt")}${tr.map(r=>", "+esc(aname(r.adult))+" bortrest").join("")}. Tryck för att byta"><small>${WD[d.getDay()].slice(0,1).toUpperCase()}</small><b>${d.getDate()}</b>${ch?"<i>⇄</i>":""}${tr.length?`<em>✈</em>`:""}</button>`}).join("")}</div>`}).join("");
   const opt=k=>adults().map(a=>`<option value="${esc(a.id)}" ${P[k]===a.id?"selected":""}>${esc(atitle(a.id))}</option>`).join("");
   const editor=ed?`<div class="whedit"><b>Vanliga upplägget</b><div class="obpts">${PTYPES.map(([v,tt,d2])=>`<button class="obpty" data-a="setPt" data-v="${v}" aria-pressed="${ty===v}"><b>${tt}</b><small>${d2}</small></button>`).join("")}</div>
     ${ty==="vv"?`<div class="row"><label style="flex:1;min-width:140px">Jämna veckor hos<select class="pt2" data-k="vvEven">${opt("vvEven")}</select></label><label style="flex:1;min-width:140px">Byte på<select class="pt2" data-k="vvDay">${WDN.map((n,i)=>`<option value="${i+1}" ${String(P.vvDay||5)===String(i+1)?"selected":""}>${n}</option>`).join("")}</select></label></div>`
@@ -2834,7 +2836,7 @@ function whereCard(){
       ${H.map(h=>`<div class="note" style="background:#FCE7F3;color:#5b1739">${esc(helpTxt(h))}${h.shared===false?" · 🔒 bara du":""}<button class="x" data-a="del" data-c="hjalp" data-id="${esc(h.id)}" aria-label="Ta bort">×</button></div>`).join("")}
       ${ui.helpFor===k&&ui.helpSrc==="wh"?helpForm(k):`<div class="row"><button class="btn small" data-a="whSwap" data-v="${k}">${ch?"↩ Tillbaka till vanligt":"⇄ Byt till "+esc(oth?((oth.label||oth.name)||"").toLowerCase():"")}</button><button class="btn small" data-a="helpFor" data-src="wh" data-v="${k}">＋ Hjälp / barnvakt</button></div>`}</div>`})()}
     ${(()=>{const t4=new Date(base);t4.setDate(t4.getDate()+27);const e4=dkey(t4),TR=S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=dkey(base)&&r.from<=e4).sort((a,b)=>a.from.localeCompare(b.from));return TR.length?`<div class="whtrips">${TR.map(r=>`<span>✈ <b>${esc(aname(r.adult))}</b> ${r.place?"i "+esc(r.place)+" ":"bortrest "}${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}</span>`).join("")}</div>`:""})()}
-    <p class="small muted" style="margin:0">Tryck på en dag för att byta förälder eller lägga in hjälp, t.ex. mormor. ⇄ = ändrad dag, rosa prick = hjälp. Gul ring ✈ = en förälder är utomlands eller bortrest.</p>
+    <p class="small muted" style="margin:0">Tryck på en dag för att byta förälder eller lägga in hjälp, t.ex. mormor. ⇄ = ändrad dag, rosa ring = hjälp (t.ex. mormor). Väljer du "bara jag" ser bara du och hjälparen ringen. Gul ring ✈ = en förälder är utomlands eller bortrest.</p>
     <div class="row"><button class="btn small ghost" data-a="pseg" data-v="byten">✈ Lägg in resa</button></div><button class="btn small ${ed?"primary":""}" data-a="whEdit">${ed?"Klar med upplägget":"Ändra vanliga upplägget"}</button>${editor}</div>`}
 function viewScheduleInner(){
   const P=ui.role==="parent", t=dkey(), base=new Date();base.setHours(0,0,0,0);const dow=(base.getDay()+6)%7;base.setDate(base.getDate()-dow+ui.schOff*7);
