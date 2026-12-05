@@ -1254,6 +1254,18 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .whd.help{box-shadow:0 0 0 3px #EC4899 inset,0 0 0 2px #EC4899}.whd.help.trip{box-shadow:0 0 0 3px #F5B82E inset,0 0 0 3px #EC4899}
 .mday.help,.cwd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .hfrow{justify-content:center;gap:10px;margin-top:6px}.hfrow .btn{flex:1;max-width:200px;justify-content:center}.btn.hfsave{background:#EC4899!important;color:#fff!important;border-color:#EC4899!important;font-weight:800}
+.kc2s{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.kc2{background:#fff;color:#18212F;border-radius:22px;padding:16px;border-top:7px solid var(--kc);box-shadow:0 4px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px}
+.kc2 *{color:inherit}.kc2h{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer}.kc2h>:first-child{width:48px!important;height:48px!important;min-width:48px;flex:none;overflow:hidden;border-radius:50%}.kc2h>:first-child img,.kc2h>svg{width:48px!important;height:48px!important}.kc2h b{font-size:24px;font-weight:800;flex:1}
+.kc2where{font-size:14px;font-weight:800;background:#EEF2F7;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.kc2sec h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#6B7585!important;font-weight:800}
+.kc2r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#F3F5F9;margin-bottom:6px;border-left:5px solid var(--kc)}
+.kc2r.past{opacity:.45}.kc2r.now{background:#FFF4D6;border-left-color:#F5B82E}.kc2t{display:flex;flex-direction:column;font-size:19px;font-weight:800;min-width:58px;font-variant-numeric:tabular-nums}.kc2t small{font-size:13px;color:#6B7585!important;font-weight:700}
+.kc2r .ic{width:30px;height:30px;flex:none}.kc2x{font-size:18px;font-weight:700;line-height:1.25}.kc2now{background:#F5B82E;color:#18212F;border-radius:8px;padding:1px 7px;font-size:13px}
+.kc2free{font-size:22px;font-weight:800;padding:8px 2px}.kc2next{background:var(--kc);border-radius:14px;padding:10px 14px}.kc2next *{color:#fff!important}.kc2next small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.9}.kc2next b{font-size:18px}
+.kc2task{font-size:17px;font-weight:800;padding:10px 12px;border-radius:14px;background:#EFE9FF;margin-bottom:6px}.kc2task.pv{background:#FFE3E0}.kc2task.dn{opacity:.5}.kc2task span{font-weight:600}
+.kc2gs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kc2g{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:#F3F5F9;font-size:15px}.kc2g span{font-weight:800;min-width:26px}.kc2g i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--kc)}.kc2g.ok{background:#E3F6EA}
+.kc2add{background:#F3F5F9;border:2px dashed #C9D1DD;border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:16px;color:#18212F;cursor:pointer}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1280,7 +1292,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 6.1 · 5 dec";
+const APPVER="App 6.2 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2583,13 +2595,18 @@ function calView(focus){
 const PLANS=["Är med pappa","Är med mamma","Går hem med kompis","Hos kompis","Sover över hos kompis","Kompis kommer hem","Kompis sover över","Träning","Kalas hos","Hämtas hos mamma","Hämtas hos pappa","Fritids"];
 function kidNext(c,k){const d=parseK(k);for(let i=1;i<=10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const kk=dkey(x),it=familyItems(kk).filter(y=>!y.anchor&&y.who.includes(c)).sort((a,b)=>toMin(a.t)-toMin(b.t))[0];if(it)return{k:kk,it}}return null}
 function kidRut(c,k){const l=getLog(c,k)||{},pr=l.guides||{};return guides(c).map(g=>{const n=(pr[g.id]||[]).length;return`<span class="krut ${n>=g.steps.length?"ok":n?"half":""}">${n>=g.steps.length?"✓":n?n+"/"+g.steps.length:"○"} ${esc(g.title)}</span>`}).join("")}
-function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k);
-  return `<div class="kcols" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"150px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)),ts=tasksOn(k,kd.id);
-    return `<div class="kcol" style="--kc:${kidc(kd.id)}"><button class="kch" data-a="pick" data-v="${esc(kd.id)}">${ava(kd.id)}<b>${esc(kd.name)}</b></button>
-      ${ts.map(x=>`<div class="kct ${x.kind==="prov"?"pv":""} ${x.done?"dn":""}">${x.kind==="prov"?"📝 Prov":"📚 Läxa"}<span>${esc((x.subject?x.subject+": ":"")+x.title)}</span></div>`).join("")}
-      ${its.length?its.map(x=>{const tm=toMin(x.t),past=isT&&(x.e?toMin(x.e):tm+1)<=nowm,now=isT&&tm<=nowm&&x.e&&toMin(x.e)>nowm;return `<div class="kci ${past?"past":""} ${now?"now":""}"><span class="kt">${esc(tdot(x.t))}</span>${ic(x.icon)}<span>${esc(x.title)}${x.e?` <span class="muted">–${esc(tdot(x.e))}</span>`:""}</span></div>`}).join(""):(()=>{const nx=kidNext(kd.id,k);return `<p class="kfree">Ledig dag 🌤️</p>${nx?`<p class="small muted" style="margin:0">Nästa: ${esc(WD[parseK(nx.k).getDay()].slice(0,3))} ${esc(tdot(nx.it.t))} ${esc(nx.it.title)}</p>`:""}`})()}
-      <div class="kruts">${kidRut(kd.id,k)}</div>
-      <button class="kadd" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Plan, t.ex. går hem med kompis</button></div>`}).join("")}</div>`}
+function kidRutRel(c,k){const acts=actsOn(k,c);return guides(c,k).filter(g=>g.id==="efter"?schoolOn(c,k):g.id==="traning"?acts.some(a=>atype(a)==="traning"):true)}
+function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
+  return `<div class="kc2s">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
+    const up=isT?its.find(x=>(x.e?toMin(x.e):toMin(x.t)+1)>nowm):null,nx=up?null:kidNext(kd.id,k);
+    const rows=its.map(x=>{const tm=toMin(x.t),past=isT&&(x.e?toMin(x.e):tm+1)<=nowm,now=isT&&tm<=nowm&&x.e&&toMin(x.e)>nowm;return `<div class="kc2r ${past?"past":""} ${now?"now":""}"><span class="kc2t">${esc(tdot(x.t))}${x.e?`<small>–${esc(tdot(x.e))}</small>`:""}</span>${ic(x.icon)}<span class="kc2x">${esc(x.title)}${now?` <b class="kc2now">Nu</b>`:""}</span></div>`}).join("");
+    const R=kidRutRel(kd.id,k).map(g=>{const n=(pr[g.id]||[]).length,t=g.steps.length,ok=n>=t;return `<div class="kc2g ${ok?"ok":n?"half":""}"><span>${ok?"✓":n?n+"/"+t:"○"}</span><b>${esc(g.title)}</b><i style="--p:${t?Math.round(n/t*100):0}%"></i></div>`}).join("");
+    return `<div class="kc2" style="--kc:${kidc(kd.id)}"><button class="kc2h" data-a="pick" data-v="${esc(kd.id)}">${ava(kd.id)}<b>${esc(kd.name)}</b>${w.a?`<span class="kc2where">🏠 ${esc(hosTxt(w.a))}</span>`:""}</button>
+      ${ts.length?`<div class="kc2sec"><h4>Skola</h4>${ts.map(x=>`<div class="kc2task ${x.kind==="prov"?"pv":""} ${x.done?"dn":""}">${x.kind==="prov"?"📝 Prov":"📚 Läxa"} <span>${esc((x.subject?x.subject+": ":"")+x.title)}</span>${x.done?" ✓":""}</div>`).join("")}</div>`:""}
+      <div class="kc2sec"><h4>Idag</h4>${rows||`<div class="kc2free">Ledig dag 🌤️</div>`}</div>
+      ${up?`<div class="kc2next"><small>Nästa</small><b>${esc(tdot(up.t))} ${esc(up.title)}</b></div>`:nx?`<div class="kc2next"><small>Nästa</small><b>${esc(fmtDay(nx.k).replace(/\.$/,""))} ${esc(tdot(nx.it.t))} · ${esc(nx.it.title)}</b></div>`:""}
+      ${R?`<div class="kc2sec"><h4>Rutiner</h4><div class="kc2gs">${R}</div></div>`:""}
+      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse, t.ex. går hem med kompis</button></div>`}).join("")}</div>`}
 /* ---------- food: wishes, dinners and kitchen helpers ---------- */
 const dinnerTime=()=>S.settings.dinnerTime||"17:30";
 const dinnerOn=k=>S.middag.find(m=>m.id===k||m.date===k)||null;
