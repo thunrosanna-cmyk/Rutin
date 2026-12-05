@@ -1,5 +1,5 @@
 // RUTIN service worker: startar utan täckning, hämtar alltid nyaste versionen när nätet finns.
-const CACHE = 'rutin-v62';
+const CACHE = 'rutin-v63';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())

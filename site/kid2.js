@@ -154,6 +154,10 @@ window.__K2 = function (A) {
     if (lt.length) h += `<button class="k2alert" data-a="tab" data-v="skola">${li("alarm")}<span>${lt.length > 1 ? lt.length + " läxor är sena" : "En läxa är sen"}: ${esc(lt.map(x => x.subject || x.title).join(", "))}</span>${li("chev", "ch")}</button>`;
     const prov = openTasks(c).filter(t => t.kind === "prov" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7)[0];
     if (prov) { const n = daysUntil(prov.due); h += `<button class="k2alert pv" data-a="tab" data-v="skola">${li("book")}<span><b>${esc(prov.subject || prov.title)}prov</b> ${n === 0 ? "idag" : n === 1 ? "imorgon" : "om " + n + " dagar"}${prov.prep ? ` · plugga ${prov.prep} gånger innan` : ""}</span>${li("chev", "ch")}</button>`; }
+    // skolhändelser: simning, skridskor …
+    if (A.schoolEvs) { const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm);
+      A.schoolEvs(c, k).forEach(a => { h += `<div class="k2alert pk">${li("bag")}<span><b>Idag: ${esc(a.title)}</b>${a.pack ? " · ta med " + esc(a.pack.charAt(0).toLowerCase() + a.pack.slice(1)) : ""}</span></div>`; });
+      A.schoolEvs(c, tk).forEach(a => { const pk = "pack_" + a.id + "_" + tk, ok = (l.mal || []).includes(pk); h += `<button class="k2alert pk" data-a="k2mal" data-v="${esc(pk)}" aria-pressed="${ok}">${li("bag")}<span><b>Imorgon: ${esc(a.title)}</b> · ${ok ? "packat ✓" : "packa " + esc((a.pack || "det du behöver").charAt(0).toLowerCase() + (a.pack || "det du behöver").slice(1)) + " ikväll"}</span>${ok ? li("check", "ch") : ""}</button>`; }); }
     // påminnelse kvällen innan skoldag
     { const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm), twd = tm.getDay(), school = A.schoolOn ? A.schoolOn(c, tk) : (twd > 0 && twd < 6 && lessonsFor(c, tk).length);
       const lk = "klader_" + tk;

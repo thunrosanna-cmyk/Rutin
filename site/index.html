@@ -1373,7 +1373,7 @@ html .card.lightc .giftadd .btn:not(.primary),html.dk body .card.lightc .giftadd
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 7.1 · 6 dec";
+const APPVER="App 7.2 · 6 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1461,7 +1461,13 @@ const guidesRaw=(c=gKid())=>{const K=(S.settings.kguides||{})[c];return Array.is
 function schoolOn(c,k){if(isLov(k))return false;const wd=parseK(k).getDay();if(wd<1||wd>5)return false;const L=(S.settings.lessons||{})[c]||{},has=[1,2,3,4,5].some(d=>(L[d]||[]).length);return !has||lessonsFor(c,k).length>0||actsOn(k,c).some(a=>atype(a)==="skola")}
 const SCHOOLSTEP=/väsk|kläder till imorgon|ta med snacks/i;
 const guides=(c=gKid(),k=dkey())=>{const G=guidesRaw(c);if(!c)return G;const tm=parseK(k);tm.setDate(tm.getDate()+1);const sT=schoolOn(c,k),sM=schoolOn(c,dkey(tm));
-  return G.map(g=>{const chk=g.id==="kvall"?sM:g.id==="morgon"?sT:true;if(chk)return g;const st=g.steps.filter(x=>!SCHOOLSTEP.test(x[1]||""));return st.length&&st.length<g.steps.length?{...g,steps:st}:g})};
+  const evT=schoolEvs(c,k),evM=schoolEvs(c,dkey(tm));
+  return G.map(g=>{const chk=g.id==="kvall"?sM:g.id==="morgon"?sT:true;let r=g;if(!chk){const st=g.steps.filter(x=>!SCHOOLSTEP.test(x[1]||""));if(st.length&&st.length<g.steps.length)r={...g,steps:st}}
+    const ev=g.id==="kvall"?evM:g.id==="morgon"?evT:[];if(ev.length){const add=ev.map(a=>[SKICON(a),(g.id==="kvall"?"Packa till ":"Ta med till ")+a.title+(a.pack?": "+a.pack:""),3]),steps=[...r.steps];let i=steps.findIndex(x=>/packa väskan/i.test(x[1]||""));i=i<0?Math.min(2,steps.length):i+1;steps.splice(i,0,...add);r={...r,steps}}
+    return r})};
+const schoolEvs=(c,k)=>c?actsOn(k,c).filter(a=>atype(a)==="skola"):[];
+const SKOLEV=[["Simning","🏊","Badkläder, handduk och schampo"],["Skridskor","⛸️","Skridskor, hjälm och varma kläder"],["Utflykt","🥾","Matsäck, vattenflaska och kläder efter väder"],["Idrott ute","🏃","Ombyte och skor för ute"],["Matsäck","🥪","Matsäck och vattenflaska"]];
+const SKICON=a=>/sim|bad/i.test(a.title)?"bottle":/matsäck|utflykt/i.test(a.title)?"snacks":"tshirt";
 function setGuides(next){const c=gKid(),kg={...(S.settings.kguides||{}),[c]:next};S.settings={...S.settings,kguides:kg};return safe(Store.settings({kguides:kg}))}
 function stars(c){let n=0;S.logs.filter(l=>l.child===c).forEach(l=>{n+=routsFor(c).filter(r=>!r.parent&&status(r,l,c)).length;Object.entries(l.guides||{}).forEach(([g,d])=>{const G=guides(c,l.date).find(x=>x.id===g);if(G&&d.length>=G.steps.length)n+=3})});
   n+=S.study.filter(s=>s.child===c&&s.passed).length*5;n+=S.study.filter(s=>s.child===c&&s.trophy).reduce((a,s)=>a+({brons:2,silver:4,guld:7}[s.trophy]||0),0);n+=allDoneDays(c)*5;return n}
@@ -1709,7 +1715,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   gamCheck();
   setTimeout(lateCheck,0);
 }
-let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
+let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,schoolEvs,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
 const APPLINK=location.origin+location.pathname.replace(/index\.html$/,"");const HOST=()=>window.RUTIN_HOST||null;
 const slug=(n,taken)=>{const b=(n||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")||"person";let id=b,i=2;while(taken.includes(id))id=b+i++;return id};
 function obInit(){if(!ui.ob)ui.ob={step:0,fam:S.settings.familyName||(HOST()&&HOST().familyName&&HOST().familyName())||"",adults:allAdults().map(a=>({...a})),kids:kids().map(k=>({...k})),pattern:{...pat()}};return ui.ob}
@@ -1952,6 +1958,7 @@ function viewHome(){
   else s+=`<div class="gnow"><div><div class="lbl">Idag</div><div class="big">Lugn dag</div><p class="small" style="font-weight:700">Inget mer inlagt idag.</p></div>${ic("chair")}</div>`;
   // important tiles
   const T=[];
+  {const tm=new Date();tm.setDate(tm.getDate()+1);const tk=dkey(tm);kids().forEach(kd=>{schoolEvs(kd.id,dkey()).forEach(a=>T.push(["skolatab",`Idag: ${a.title}`,`${kd.name}${a.pack?": "+a.pack:""}`,"#DDF4E8","pick",kd.id]));schoolEvs(kd.id,tk).forEach(a=>T.push(["bag",`Packa till imorgon`,`${kd.name}: ${a.title}${a.pack?" · "+a.pack:""}`,"#FFF1C9","pick",kd.id]))})}
   kids().forEach(kd=>taskAlerts(kd.id).forEach(({x,today})=>T.push([x.kind==="prov"?"plugga":"book",`${x.kind==="prov"?"Prov":"Läxa"} ${today?"idag":"imorgon"}`,`${kd.name}: ${x.subject||x.title}`,x.kind==="prov"&&today?"#FFD9D2":"#E3ECFF","pick",kd.id])));
   kids().forEach(kd=>{const lt=lateTasks(kd.id);if(lt.length)T.push(["alarm","Sen läxa",`${kd.name}: ${lt.map(x=>x.subject||x.title).join(", ")}`,"#FFD9D2","lxGo",kd.id])});
   helpOn(k).forEach(h=>T.push(["car","Hjälp idag",helpTxt(h),"#FCE7F3","tab","schema"]));
@@ -2629,22 +2636,25 @@ function taskRows(k,c){const ts=tasksOn(k,c);if(!ts.length)return"";
   return `<div class="dtasks">${ts.map(x=>`<div class="dtask ${x.kind==="prov"?"pv":""} ${x.done?"dn":""}">${x.kind==="prov"?"📝":"📚"}<div class="grow">${x.kind==="prov"?"Prov":"Läxa"}${x.subject?" · "+esc(x.subject):""}: ${esc(x.title)}<small>${c?"":esc(kname(x.child))+" · "}${x.done?"Klar":"Ska vara klar "+esc(fmtDay(x.due).replace(/\.$/,""))}</small></div>${ui.role==="parent"?`<button class="x" data-a="del" data-c="tasks" data-id="${esc(x.id)}" aria-label="Ta bort">×</button>`:""}</div>`).join("")}</div>`}
 function qaForm(k,focus){const q=ui.qa||{},kind=q.kind||"läxa",task=kind==="läxa"||kind==="prov",ks=kids();let c=q.child||focus||(ks[0]||{}).id;if(task&&c==="alla")c=(ks[0]||{}).id;const dt=q.date||k;
   return `<div class="dayedit qa" id="qaform"><b>Lägg till i schemat</b>
-    <div class="chips">${[["plan","👋 Plan"],["läxa","📚 Läxa"],["prov","📝 Prov"],["traning","⚽ Träning"],["aktivitet","⭐ Annat"]].map(([v,l])=>`<button class="chip" data-a="qaKind" data-v="${v}" aria-pressed="${kind===v}">${l}</button>`).join("")}</div>
+    <div class="chips">${[["plan","👋 Plan"],["skola","🏫 Skolan"],["läxa","📚 Läxa"],["prov","📝 Prov"],["traning","⚽ Träning"],["aktivitet","⭐ Annat"]].map(([v,l])=>`<button class="chip" data-a="qaKind" data-v="${v}" aria-pressed="${kind===v}">${l}</button>`).join("")}</div>
     <div class="chips">${ks.map(kd=>`<button class="chip" data-a="qaKid" data-v="${esc(kd.id)}" aria-pressed="${c===kd.id}">${esc(kd.name)}</button>`).join("")}${task?"":`<button class="chip" data-a="qaKid" data-v="alla" aria-pressed="${c==="alla"}">Alla barn</button>`}</div>
     <label for="qaDate">${task?"Ska vara klar":"Datum"}<input type="date" id="qaDate" value="${esc(dt)}"></label>
     ${task?`<div class="row"><label for="qaSub" style="flex:1;min-width:110px">Ämne<input id="qaSub" type="text" value="${esc(q.sub||"")}" placeholder="T.ex. Engelska"></label><label for="qaTitle" style="flex:2;min-width:150px">Vad?<input id="qaTitle" type="text" value="${esc(q.title||"")}" placeholder="${kind==="prov"?"T.ex. Prov kapitel 4":"T.ex. Glosor sida 12"}"></label></div>${kind==="prov"?`<div class="row"><label for="qaPrep" style="flex:1;min-width:110px">Plugga antal gånger innan<select id="qaPrep">${[1,2,3,4].map(n=>`<option ${Number(q.prep||2)===n?"selected":""}>${n}</option>`).join("")}</select></label><label for="qaSend" style="flex:1;min-width:130px">Skicka "jag klarar det" senast<input type="date" id="qaSend" value="${esc(q.send||"")}"></label></div>`:""}`
+    :kind==="skola"?`<p class="small muted" style="margin:0">T.ex. när skolan mailar om simning. Barnet och ni får en påminnelse att packa dagen innan.</p><div class="chips">${SKOLEV.map(([n,e])=>`<button class="chip" data-a="qaSkol" data-v="${esc(n)}" aria-pressed="${q.title===n}">${e} ${esc(n)}</button>`).join("")}</div>
+      <label for="qaTitle">Vad händer?<input id="qaTitle" type="text" value="${esc(q.title||"")}" placeholder="T.ex. Simning"></label><label for="qaPack">Packa<input id="qaPack" type="text" value="${esc(q.pack||"")}" placeholder="T.ex. badkläder och handduk"></label>
+      <label for="qaTime">Tid (frivilligt)<input type="time" id="qaTime" value="${esc(q.time||"")}"></label>`
     :`${kind==="plan"?`<div class="chips">${PLANS.map(x=>`<button class="chip" data-a="qaPreset" data-v="${esc(x)}" aria-pressed="${q.title===x}">${esc(x)}</button>`).join("")}</div>`:""}<div class="row"><label for="qaTitle" style="flex:2;min-width:150px">Vad?<input id="qaTitle" type="text" value="${esc(q.title||"")}" placeholder="${kind==="traning"?"T.ex. Fotboll Alsike":kind==="plan"?"T.ex. Går hem med kompis":"T.ex. Kalas hos Elsa"}"></label>${kind==="plan"?`<label for="qaWith" style="flex:1;min-width:110px">Med vem?<input id="qaWith" type="text" value="${esc(q.with||"")}" placeholder="T.ex. Edith"></label>`:""}</div>
       <div class="row"><label for="qaTime" style="flex:1;min-width:100px">Börjar<input type="time" id="qaTime" value="${esc(q.time||"18:00")}"></label><label for="qaEnd" style="flex:1;min-width:100px">Slutar<input type="time" id="qaEnd" value="${esc(q.end!=null?q.end:"19:00")}"></label></div>
       <div class="seg"><button data-a="qaRep" data-v="" aria-pressed="${!q.rep}">Bara denna dag</button><button data-a="qaRep" data-v="1" aria-pressed="${!!q.rep}">Alla ${esc(WD[parseK(dt).getDay()])}</button></div>`}
     <div class="row hfrow"><button class="btn hfsave" data-a="qaSave">Spara</button><button class="btn ghost" data-a="qaClose">Avbryt</button></div></div>`}
-function qaKeep(){const q=ui.qa=ui.qa||{};[["qaTitle","title"],["qaSub","sub"],["qaPrep","prep"],["qaSend","send"],["qaTime","time"],["qaEnd","end"],["qaDate","date"],["qaWith","with"]].forEach(([id,f])=>{const el=$("#"+id);if(el)q[f]=el.value})}
+function qaKeep(){const q=ui.qa=ui.qa||{};[["qaTitle","title"],["qaPack","pack"],["qaSub","sub"],["qaPrep","prep"],["qaSend","send"],["qaTime","time"],["qaEnd","end"],["qaDate","date"],["qaWith","with"]].forEach(([id,f])=>{const el=$("#"+id);if(el)q[f]=el.value})}
 function calView(focus){
   const P=ui.role==="parent",v=ui.cv||"vecka",sel=ui.cd||dkey(),sd=parseK(sel),t=dkey();
   if(P&&!focus)focus=ui.calKid||null;
   const byKid=!focus&&kids().length>1;
   const seg=`<div class="calseg">${[["dag","Dag"],["vecka","Vecka"],["manad","Månad"]].map(x=>`<button data-a="cv" data-v="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join("")}</div>`;
   const kidSel=P&&kids().length>1?`<div class="calkids"><button data-a="calKid" data-v="" aria-pressed="${!focus}">Alla barn</button>${kids().map(k=>`<button data-a="calKid" data-v="${esc(k.id)}" aria-pressed="${focus===k.id}"><i style="background:${kidc(k.id)}"></i>${esc(k.name)}</button>`).join("")}</div>`:"";
-  const addBtn=P?(ui.qa&&ui.qaSrc!=="wh"?qaForm(sel,focus):`<button class="addbig" data-a="qaOpen">＋ Lägg till läxa, prov eller träning</button>`):"";
+  const addBtn=P?(ui.qa&&ui.qaSrc!=="wh"?qaForm(sel,focus):`<button class="addbig" data-a="qaOpen">＋ Lägg till läxa, prov, simning eller träning</button>`):"";
   const legend=byKid?`<div class="klegend">${kids().map(k=>`<span><i style="background:${kidc(k.id)}"></i>${esc(k.name)}</span>`).join("")}<span><i style="background:#8B5CF6"></i>Läxa</span><span><i style="background:#E5484D"></i>Prov</span></div>`:"";
   const evRows=k=>{const acts=actsOn(k,focus),w=whoOn(k);let h=`<div class="evlist">`;
     h+=`<div class="ev"><span class="t">heldag</span><span class="b" style="background:${w.a==="both"?"var(--good)":aidx(w.a)?"var(--pb)":"var(--pa)"}"></span><span class="tt">${esc(hosTxt(w.a))}${w.per&&(w.per.title||w.per.kind)?`<small>${esc([w.per.title||w.per.kind,w.per.note].filter(Boolean).join(" · "))}</small>`:""}</span></div>`;
@@ -3124,6 +3134,7 @@ document.addEventListener("click",e=>{
     case"qaGo":ui.tab="plan";ui.pseg="kalender";ui.cv="dag";ui.cd=b.dataset.k||dkey();ui.qa={kind:"plan",child:v,time:"15:00",end:""};render();window.scrollTo({top:0});break;
     case"qaKind":qaKeep();ui.qa.kind=v;render();break;
     case"qaKid":qaKeep();ui.qa.child=v;render();break;
+    case"qaSkol":{qaKeep();const e=SKOLEV.find(x=>x[0]===v);ui.qa.title=v;if(e&&(!ui.qa.pack||SKOLEV.some(x=>x[2]===ui.qa.pack)))ui.qa.pack=e[2];render();break}
     case"qaRep":qaKeep();ui.qa.rep=!!v;render();break;
     case"qaClose":ui.qa=null;render();break;
     case"lesView":ui.lesView=Number(v);render();break;
@@ -3132,6 +3143,7 @@ document.addEventListener("click",e=>{
       let c=q.child||ui.calKid||(kids()[0]||{}).id;if(task&&c==="alla")c=(kids()[0]||{}).id;
       if(!title){toast("Skriv vad det är först");break}
       if(task)safe(Store.add("tasks",{child:c,kind,title:title.slice(0,120),subject:(q.sub||"").trim().slice(0,40),due:dt,done:false,...(kind==="prov"?{prep:Number(q.prep)||2,...(q.send?{sendBy:q.send}:{})}:{})}));
+      else if(kind==="skola")safe(Store.add("aktiviteter",{child:c,type:"skola",title:title.slice(0,80),pack:(q.pack||"").trim().slice(0,120),time:q.time||"",end:"",date:dt}));
       else safe(Store.add("aktiviteter",{child:c,type:kind,title:title.slice(0,80),time:q.time||"",end:q.end||"",...(q.rep?{weekdays:[parseK(dt).getDay()],from:dt}:{date:dt})}));
       toast(`${task?(kind==="prov"?"Provet":"Läxan"):"Det"} är inlagt för ${c==="alla"?"alla barn":kname(c)}`);ui.qa=null;ui.cd=dt;render();break}
     case"brush":ui.brush=v;render();break;
