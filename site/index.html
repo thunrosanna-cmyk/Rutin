@@ -1272,7 +1272,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 5.3 · 5 dec";
+const APPVER="App 5.4 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2606,9 +2606,10 @@ function viewMat(){
 }
 /* ---------- helpers (mormor, farmor ...) ---------- */
 const DEFHELP=["Mormor","Morfar","Farmor","Farfar","Barnvakt"];
-const helpers=()=>Array.isArray(S.settings.helpers)&&S.settings.helpers.length?S.settings.helpers:DEFHELP;
+const helpers=()=>{const b=Array.isArray(S.settings.helpers)&&S.settings.helpers.length?S.settings.helpers:DEFHELP,ex=extras().map(a=>a.label||a.name).filter(Boolean);return [...new Set([...ex,...b])]};
 const HTASKS=["hämtar","lämnar","fixar mat","är hemma med barnen","sover över"];
-const helpOn=k=>S.hjalp.filter(h=>h.date===k&&(h.shared!==false||ui.role!=="parent"||h.by===ui.adult));
+const isMeHelper=h=>{if(!isExtra())return false;const a=adult(ui.adult)||{},x=String(h.helper||"").trim().toLowerCase();return !!x&&[a.label,a.name,(a.label||"")+" "+(a.name||"")].some(v=>v&&String(v).trim().toLowerCase()===x)};
+const helpOn=k=>S.hjalp.filter(h=>h.date===k&&(h.shared!==false||ui.role!=="parent"||h.by===ui.adult||isMeHelper(h)));
 const hfShareDef=()=>{const l=S.hjalp.filter(h=>h.by===ui.adult).sort((a,b)=>(b.ts||0)-(a.ts||0))[0];return l?l.shared!==false:true};
 const helpTxt=h=>{const t=(h.tasks||[]).slice();const last=t.length>1?t.pop():"";return `${h.helper} ${t.join(", ")}${last?" och "+last:""}${h.time?" kl "+tdot(h.time):""}`.replace(/\s+/g," ").trim()};
 function helpForm(k){const e=ui.hf||{};const hp=helpers();
