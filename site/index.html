@@ -1280,7 +1280,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 6.0 · 5 dec";
+const APPVER="App 6.1 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2580,7 +2580,7 @@ function calView(focus){
   return `<div class="cal"><div class="calhead"><button class="nb" data-a="cnav" data-v="-1" aria-label="Föregående">‹</button>${title}<button class="nb" data-a="cnav" data-v="1" aria-label="Nästa">›</button></div>${kidSel}${seg}${addBtn}
     ${sel!==t?`<button class="btn small ghost" data-a="cd" data-v="${t}" style="align-self:center">Idag</button>`:""}${body}</div>`;
 }
-const PLANS=["Med pappa","Med mamma","Hämtas hos mamma","Hämtas hos pappa","Går hem med kompis","Kompis kommer hem","Hämtas av mamma","Hämtas av pappa","Fritids","Sover över hos","Kalas hos"];
+const PLANS=["Är med pappa","Är med mamma","Går hem med kompis","Hos kompis","Sover över hos kompis","Kompis kommer hem","Kompis sover över","Träning","Kalas hos","Hämtas hos mamma","Hämtas hos pappa","Fritids"];
 function kidNext(c,k){const d=parseK(k);for(let i=1;i<=10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const kk=dkey(x),it=familyItems(kk).filter(y=>!y.anchor&&y.who.includes(c)).sort((a,b)=>toMin(a.t)-toMin(b.t))[0];if(it)return{k:kk,it}}return null}
 function kidRut(c,k){const l=getLog(c,k)||{},pr=l.guides||{};return guides(c).map(g=>{const n=(pr[g.id]||[]).length;return`<span class="krut ${n>=g.steps.length?"ok":n?"half":""}">${n>=g.steps.length?"✓":n?n+"/"+g.steps.length:"○"} ${esc(g.title)}</span>`}).join("")}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k);
