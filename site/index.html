@@ -1266,6 +1266,11 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .kc2task{font-size:17px;font-weight:800;padding:10px 12px;border-radius:14px;background:#EFE9FF;margin-bottom:6px}.kc2task.pv{background:#FFE3E0}.kc2task.dn{opacity:.5}.kc2task span{font-weight:600}
 .kc2gs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kc2g{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:#F3F5F9;font-size:15px}.kc2g span{font-weight:800;min-width:26px}.kc2g i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--kc)}.kc2g.ok{background:#E3F6EA}
 .kc2add{background:#F3F5F9;border:2px dashed #C9D1DD;border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:16px;color:#18212F;cursor:pointer}
+.kc2s{display:grid!important;gap:8px!important;overflow-x:auto}
+.kc2{padding:12px 10px!important;gap:10px!important;min-width:0}.kc2h{flex-wrap:wrap;gap:8px!important}.kc2h>:first-child{width:38px!important;height:38px!important;min-width:38px}.kc2h>:first-child img,.kc2h>svg{width:38px!important;height:38px!important}.kc2h b{font-size:20px!important}
+.kc2where{font-size:12px!important;padding:4px 8px!important;flex-basis:100%;text-align:center}
+.kc2r{flex-wrap:wrap;gap:4px 8px!important;padding:8px!important}.kc2t{flex-direction:row!important;align-items:baseline;gap:2px;min-width:0!important;font-size:18px!important}.kc2r .ic{width:24px!important;height:24px!important}.kc2x{flex-basis:100%;font-size:16px!important}
+.kc2gs{grid-template-columns:1fr!important}.kc2g{font-size:14px!important;padding:8px!important}.kc2next b{font-size:16px!important}.kc2next{padding:8px 10px!important}.kc2free{font-size:19px!important}.kc2add{font-size:14px!important;padding:10px 6px!important}.kc2task{font-size:15px!important;padding:8px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1292,7 +1297,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 6.2 · 5 dec";
+const APPVER="App 6.3 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2597,7 +2602,7 @@ function kidNext(c,k){const d=parseK(k);for(let i=1;i<=10;i++){const x=new Date(
 function kidRut(c,k){const l=getLog(c,k)||{},pr=l.guides||{};return guides(c).map(g=>{const n=(pr[g.id]||[]).length;return`<span class="krut ${n>=g.steps.length?"ok":n?"half":""}">${n>=g.steps.length?"✓":n?n+"/"+g.steps.length:"○"} ${esc(g.title)}</span>`}).join("")}
 function kidRutRel(c,k){const acts=actsOn(k,c);return guides(c,k).filter(g=>g.id==="efter"?schoolOn(c,k):g.id==="traning"?acts.some(a=>atype(a)==="traning"):true)}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
-  return `<div class="kc2s">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
+  return `<div class="kc2s" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"160px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
     const up=isT?its.find(x=>(x.e?toMin(x.e):toMin(x.t)+1)>nowm):null,nx=up?null:kidNext(kd.id,k);
     const rows=its.map(x=>{const tm=toMin(x.t),past=isT&&(x.e?toMin(x.e):tm+1)<=nowm,now=isT&&tm<=nowm&&x.e&&toMin(x.e)>nowm;return `<div class="kc2r ${past?"past":""} ${now?"now":""}"><span class="kc2t">${esc(tdot(x.t))}${x.e?`<small>–${esc(tdot(x.e))}</small>`:""}</span>${ic(x.icon)}<span class="kc2x">${esc(x.title)}${now?` <b class="kc2now">Nu</b>`:""}</span></div>`}).join("");
     const R=kidRutRel(kd.id,k).map(g=>{const n=(pr[g.id]||[]).length,t=g.steps.length,ok=n>=t;return `<div class="kc2g ${ok?"ok":n?"half":""}"><span>${ok?"✓":n?n+"/"+t:"○"}</span><b>${esc(g.title)}</b><i style="--p:${t?Math.round(n/t*100):0}%"></i></div>`}).join("");
@@ -2606,7 +2611,7 @@ function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
       <div class="kc2sec"><h4>Idag</h4>${rows||`<div class="kc2free">Ledig dag 🌤️</div>`}</div>
       ${up?`<div class="kc2next"><small>Nästa</small><b>${esc(tdot(up.t))} ${esc(up.title)}</b></div>`:nx?`<div class="kc2next"><small>Nästa</small><b>${esc(fmtDay(nx.k).replace(/\.$/,""))} ${esc(tdot(nx.it.t))} · ${esc(nx.it.title)}</b></div>`:""}
       ${R?`<div class="kc2sec"><h4>Rutiner</h4><div class="kc2gs">${R}</div></div>`:""}
-      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse, t.ex. går hem med kompis</button></div>`}).join("")}</div>`}
+      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse</button></div>`}).join("")}</div>`}
 /* ---------- food: wishes, dinners and kitchen helpers ---------- */
 const dinnerTime=()=>S.settings.dinnerTime||"17:30";
 const dinnerOn=k=>S.middag.find(m=>m.id===k||m.date===k)||null;
