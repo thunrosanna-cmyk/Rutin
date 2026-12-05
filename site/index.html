@@ -1244,6 +1244,8 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .whn{font-size:12px;font-weight:800;color:var(--muted)}.whd{position:relative;border:0;border-radius:10px;min-height:46px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--wc);color:#fff;font:inherit;cursor:pointer}
 .whd small{font-size:10px;font-weight:800;opacity:.85}.whd b{font-size:15px}.whd.past{opacity:.45}.whd.today{outline:3px solid var(--text);outline-offset:1px}.whd i{position:absolute;top:1px;right:3px;font-style:normal;font-size:10px}
 .whedit{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.whd.trip{box-shadow:0 0 0 3px #F5B82E inset}.whd em{position:absolute;bottom:1px;right:3px;font-style:normal;font-size:10px}
+.whtrips{display:flex;flex-direction:column;gap:4px}.whtrips span{background:rgba(245,184,46,.16);border:2px solid #F5B82E;border-radius:10px;padding:6px 10px;font-size:14px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1270,7 +1272,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 4.9 · 5 dec";
+const APPVER="App 5.0 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2786,8 +2788,8 @@ function whereCard(){
   const t=dkey(),w=whoOn(t),ho=nextHand(),base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-((base.getDay()+6)%7));const P=pat(),ty=P.type||"2255",ed=ui.whEdit;
   const col=a=>a==="both"?"var(--good)":aidx(a)?"var(--pb)":"var(--pa)";
   const weeks=[0,1,2,3].map(o=>{const ks=Array.from({length:7},(_,i)=>{const x=new Date(base);x.setDate(base.getDate()+o*7+i);return dkey(x)});
-    return `<div class="whw"><span class="whn">v.${isoWeek(ks[0])}</span>${ks.map(k=>{const v=whoOn(k),ch=S.perioder.some(p=>p.from===k&&p.to===k),d=parseK(k);
-      return `<button class="whd ${k===t?"today":""} ${k<t?"past":""}" style="--wc:${v.a?col(v.a):"var(--surface-2)"}" data-a="whTap" data-v="${k}" aria-label="${esc(fmtDay(k))}: ${esc(v.a?atitle(v.a):"inte bestämt")}. Tryck för att byta"><small>${WD[d.getDay()].slice(0,1).toUpperCase()}</small><b>${d.getDate()}</b>${ch?"<i>⇄</i>":""}</button>`}).join("")}</div>`}).join("");
+    return `<div class="whw"><span class="whn">v.${isoWeek(ks[0])}</span>${ks.map(k=>{const v=whoOn(k),ch=S.perioder.some(p=>p.from===k&&p.to===k),d=parseK(k),tr=tripsOn(k);
+      return `<button class="whd ${k===t?"today":""} ${k<t?"past":""} ${tr.length?"trip":""}" style="--wc:${v.a?col(v.a):"var(--surface-2)"}" data-a="whTap" data-v="${k}" aria-label="${esc(fmtDay(k))}: ${esc(v.a?atitle(v.a):"inte bestämt")}${tr.map(r=>", "+esc(aname(r.adult))+" bortrest").join("")}. Tryck för att byta"><small>${WD[d.getDay()].slice(0,1).toUpperCase()}</small><b>${d.getDate()}</b>${ch?"<i>⇄</i>":""}${tr.length?`<em>✈</em>`:""}</button>`}).join("")}</div>`}).join("");
   const opt=k=>adults().map(a=>`<option value="${esc(a.id)}" ${P[k]===a.id?"selected":""}>${esc(atitle(a.id))}</option>`).join("");
   const editor=ed?`<div class="whedit"><b>Vanliga upplägget</b><div class="obpts">${PTYPES.map(([v,tt,d2])=>`<button class="obpty" data-a="setPt" data-v="${v}" aria-pressed="${ty===v}"><b>${tt}</b><small>${d2}</small></button>`).join("")}</div>
     ${ty==="vv"?`<div class="row"><label style="flex:1;min-width:140px">Jämna veckor hos<select class="pt2" data-k="vvEven">${opt("vvEven")}</select></label><label style="flex:1;min-width:140px">Byte på<select class="pt2" data-k="vvDay">${WDN.map((n,i)=>`<option value="${i+1}" ${String(P.vvDay||5)===String(i+1)?"selected":""}>${n}</option>`).join("")}</select></label></div>`
@@ -2798,8 +2800,9 @@ function whereCard(){
     <p class="whnow">Idag hos <b>${esc(w.a?atitle(w.a):"inte bestämt")}</b>${ho?` · byte ${ho.days===0?"idag":ho.days===1?"imorgon":esc(fmtDay(ho.k))} till ${esc(((adult(ho.to)||{}).label||atitle(ho.to)).toLowerCase())}`:""}</p>
     <div class="wklegend">${adults().map(a=>`<span class="par ${pcls(a.id)}"><i></i>${esc(atitle(a.id))}</span>`).join("")}</div>
     <div class="whgrid">${weeks}</div>
-    <p class="small muted" style="margin:0">Tryck på en dag för att byta vem som har barnen. ⇄ = ändrad dag, tryck igen för att ångra.</p>
-    <button class="btn small ${ed?"primary":""}" data-a="whEdit">${ed?"Klar med upplägget":"Ändra vanliga upplägget"}</button>${editor}</div>`}
+    ${(()=>{const t4=new Date(base);t4.setDate(t4.getDate()+27);const e4=dkey(t4),TR=S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=dkey(base)&&r.from<=e4).sort((a,b)=>a.from.localeCompare(b.from));return TR.length?`<div class="whtrips">${TR.map(r=>`<span>✈ <b>${esc(aname(r.adult))}</b> ${r.place?"i "+esc(r.place)+" ":"bortrest "}${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}</span>`).join("")}</div>`:""})()}
+    <p class="small muted" style="margin:0">Tryck på en dag för att byta vem som har barnen. ⇄ = ändrad dag, tryck igen för att ångra. Gul ring ✈ = en förälder är utomlands eller bortrest.</p>
+    <div class="row"><button class="btn small ghost" data-a="pseg" data-v="byten">✈ Lägg in resa</button></div><button class="btn small ${ed?"primary":""}" data-a="whEdit">${ed?"Klar med upplägget":"Ändra vanliga upplägget"}</button>${editor}</div>`}
 function viewScheduleInner(){
   const P=ui.role==="parent", t=dkey(), base=new Date();base.setHours(0,0,0,0);const dow=(base.getDay()+6)%7;base.setDate(base.getDate()-dow+ui.schOff*7);
   const days=Array.from({length:14},(_,i)=>{const x=new Date(base);x.setDate(base.getDate()+i);return dkey(x)});
