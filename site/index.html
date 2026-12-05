@@ -1449,6 +1449,20 @@ html .card.dincard .dtime.own,html.dk body .card.dincard .dtime.own{color:#18212
 .dincard .dtime::-webkit-calendar-picker-indicator{display:none}
 .dincard .dtro{font-weight:800;color:#6B7585!important;margin-left:auto}
 </style>
+<style>
+/* 8.1 light day schedule for kid view */
+html .schedlight,html.dk body .schedlight{background:linear-gradient(180deg,#FFF7E8,#F4F1EC)!important;color:#18212F!important;border-radius:20px!important;padding:12px 12px 10px!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
+html .schedlight h2,html.dk body .schedlight h2{color:#18212F!important}
+html .schedlight .pst,html.dk body .schedlight .pst{background:#fff!important;color:#18212F!important;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+html .schedlight .pst .tm,html.dk body .schedlight .pst .tm{color:#6B7585!important}
+html .schedlight .pst .tt,html.dk body .schedlight .pst .tt{color:#18212F!important}
+html .schedlight .pst.past,html.dk body .schedlight .pst.past{opacity:.5}
+html .schedlight .pst.now,html.dk body .schedlight .pst.now{background:#FFE08A!important;box-shadow:0 0 0 2px #F5B82E!important}
+html .schedlight .pdot,html.dk body .schedlight .pdot{background:#fff!important;border-color:#3DBE8B!important}
+html .schedlight .seg2,html.dk body .schedlight .seg2{background:#EEE7DA!important}html .schedlight .seg2 button,html.dk body .schedlight .seg2 button{color:#18212F!important}
+html .schedlight .seg2 button[aria-pressed=true],html.dk body .schedlight .seg2 button[aria-pressed=true]{background:#fff!important}
+</style>
+
 
 
 
@@ -1486,7 +1500,7 @@ html .card.dincard .dtime.own,html.dk body .card.dincard .dtime.own{color:#18212
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.0 · 6 dec";
+const APPVER="App 8.1 · 6 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2191,7 +2205,7 @@ function viewToday(){
   const next=acts.find(a=>toMin(a.time)>nowm&&["skola","traning","aktivitet","hamtning"].includes(atype(a)));
   if(next){const diff=toMin(next.time)-nowm;if(diff<=60)s+=`<div class="bluepill">${CLK}${diff} min tills ${esc(next.title.toLowerCase())} · ${esc(tdot(atime(next)))}</div>`}
   const rows=[];
-  {const dn=dinnerOn(k);if(dn&&(dn.dish||jobTxt(dn,c))&&hr<20){const j=jobTxt(dn,c);rows.push(`<button class="brow" style="width:100%;border:0;text-align:left;background:#FFF4D9" data-a="tab" data-v="mat">${ic("bowl")}<span>Ikväll: ${esc(dn.dish||"middag")}${j?` · <b style="color:var(--accent)">${esc(j)}</b>`:""}</span></button>`)}}
+  {const dn=dinnerOn(k);if(false&&dn&&(dn.dish||jobTxt(dn,c))&&hr<20){const j=jobTxt(dn,c);rows.push(`<button class="brow" style="width:100%;border:0;text-align:left;background:#FFF4D9" data-a="tab" data-v="mat">${ic("bowl")}<span>Ikväll: ${esc(dn.dish||"middag")}${j?` · <b style="color:var(--accent)">${esc(j)}</b>`:""}</span></button>`)}}
   helpOn(k).forEach(h=>{const t=me?helpTxt({...h,tasks:(h.tasks||[]).map(x=>x==="hämtar"?"hämtar dig":x==="lämnar"?"lämnar dig":x==="är hemma med barnen"?"är hemma med dig":x)}):helpTxt(h);s+=`<div class="brow hot" style="background:#FCE7F3">${ic("car")}${esc(t)}${me?" idag":""}</div>`});
   {const lt=lateTasks(c);if(lt.length)s+=`<button class="brow hot" style="width:100%;border:0;text-align:left;background:#FFD9D2" data-a="tab" data-v="plugga">${ic("alarm")}<span style="flex:1">${lt.length>1?lt.length+" läxor är sena":"En läxa är sen"}: ${esc(lt.map(x=>x.subject||x.title).join(", "))}. Gör klart idag!</span></button>`}
   taskAlerts(c).forEach(({x,today})=>{const pv=x.kind==="prov";s+=`<button class="brow hot" style="width:100%;border:0;text-align:left;background:${today?(pv?"#FFD9D2":"#FFE8C2"):"#E3ECFF"}" data-a="tab" data-v="${today?"skola":"plugga"}">${ic(pv?"plugga":"book")}<span style="flex:1">${today?(pv?`Prov idag i ${esc(x.subject||"")}! Du klarar det!`:`Läxa ska lämnas idag: ${esc(x.subject||"")}`):(pv?`Prov imorgon i ${esc(x.subject||"")}. Plugga en stund idag?`:`Läxa till imorgon: ${esc(x.subject||"")}`)}<small style="display:block;font-weight:700;color:var(--muted)">${esc(x.title||"")}</small></span></button>`});
@@ -2223,7 +2237,7 @@ function viewToday(){
     .filter(x=>toMin(x.time)!=null).sort((a,b)=>toMin(a.time)-toMin(b.time));
   if(ui.hview==="vecka")s=s.replace("@@SCHED@@",weekCard(c));
   if(all.length){const cur=all.filter(a=>toMin(a.time)<=nowm&&(!a.end||toMin(a.end)>nowm)).pop()||all.filter(a=>toMin(a.time)<=nowm).pop();
-    s=s.replace("@@SCHED@@",`<div class="schedcard"><div class="sch-h"><h2>Dagens schema</h2><div class="row" style="gap:6px"><span class="tpill">${esc(tdot(toHM(nowm)))}</span>${segHV()}</div></div>${pathSched(all.map(a=>{const t=toMin(a.time),past=(a.end?toMin(a.end):t+1)<=nowm;return{t:a.time,title:a.title,icon:a.icon,les:a.les,state:a===cur?"now":past?"past":"",extra:(a.tag?` <span class="pill" style="background:${a.tag.kind==="prov"?"#E5484D":"#F59E0B"};color:#fff;font-size:10px;padding:0 6px">${a.tag.kind==="prov"?"PROV":"LÄXA"}</span>`:"")+(a.who?` <span class="muted small">· ${esc(a.who)}</span>`:"")}}),nowm)}</div>`)}
+    s=s.replace("@@SCHED@@",`<div class="schedcard schedlight"><div class="sch-h"><h2>Dagens schema</h2><div class="row" style="gap:6px"><span class="tpill">${esc(tdot(toHM(nowm)))}</span>${segHV()}</div></div>${pathSched(all.map(a=>{const t=toMin(a.time),past=(a.end?toMin(a.end):t+1)<=nowm;return{t:a.time,title:a.title,icon:a.icon,les:a.les,state:a===cur?"now":past?"past":"",extra:(a.tag?` <span class="pill" style="background:${a.tag.kind==="prov"?"#E5484D":"#F59E0B"};color:#fff;font-size:10px;padding:0 6px">${a.tag.kind==="prov"?"PROV":"LÄXA"}</span>`:"")+(a.who?` <span class="muted small">· ${esc(a.who)}</span>`:"")}}),nowm)}</div>`)}
   if(kid(c).adhd&&l.somn==="bad")s+=`<div class="calm">${ic("somn")}<div><p class="big">${me?"Lugn dag idag":"Låg belastning rekommenderas"}</p><p>${me?`Du sov lite dåligt. Kortare pluggpass (${focusMin(c)} min), fler pauser och mellanmål.`:`${esc(name)} sov dåligt. Sänk dagens mål, korta pluggpass (${focusMin(c)} min), flytta läxor till efter middag.`}</p></div></div>`;
   if(me&&l.mood&&l.mood<=2)s+=`<div class="calm">${ic("mood")}<div><p class="big">Vill du känna dig lugnare?</p><div class="row" style="margin-top:8px"><button class="btn primary" data-a="breathe">Andas lugnt</button><button class="btn" data-a="move">Rörelsepaus</button></div></div></div>`;
   s=s.replace("@@SCHED@@","");
