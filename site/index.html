@@ -1272,7 +1272,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 5.2 · 5 dec";
+const APPVER="App 5.3 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1467,6 +1467,8 @@ function whoOn(k){
   const dp=(S.settings.dagplan||{})[k];if(dp&&dp.st==="spikat")return{a:dp.p,per:{kind:[5,6,7].includes(parseK(k).getMonth())?"Sommarlov":"Lov"}};
   const per=pers.find(p=>p.from<=k&&k<=p.to);
   if(per)return{a:per.parent,per};
+  return patOn(k)}
+function patOn(k){
   const P=pat();
   if(P.type==="egen")return{a:null};
   if(P.type==="vv"){const sh=parseK(k);sh.setDate(sh.getDate()-(((Number(P.vvDay)||5)+6)%7));const ev=isoWeek(dkey(sh))%2===0,A2=adults().slice(0,2).map(x=>x.id),o=A2.find(x=>x!==P.vvEven)||P.vvEven;return{a:ev?P.vvEven||A2[0]:o}}
@@ -2463,9 +2465,9 @@ function dayEditor(k,w){
     <div class="row"><button class="btn primary small" data-a="deSave" data-v="${k}">Spara ändring</button>${single?`<button class="btn small ghost" data-a="deReset" data-v="${k}">Tillbaka till vanligt schema</button>`:""}</div></div>`;
 }
 function changeStats(){
-  const y=String(new Date().getFullYear()), out={};
-  S.perioder.filter(p=>p.from===p.to&&p.from.startsWith(y)&&(p.kind==="Byte"||p.kind==="Extra dag")).forEach(p=>{const o=out[p.parent]=out[p.parent]||{"Byte":0,"Extra dag":0};o[p.kind]++});
-  const rows=adults().map(a=>`<div class="stat"><b>${(out[a.id]||{})["Extra dag"]||0}</b><span class="small muted">extra dagar för ${esc(a.name)}</span><span class="small muted">${(out[a.id]||{})["Byte"]||0} bytta dagar</span></div>`).join("");
+  const y=String(new Date().getFullYear()), got={}, gave={};
+  S.perioder.filter(p=>p.from===p.to&&p.from.startsWith(y)&&p.status!=="forslag"&&!p.summer).forEach(p=>{const b=patOn(p.from).a;if(b&&p.parent&&b!==p.parent&&p.parent!=="both"&&p.parent!=="split"){got[p.parent]=(got[p.parent]||0)+1;gave[b]=(gave[b]||0)+1}});
+  const rows=adults().map(a=>{const n=(got[a.id]||0)-(gave[a.id]||0);return `<div class="stat"><b>${n>0?"+"+n:n}</b><span class="small muted">${n>0?(n===1?"extra dag":"extra dagar"):n<0?"dagar färre":"extra dagar"} för ${esc(a.name)}</span><span class="small muted">Fått ${got[a.id]||0} · lämnat ${gave[a.id]||0}</span></div>`}).join("");
   const list=S.perioder.filter(p=>p.from===p.to&&p.from.startsWith(y)&&(p.kind==="Byte"||p.kind==="Extra dag")).sort((a,b)=>b.from.localeCompare(a.from)).slice(0,12);
   return `<div class="card"><h2>Byten och extra dagar ${y}</h2><div class="row">${rows}</div>
     <div class="list">${list.length?list.map(p=>`<div class="item"><div class="grow"><div class="t">${esc(fmtDay(p.from))} · ${esc(p.kind)}</div><div class="row small">${parPill(p.parent)}${p.note?`<span class="muted">${esc(p.note)}</span>`:""}</div></div><button class="x" data-a="del" data-c="perioder" data-id="${esc(p.id)}" aria-label="Ta bort">×</button></div>`).join(""):`<div class="empty">Inga byten än. Tryck Ändra på en dag i schemat för att byta eller lägga till en extra dag.</div>`}</div></div>`;
