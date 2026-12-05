@@ -1198,6 +1198,23 @@ html.dk .aibtn{background:linear-gradient(150deg,#26364D,#2C2E4E)!important;colo
 .inktot{border-top:1px solid rgba(27,46,74,.12);padding-top:8px}.inkdiff{margin:0;font-size:14px}
 html.dk .inksum{background:rgba(255,255,255,.06)}html.dk .inktrack{background:rgba(255,255,255,.12)}html.dk .inktot{border-color:rgba(255,255,255,.14)}
 .inktrack i.p0{background:var(--pa)}.inktrack i.p1{background:var(--pb)}
+.rutl{gap:10px}.rutc{border-radius:16px;background:rgba(27,46,74,.05);overflow:hidden}
+.ruth{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;text-align:left;color:inherit;font:inherit}
+.ruth .grow{flex:1;min-width:0}.rutst .grow{flex:1;min-width:0}.ruth b{display:block;font-size:17px}.ruth small{color:var(--muted);font-weight:600}.chev{font-size:18px;opacity:.6}
+.ictile{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:#F3EDE7;flex:none}
+.ictile .ic{width:40px;height:40px}.ictile.sm{width:36px;height:36px;border-radius:10px}.ictile.sm .ic{width:28px;height:28px}
+.guides button .ictile{width:84px;height:84px;border-radius:22px}.guides button .ictile .ic{width:62px;height:62px}
+.rutc.open{padding-bottom:12px}.rutc>.seg,.rutc>.rutsteps,.rutc>.row{margin:6px 12px 0}
+.rutsteps{display:flex;flex-direction:column;gap:6px}
+.rutst{display:flex;align-items:center;gap:10px;border:1.5px solid transparent;border-radius:12px;background:var(--surface);padding:7px 10px;text-align:left;font:inherit;font-weight:600;color:inherit;opacity:.55}
+.rutst.on{opacity:1;border-color:var(--accent)}
+.rutst .ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex:none}
+.rutst.on .ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.rutadd input{flex:1;min-width:0}
+html.dk .rutc{background:rgba(255,255,255,.06)}html.dk .ictile{background:#E9E2D8}html.dk .rutst.on .ck{color:#0E1824}
+.gdnav{position:static!important}
+input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+label{min-width:0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1224,7 +1241,7 @@ html.dk .inksum{background:rgba(255,255,255,.06)}html.dk .inktrack{background:rg
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 3.5 · 4 dec";
+const APPVER="App 3.6 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1575,7 +1592,7 @@ function viewGuide(){const st=startSteps(),i=st.findIndex(x=>x.k===ui.guide);if(
   const x=st[i],n=st.filter(y=>y.done).length;let body="";
   if(x.k.startsWith("sk_")){const c=x.k.slice(3);body=`<p class="gdhint">Skriv in lektionerna för varje dag, eller tryck <b>Fota skolschemat</b> så läser appen av det åt dig. Tryck <b>Spara</b> för varje dag, eller <b>Samma alla dagar</b> om det ser likadant ut.</p>`+lessonsCard(c)}
   else if(x.k==="akt")body=`<p class="gdhint">Välj typ, skriv vad det är, välj barn, dagar och tid. Tryck <b>Lägg in</b> för varje aktivitet. Allt syns sedan i Schema.</p>`+actCard();
-  else if(x.k==="rut")body=`<p class="gdhint">Här är barnens rutiner. Ändra, ta bort eller lägg till steg så att de passar er. Det går att ändra när som helst.</p>`+viewGuides();
+  else if(x.k==="rut")body=`<p class="gdhint">Välj enkel eller detaljerad (ADHD) för varje rutin. Tryck på ett steg för att ta med eller ta bort det. Du kan ändra när som helst.</p>`+viewGuides();
   else if(x.k==="bild")body=`<p class="gdhint">Tryck <b>Ladda upp</b> och välj ett foto för varje person.</p>`+photosCard();
   else if(x.k==="bjud")body=`<p class="gdhint">${HOST()?"Skapa en kod för varje vuxen och för barnens telefoner. Skicka koden i ett sms. Vuxna skapar ett konto och skriver koden. Barnen trycker <b>Är du barn?</b> och skriver sin kod.":"Dela länken till appen med de andra."}</p>${HOST()?`<div class="card"><button class="btn primary" data-a="hostFam">Skapa inbjudningskoder</button></div>`:`<div class="card"><div class="linkbox"><code>${APPLINK}</code><button class="btn small primary" data-a="obCopy">Kopiera länk</button></div></div>`}`;
   const last=st.every((y,j)=>j===i||y.done);
@@ -2307,12 +2324,39 @@ function breathe(){
 const notify=(c,kind,text)=>safe(Store.add("notiser",{child:c,kind,read:false,text}));
 
 /* ---------- picture guides ---------- */
+const RUTLIB={
+ morgon:{enkel:["Vakna","Klä på dig","Ät frukost","Borsta tänderna","Skor och jacka på"],
+  adhd:[["alarm","Stäng av väckarklockan",1],["bottle","Drick ett glas vatten",1],["toilet","Gå på toaletten",3],["hands","Tvätta ansiktet",2],["tshirt","Ta på kläderna som ligger framme",5],["bowl","Ät frukost",15],["medicin","Ta medicinen",1],["tooth","Borsta tänderna i 2 minuter",2],["mood","Kamma håret",2],["skolatab","Kolla att väskan är packad",2],["bottle","Fyll vattenflaskan",1],["snacks","Ta med mellis",1],["shoe","Skor och jacka på",3],["flag","Dags att gå, säg hej då",1]],
+  all:[["alarm","Vakna",1],["tshirt","Klä på dig",5],["bowl","Ät frukost",15],["tooth","Borsta tänderna",2],["shoe","Skor och jacka på",3]]},
+ traning:{enkel:["Packa träningskläderna","Fyll vattenflaskan","Skor och jacka på","Duscha"],
+  adhd:[["tshirt","Packa träningskläderna",3],["shoe","Packa träningsskorna",1],["bottle","Fyll vattenflaskan",1],["snacks","Ät en snack innan",5],["toilet","Gå på toaletten",2],["alarm","Kolla tiden, när åker vi?",1],["shoe","Skor och jacka på",3],["traning","Träna och ha kul!",60],["shower","Duscha",10],["tshirt","Lägg smutstvätten i tvätten",1],["plate","Ät middag",20]],
+  all:[["tshirt","Packa träningskläderna",3],["bottle","Fyll vattenflaskan",1],["shoe","Skor och jacka på",3],["shower","Duscha",10]]},
+ efter:{enkel:["Skor och jacka av","Ät mellis","Läxor en stund","Paus och vila"],
+  adhd:[["shoe","Skor och jacka av",2],["skolatab","Packa upp väskan",2],["skolatab","Ge lappar från skolan till en vuxen",1],["hands","Tvätta händerna",1],["bowl","Ät mellis",10],["bottle","Drick vatten",1],["chair","Paus i 15 minuter",15],["alarm","Sätt en timer för läxorna",1],["book","Läxor en stund",15],["ball","Rör på dig eller lek",20],["speltid","Skärmtid när läxorna är klara",30]],
+  all:[["shoe","Skor och jacka av",2],["bowl","Ät mellis",10],["book","Läxor en stund",15],["relax","Paus och vila",10]]},
+ kvall:{enkel:["Ta på pyjamas","Borsta tänderna","Läs en stund","Släck lampan"],
+  adhd:[["speltid","Stäng av skärmen",2],["tshirt","Lägg fram kläder till imorgon",3],["skolatab","Packa väskan till imorgon",5],["shower","Duscha",10],["toilet","Gå på toaletten",2],["pyjamas","Ta på pyjamas",2],["tooth","Borsta tänderna i 2 minuter",2],["bottle","Ställ fram vatten",1],["headphones","Lyssna på lugn musik",5],["book","Läs en stund",10],["stones","Andas lugnt tre gånger",1],["lamp","Släck lampan",1]],
+  all:[["pyjamas","Ta på pyjamas",2],["tooth","Borsta tänderna",2],["book","Läs en stund",10],["lamp","Släck lampan",1]]}
+};
+const rutCands=g=>{const L=RUTLIB[g.id],seen=new Set(),out=[];const add=st=>{if(!st||seen.has(st[1]))return;seen.add(st[1]);out.push(st)};
+  if(!g.lvl)(g.steps||[]).forEach(add);if(L){L.adhd.forEach(add);L.all.forEach(add)}(g.steps||[]).forEach(add);(g.off||[]).forEach(add);return out};
+function rutPreset(g,lvl){const L=RUTLIB[g.id];if(!L)return g;return{...g,lvl,off:[],steps:(lvl==="adhd"?L.adhd:L.all).map(x=>[...x])}}
+function rutEditor(){const open=ui.gOpen||guides()[0].id;
+  return `<div class="card rutl"><h2>Rutiner</h2>${ui.guide==="rut"?"":`<p class="muted" style="margin:0">Välj en färdig rutin, enkel eller detaljerad för barn med ADHD. Tryck på ett steg för att ta med det eller ta bort det.</p>`}
+  ${guides().map(g=>{const on=new Set(g.steps.map(x=>x[1])),isO=open===g.id,L=RUTLIB[g.id];
+    return `<div class="rutc ${isO?"open":""}"><button class="ruth" data-a="gOpen" data-v="${esc(g.id)}"><span class="ictile">${ic(g.icon)}</span><span class="grow"><b>${esc(g.title)}</b><small>${g.steps.length} steg${g.lvl==="adhd"?" · Detaljerad":g.lvl==="enkel"?" · Enkel":""}</small></span><span class="chev">${isO?"▴":"▾"}</span></button>
+    ${isO?`${L?`<div class="seg rutseg"><button data-a="gLvl" data-v="enkel" aria-pressed="${g.lvl==="enkel"}">Enkel</button><button data-a="gLvl" data-v="adhd" aria-pressed="${g.lvl==="adhd"}">Detaljerad (ADHD)</button></div>`:""}
+      <div class="rutsteps">${rutCands(g).map(st=>{const o=on.has(st[1]);return `<button class="rutst ${o?"on":""}" data-a="gTog" data-v="${esc(st[1])}" aria-pressed="${o}"><span class="ck">${o?"✓":""}</span><span class="ictile sm">${ic(st[0])}</span><span class="grow">${esc(st[1])}</span></button>`}).join("")}</div>
+      <div class="row rutadd"><input type="text" id="gNewStep" placeholder="Eget steg, t.ex. Mata katten"><button class="btn small" data-a="gAddOwn">Lägg till</button></div>
+      ${ui.guide!=="rut"?`<div class="row between"><button class="btn small ghost" data-a="guide" data-v="${esc(g.id)}">Visa som barnet ser den</button><button class="btn small ghost" data-a="gEditGo" data-v="${esc(g.id)}">Byt namn</button></div>`:""}`:""}</div>`}).join("")}
+  <button class="btn ghost" data-a="gNew">+ Ny rutin</button></div>`}
 function viewGuides(){
   const c=ui.child, l=getLog(c)||{}, prog=l.guides||{}, P=ui.role==="parent";
   const g=guides().find(x=>x.id===ui.guide);
+  if(!g&&P)return rutEditor();
   if(!g){
     return `<div class="card"><button class="backbtn" data-a="tab" data-v="idag">‹ Idag</button><h2>Rutiner</h2><p class="muted">Välj en rutin och gör ett steg i taget.</p>
-      <div class="guides">${guides().map(x=>{const n=(prog[x.id]||[]).length;return `<button data-a="guide" data-v="${esc(x.id)}">${ic(x.icon)}${esc(x.title)}<span class="pill ${n>=x.steps.length?"good":"neutral"}">${n>=x.steps.length?"Klar idag":n+" av "+x.steps.length}</span></button>`}).join("")}</div>
+      <div class="guides">${guides().map(x=>{const n=(prog[x.id]||[]).length;return `<button data-a="guide" data-v="${esc(x.id)}"><span class="ictile">${ic(x.icon)}</span>${esc(x.title)}<span class="pill ${n>=x.steps.length?"good":"neutral"}">${n>=x.steps.length?"Klar idag":n+" av "+x.steps.length}</span></button>`}).join("")}</div>
       ${P?`<button class="btn ghost" data-a="gNew">Ny guide</button>`:""}</div>`;
   }
   if(P&&ui.gEdit===g.id){
@@ -2880,6 +2924,13 @@ document.addEventListener("click",e=>{
       if((k==="traning"||k==="trainMin")&&level(c).i>before){celebrate("Ny station på resan: "+level(c).name+"!","Du tränar som ett proffs!")}
       else{const its=ui.role==="child"?routsFor(c).filter(r=>!r.parent):routsFor(c);if(its.every(r=>status(r,getLog(c),c))&&!its.every(r=>status(r,prev,c))){celebrate("Allt klart idag!",`Du klarade alla rutiner, ${kname(c)}! Du är en stjärna.`,5)}else if(ui.role==="child"&&["mood","speltid","extraMed","trainType","trainMin"].indexOf(k)<0){toast(cheer());plusOne(1)}}
       break}
+    case"gOpen":ui.gOpen=(ui.gOpen||guides()[0].id)===v?"_":v;render();break;
+    case"gLvl":{const id=ui.gOpen||guides()[0].id,g=guides().find(x=>x.id===id);if(g)saveGuide(rutPreset(g,v),false);break}
+    case"gTog":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id)));if(!g)break;const cands=rutCands(g),i=g.steps.findIndex(x=>x[1]===v);
+      if(i>=0){const [r]=g.steps.splice(i,1);g.off=[...(g.off||[]).filter(x=>x[1]!==v),r]}else{const st=cands.find(x=>x[1]===v);if(!st)break;g.off=(g.off||[]).filter(x=>x[1]!==v);const order=cands.map(x=>x[1]);g.steps.push(st);g.steps.sort((a,b)=>order.indexOf(a[1])-order.indexOf(b[1]))}
+      saveGuide(g,false);break}
+    case"gAddOwn":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),t=($("#gNewStep")||{}).value;if(!g||!t||!t.trim())break;g.steps.push(["mood",t.trim().slice(0,60),2]);saveGuide(g,false);break}
+    case"gEditGo":ui.guide=v;ui.gEdit=v;ui.gDraft=JSON.parse(JSON.stringify(guides()));render();break;
     case"guide":ui.guide=v||null;ui.gEdit=null;render();window.scrollTo({top:0});break;
     case"guideGo":ui.tab="guider";ui.guide=v;render();window.scrollTo({top:0});break;
     case"gStep":{const g=guides().find(x=>x.id===ui.guide),i=Number(v),l=getLog(c)||{},pr={...(l.guides||{})},d=[...(pr[g.id]||[])];const at=d.indexOf(i);at<0?d.push(i):d.splice(at,1);pr[g.id]=d;
@@ -2891,7 +2942,7 @@ document.addEventListener("click",e=>{
     case"gAddStep":case"gDelStep":{const gs=collectGuide();if(a==="gAddStep")gs.steps.push(["mood","Nytt steg"]);else gs.steps.splice(Number(v),1);saveGuide(gs,false);break}
     case"gSave":saveGuide(collectGuide(),true);break;
     case"gDelete":{if(ui.confirmDel!=="g"+ui.guide){ui.confirmDel="g"+ui.guide;b.textContent="Säker? Tryck igen";return}ui.confirmDel=null;safe(Store.settings({guides:guides().filter(x=>x.id!==ui.guide)}));ui.guide=null;ui.gEdit=null;break}
-    case"gNew":{const id="g"+uid();safe(Store.settings({guides:[...guides(),{id,title:"Ny guide",icon:"guider",steps:[["mood","Första steget"]]}]}));ui.guide=id;ui.gEdit=id;break}
+    case"gNew":{const id="g"+uid();safe(Store.settings({guides:[...guides(),{id,title:"Ny rutin",icon:"guider",steps:[["mood","Första steget"]]}]}));ui.guide=id;ui.gEdit=id;break}
     case"sub":ui.sub=v||null;ui.openQ=null;render();window.scrollTo({top:0});break;
     case"openQ":ui.openQ=v;render();break;
     case"gRun":ui.nowG=v;ui.tab="idag";ui.sub=null;ui.guide=null;render();window.scrollTo({top:0});break;
