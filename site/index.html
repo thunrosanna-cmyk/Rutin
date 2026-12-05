@@ -1370,6 +1370,27 @@ html .card.dincard .djob,html.dk body .card.dincard .djob{height:26px;min-width:
 html .card.dincard .xm input,html.dk body .card.dincard .xm input{height:24px!important}
 .dincard .xmeals{grid-column:2;margin-top:1px}
 </style>
+<style>
+/* 7.4 week grid light + school end block */
+html .cwd,html.dk body .cwd{background:#F1EEE8!important;color:#18212F!important}
+html .cwd.p0,html.dk body .cwd.p0{background:color-mix(in srgb,var(--pa) 20%,#F4F1EC)!important}
+html .cwd.p1,html.dk body .cwd.p1{background:color-mix(in srgb,var(--pb) 20%,#F4F1EC)!important}
+html .cwd.pboth,html.dk body .cwd.pboth{background:color-mix(in srgb,var(--good) 20%,#F4F1EC)!important}
+html .cwd .dn,html.dk body .cwd .dn{color:#6B7585!important}html .cwd b,html.dk body .cwd b{color:#18212F!important}html .cwd.today b,html.dk body .cwd.today b{color:#E5484D!important}
+html .cwd[aria-pressed=true],html.dk body .cwd[aria-pressed=true]{border-color:#18212F!important;box-shadow:0 3px 0 #18212F!important}
+html .cwd .ics i,html.dk body .cwd .ics i{background:rgba(255,255,255,.85)!important;color:#18212F!important}
+html .cwd .ics i small,html.dk body .cwd .ics i small{color:#333!important}
+.cwd .ics i.skb{padding:3px 1px!important;gap:1px;border:1.5px solid #2E6BE6}
+.cwd .skl{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;color:#2E6BE6!important}
+.cwd .skb small{font-size:10.5px!important;font-weight:800;display:flex;gap:2px;align-items:baseline;color:#18212F!important}.cwd .skb small b{font-size:9.5px!important;line-height:1}
+html.dk body .wklegend .par,html.dk body .klegend span{color:var(--ink)}
+</style>
+<style>
+html .cwd .skb small b,html.dk body .cwd .skb small b{color:var(--kc)!important}
+.cwd .skb small{font-size:9.5px!important;letter-spacing:-.02em}.cwd .ics i.skb{width:calc(100% - 2px)!important}
+</style>
+
+
 
 
 
@@ -1399,7 +1420,7 @@ html .card.dincard .xm input,html.dk body .card.dincard .xm input{height:24px!im
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 7.3 · 6 dec";
+const APPVER="App 7.4 · 6 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1979,9 +2000,10 @@ function viewHome(){
   else{const isT=hk===k;s+=`<div class="schedcard"><div class="sch-h"><h2>${isT?(multi?"Idag":"Dagens schema"):esc(fmtDay(hk).replace(/\.$/,""))}</h2><div class="row" style="gap:6px">${isT?`<span class="tpill">${esc(tdot(toHM(nowm)))}</span>`:`<button class="tpill" data-a="hwDay" data-v="${k}">Idag</button>`}${seg}</div></div>${multi&&ui.hview!=="lista"?kidCols(hk,isT,nowm):hItems.length?pathSched(hItems.map(x=>{const t=toMin(x.t),past=isT&&(x.e?toMin(x.e):t+1)<=nowm;return{t:x.t,title:x.title,icon:x.icon,state:isT&&nowAll.includes(x)?"now":past?"past":"",extra:x.e?` <span class="muted small">–${esc(tdot(x.e))}</span>`:"",side:`<span class="kavs">${x.who.map(kav).join("")}</span>`}}),nowm):`<p class="muted small" style="margin:0">Inget inlagt den här dagen.</p>`}</div>`}
   // hero: now / next
   const hero=now||next;
-  if(hero)s+=`<div class="gnow"><div style="min-width:0"><div class="lbl">${now?"Just nu":"Nästa · "+esc(tdot(hero.t))}</div><div class="big">${esc(hero.title)}</div><div class="row" style="gap:4px;margin-top:6px">${hero.who.map(kav).join("")}<span class="small" style="font-weight:800">${esc(hero.who.map(kname).join(" och "))}${now&&now.e?" · till "+esc(tdot(now.e)):""}</span></div></div>${ic(hero.icon)}</div>
+  if(hero&&multi&&(!ui.hview||ui.hview==="dag")){}
+  else if(hero)s+=`<div class="gnow"><div style="min-width:0"><div class="lbl">${now?"Just nu":"Nästa · "+esc(tdot(hero.t))}</div><div class="big">${esc(hero.title)}</div><div class="row" style="gap:4px;margin-top:6px">${hero.who.map(kav).join("")}<span class="small" style="font-weight:800">${esc(hero.who.map(kname).join(" och "))}${now&&now.e?" · till "+esc(tdot(now.e)):""}</span></div></div>${ic(hero.icon)}</div>
 `;
-  else s+=`<div class="gnow"><div><div class="lbl">Idag</div><div class="big">Lugn dag</div><p class="small" style="font-weight:700">Inget mer inlagt idag.</p></div>${ic("chair")}</div>`;
+  else if(!(multi&&(!ui.hview||ui.hview==="dag")))s+=`<div class="gnow"><div><div class="lbl">Idag</div><div class="big">Lugn dag</div><p class="small" style="font-weight:700">Inget mer inlagt idag.</p></div>${ic("chair")}</div>`;
   // important tiles
   const T=[];
   {const tm=new Date();tm.setDate(tm.getDate()+1);const tk=dkey(tm);kids().forEach(kd=>{schoolEvs(kd.id,dkey()).forEach(a=>T.push(["skolatab",`Idag: ${a.title}`,`${kd.name}${a.pack?": "+a.pack:""}`,"#DDF4E8","pick",kd.id]));schoolEvs(kd.id,tk).forEach(a=>T.push(["bag",`Packa till imorgon`,`${kd.name}: ${a.title}${a.pack?" · "+a.pack:""}`,"#FFF1C9","pick",kd.id]))})}
@@ -2710,12 +2732,12 @@ function calView(focus){
     title=`<h2>Vecka <span>${isoWeek(dkey(mon))}</span></h2>`;
     const KI=t=>{const l=(t||"").toLowerCase();return [["fotboll","⚽"],["dans","💃"],["sim","🏊"],["hockey","🏒"],["rid","🐴"],["gymnast","🤸"],["tennis","🎾"],["basket","🏀"],["innebandy","🏑"],["handboll","🤾"],["piano","🎹"],["musik","🎵"],["gitarr","🎸"],["scout","⛺"],["kalas","🎉"],["läkare","🩺"],["tandläk","🦷"]].find(x=>l.includes(x[0]))?.[1]};
     const imp=(k,c)=>{const out=[],seen=new Set();const L=isLov(k);if(L)out.push({e:"🏖️",l:L.name,cls:"lv"});
-      (c?[kid(c)]:kids()).filter(Boolean).forEach(kd=>{const les=lessonsFor(kd.id,k);if(les.length)out.push({e:"🏫",l:tdot(les[les.length-1].e||les[les.length-1].t),col:byKid?kidc(kd.id):"",cls:"sk"})});
+      {const sl=(c?[kid(c)]:kids()).filter(Boolean).map(kd=>{const se=schoolEnd(kd.id,k);return se==null?null:[c?"":pini(kd.id),tdot(toHM(se)),kidc(kd.id)]}).filter(Boolean);if(sl.length)out.push({e:"🏫",l:"",cls:"sk",lines:sl})}
       tasksOn(k,c).forEach(x=>out.push({e:x.kind==="prov"?"📝":"📚",l:x.kind==="prov"?"Prov":"Läxa",col:byKid?kidc(x.child):"",cls:x.kind==="prov"?"pv":"lx",dn:x.done}));
       actsOn(k,c).filter(a=>["traning","aktivitet","hamtning"].includes(atype(a))).forEach(a=>{const key=a.title+a.time;if(seen.has(key))return;seen.add(key);out.push({e:KI(a.title)||(atype(a)==="hamtning"?"🚗":atype(a)==="aktivitet"?"⭐":"🏃"),l:tdot(a.time)||"",col:byKid&&a.child!=="alla"?kidc(a.child):"",cls:"tr"})});
       return out};
     const noSchool=P?kids().filter(kd=>!Object.keys(((S.settings.lessons||{})[kd.id])||{}).length):[];
-    body=`<div class="cwk">${days.map(d=>{const k=dkey(d),w=whoOn(k),its=imp(k,focus);return `<button class="cwd ${pcls(w.a)} ${k===t?"today":""} ${P&&helpOn(k).length?"help":""}" data-a="cd" data-v="${k}" aria-pressed="${k===sel}" aria-label="${esc(fmtDay(k))}"><span class="dn">${"MTOTFLS"[(d.getDay()+6)%7]}</span><b>${d.getDate()}</b><span class="ics">${its.slice(0,5).map(x=>`<i class="${x.cls} ${x.dn?"done":""}" ${x.col?`style="box-shadow:inset 0 -3px 0 ${x.col}"`:""}>${x.e}<small>${esc(x.l)}</small></i>`).join("")}${its.length>5?`<em>+${its.length-5}</em>`:""}</span></button>`}).join("")}</div>
+    body=`<div class="cwk">${days.map(d=>{const k=dkey(d),w=whoOn(k),its=imp(k,focus);return `<button class="cwd ${pcls(w.a)} ${k===t?"today":""} ${P&&helpOn(k).length?"help":""}" data-a="cd" data-v="${k}" aria-pressed="${k===sel}" aria-label="${esc(fmtDay(k))}"><span class="dn">${"MTOTFLS"[(d.getDay()+6)%7]}</span><b>${d.getDate()}</b><span class="ics">${its.slice(0,5).map(x=>x.lines?`<i class="skb"><span class="skl">Slutar</span>${x.lines.map(([n,tm,col])=>`<small>${n?`<b style="--kc:${col}">${esc(n)}</b>`:""}${esc(tm)}</small>`).join("")}</i>`:`<i class="${x.cls} ${x.dn?"done":""}" ${x.col?`style="box-shadow:inset 0 -3px 0 ${x.col}"`:""}>${x.e}<small>${esc(x.l)}</small></i>`).join("")}${its.length>5?`<em>+${its.length-5}</em>`:""}</span></button>`}).join("")}</div>
       <div class="wklegend">${adults().map(a=>`<span class="par ${pcls(a.id)}"><i></i>${esc(atitle(a.id))}</span>`).join("")}</div>${byKid?`<div class="klegend">${kids().map(k=>`<span><i style="background:${kidc(k.id)}"></i>${esc(k.name)}</span>`).join("")}</div>`:""}
       ${noSchool.length?`<div class="schoolnudge">🏫<div class="grow"><b>Vill du lägga in skolschemat?</b><span>Fota schemat så läser AI av lektionerna, eller skriv in dem.</span></div><div class="row" style="gap:6px">${noSchool.map(kd=>`<button class="btn small" data-a="goSchool" data-v="${esc(kd.id)}">${esc(kd.name)}</button>`).join("")}</div></div>`:""}
       <h3 class="selday">${esc(fmtDay(sel).charAt(0).toUpperCase()+fmtDay(sel).slice(1).replace(/\.$/,""))}</h3>${evRows(sel)}`;
