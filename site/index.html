@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <script>(function(){var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;function pref(){try{return localStorage.getItem("rutin-tema")||"auto"}catch(e){return"auto"}}
-function apply(){var p=pref(),d=p==="dark"||(p==="auto"&&mq&&mq.matches);document.documentElement.classList.toggle("dk",!!d);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#0E1824":"#F3EDE7"}
-apply();if(mq&&mq.addEventListener)mq.addEventListener("change",apply);window.RUTIN_THEME={get:pref,set:function(v){try{localStorage.setItem("rutin-tema",v)}catch(e){}apply()}}})();</script>
+function apply(){var p=pref(),d=!window.__kidLight&&(p==="dark"||(p==="auto"&&mq&&mq.matches));document.documentElement.classList.toggle("dk",!!d);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#0E1824":"#F3EDE7"}
+apply();if(mq&&mq.addEventListener)mq.addEventListener("change",apply);window.RUTIN_THEME={get:pref,apply:apply,set:function(v){try{localStorage.setItem("rutin-tema",v)}catch(e){}apply()}}})();</script>
 
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -1462,6 +1462,12 @@ html .schedlight .pdot,html.dk body .schedlight .pdot{background:#fff!important;
 html .schedlight .seg2,html.dk body .schedlight .seg2{background:#EEE7DA!important}html .schedlight .seg2 button,html.dk body .schedlight .seg2 button{color:#18212F!important}
 html .schedlight .seg2 button[aria-pressed=true],html.dk body .schedlight .seg2 button[aria-pressed=true]{background:#fff!important}
 </style>
+<style>
+.k2wknav{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:999px;box-shadow:var(--shadow);padding:4px;margin:4px 0 8px}
+.k2wknav b{font-size:17px}.k2wknav button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer}.k2wknav button svg{width:22px;height:22px}
+.k2p{margin-top:-6px}
+</style>
+
 
 
 
@@ -1500,7 +1506,7 @@ html .schedlight .seg2 button[aria-pressed=true],html.dk body .schedlight .seg2 
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.1 · 6 dec";
+const APPVER="App 8.2 · 6 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1800,7 +1806,8 @@ function journeySvg(c){
 
 /* ---------- shell ---------- */
 const LOOKS={small:"7–10 år: mer bäver, större bilder",mid:"11–14 år: färgglad, bävern som coach",teen:"15–18 år: stilren och diskret"};
-function applyLook(){const H=document.documentElement,k=ui.role==="child"&&ui.child?kid(ui.child):null;["st-small","st-mid","st-teen","st-par","nobav"].forEach(x=>H.classList.remove(x));
+const kidLook=()=>ui.role==="child"||(ui.role==="parent"&&!!ui.child&&ui.tab==="hem");
+function applyLook(){{const kl=kidLook();if(window.__kidLight!==kl){window.__kidLight=kl;window.RUTIN_THEME&&RUTIN_THEME.apply&&RUTIN_THEME.apply()}}const H=document.documentElement,k=ui.role==="child"&&ui.child?kid(ui.child):null;["st-small","st-mid","st-teen","st-par","nobav"].forEach(x=>H.classList.remove(x));
   if(k){const lk=LOOKS[k.look]?k.look:"mid";H.classList.add("st-"+lk);if(lk==="teen"?!k.bav:k.bav===false)H.classList.add("nobav")}else if(ui.role==="parent")H.classList.add("st-par")}
 const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.","Börja med det lättaste."],dag:["Snyggt jobbat hittills!","Ta en paus och drick vatten.","Du är på gång!"],kvall:["Bra jobbat idag!","Lugn kväll, bra sömn.","Imorgon är en ny chans."]};
 function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
@@ -1834,7 +1841,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&(ui.tab==="skola"||ui.tab==="mat")))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
   const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child),onska:()=>`<div class="k2">${giftView()}</div>`}:{};
   const BAV=!P&&ui.child&&((ui.tab==="mer"&&ui.k2bavOpen)||(ui.tab==="idag"&&!ui.sub&&!ui.k2rut&&k2().needBav(ui.child)));
-  h+=(P&&ui.guide)?viewGuide():BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy,inkop:viewInkop})[ui.tab])();
+  h+=(P&&ui.guide)?viewGuide():BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?(ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):`<div class="k2p">${k2().viewHome(ui.child)}</div>`):viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy,inkop:viewInkop})[ui.tab])();
   if(!P)h+=k2().sheet();
   h+=`<p class="ver">RUTIN ${APPVER}</p>`;
   app.innerHTML=h;
@@ -3202,7 +3209,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-hype]")||e.target.id==="hype"){$("#hype").hidden=true;return}
   const b=e.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id, c=ui.child;
-  if(a.startsWith("k2")&&ui.role==="child"&&k2().onAct(a,v,b,c))return;
+  if(a.startsWith("k2")&&(ui.role==="child"||kidLook())&&k2().onAct(a,v,b,c))return;
   switch(a){
     case"login":if(v==="__adult"){ui.pinMode=true;ui.pinFor=id;ui.pin="";ui.pinErr=false;render()}else setRole("child",v);break;
     case"pin":if(ui.pin.length<4){ui.pin+=v;ui.pinErr=false}if(ui.pin.length===4){if(ui.pin===((adult(ui.pinFor)||{}).pin||S.settings.parentPin||"1234")){ui.pinMode=false;setRole("parent",null,ui.pinFor);return}ui.pinErr=true;ui.pin=""}render();break;

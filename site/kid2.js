@@ -221,7 +221,7 @@ window.__K2 = function (A) {
     const items = dayItems(c, sel);
     const tasks = S.tasks.filter(x => x.child === c && x.due === sel);
     let h = `<div class="k2"><div class="k2top"><h1>Min vecka</h1><button class="k2icon" data-a="k2add" aria-label="Lägg till">${li("plus")}</button></div>
-      <div class="k2wk"><button data-a="wk" data-v="-1" aria-label="Förra veckan">${li("back")}</button><b>Vecka ${isoWeek(wk[0].k)}</b><button data-a="wk" data-v="1" aria-label="Nästa vecka">${li("chev")}</button></div>
+      <div class="k2wknav"><button data-a="wk" data-v="-1" aria-label="Förra veckan">${li("back")}</button><b>Vecka ${isoWeek(wk[0].k)}</b><button data-a="wk" data-v="1" aria-label="Nästa vecka">${li("chev")}</button></div>
       <div class="k2days">${wk.map((d, i) => { const a = whoOn(d.k).a; return `<button data-a="k2day" data-v="${d.k}" aria-pressed="${d.k === sel}" class="${d.k === t ? "today" : ""}"><small>${DN[i]}</small><b>${parseK(d.k).getDate()}</b><i class="hd ${a === (S.settings.adults || [])[0]?.id ? "p0" : a ? "p1" : ""}"></i></button>`; }).join("")}</div>
       <p class="k2sd">${esc(cap(sd))} · ${esc(hosTxt(w.a))}</p>
       <div class="k2wl">${tasks.map(x => `<button class="k2wr rose" data-a="tab" data-v="skola">${li("book")}<span><b>${x.kind === "prov" ? "Prov" : "Läxa"}: ${esc(x.subject || x.title)}</b><small>${esc(x.subject ? x.title : "")}${x.done ? " · klar" : ""}</small></span></button>`).join("")}
