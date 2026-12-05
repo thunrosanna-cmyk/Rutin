@@ -116,7 +116,7 @@ window.__K2 = function (A) {
     if (les.length) { const le = les[les.length - 1]; out.push({ t: les[0].t, e: le.e || le.t, title: "Skola", sub: les.length + " lektioner", li: "school", go: "skola" }); }
     acts.filter(a => !(les.length && atype(a) === "skola")).forEach(a => out.push({ t: a.time, e: a.end, title: a.title, li: lic(aicon(a), a.title) }));
     const job = din ? jobTxt(din, c) : "";
-    if (!out.some(x => x.li === "food" && toMin(x.t) >= 15 * 60)) out.push({ t: dinnerTime(), title: "Middag", sub: [din && din.dish, job].filter(Boolean).join(" · "), li: "food", go: "mat" });
+    if (!out.some(x => x.li === "food" && toMin(x.t) >= 15 * 60)) out.push({ t: dinnerTime(), title: din && din.dish ? "Middag: " + din.dish : "Middag", sub: job ? "👉 " + job.charAt(0).toUpperCase() + job.slice(1) + "!" : "", li: "food", go: "mat" });
     dayAnchors(k, [...acts.map(a => a.time), ...les.map(x => x.t)]).forEach(x => out.push({ t: x.t, title: x.title, li: lic(x.icon, x.title) }));
     return out.filter(x => toMin(x.t) != null).sort((a, b) => toMin(a.t) - toMin(b.t));
   }
@@ -176,7 +176,7 @@ window.__K2 = function (A) {
       return `<div class="k2row ${past ? "past" : ""}"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><${tag} class="k2card ${x.cur ? "cur" : ""}" ${act}>${x.cur ? `<span class="k2ok">${li("check")}</span>` : `<span class="k2ich uni">${li(x.li)}</span>`}<span class="k2tx"><b>${esc(x.title)}</b>${x.cur ? `<small>${esc(x.sub)}</small>` : (x.e || x.sub) ? `<small>${esc([x.e ? tt(x) : "", x.sub].filter(Boolean).join(" · "))}</small>` : ""}</span>${act ? li("chev", "ch") : ""}</${tag}></div>`;
     }).join("")}</div>`;
     // imorgon + veckan
-    { const sum = kk => { const it = dayItems(c, kk).filter(x => !/^(Middag|Kvällsrutin|Morgonrutin|Morgonen)$/.test(x.title)); return it.length ? it.map(x => `${x.t ? tdot(x.t) + " " : ""}${x.title}`).slice(0, 3).join(" · ") : "Ledigt"; };
+    { const sum = kk => { const it = dayItems(c, kk).filter(x => !/^(Middag|Kvällsrutin|Morgonrutin|Morgonen)(:|$)/.test(x.title)); return it.length ? it.map(x => `${x.t ? tdot(x.t) + " " : ""}${x.title}`).slice(0, 3).join(" · ") : "Ledigt"; };
       const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm), tw = whoOn(tk), tl = openTasks(c).filter(x => x.due === tk);
       h += `<div class="k2tmw"><div class="k2tmh"><b>Imorgon</b><span>${esc(hosTxt(tw.a))}</span></div>${dayItems(c, tk).map(x => `<div class="k2tmr"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><span class="k2ich uni sm">${li(x.li)}</span><span>${esc(x.title)}</span></div>`).join("") || `<p class="k2tmf">Ledig dag 🌤️</p>`}${tl.map(x => `<div class="k2tmr"><span class="k2t"></span><span class="k2ich uni sm">${li("book")}</span><span><b>${x.kind === "prov" ? "Prov" : "Läxa"}:</b> ${esc(x.subject || x.title)}</span></div>`).join("")}</div>`;
       const days = []; for (let i = 0; i < 7; i++) { const x = new Date(d); x.setDate(x.getDate() + i); days.push(x); }

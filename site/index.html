@@ -1434,6 +1434,16 @@ html .card.dinstrip .btn,html.dk body .card.dinstrip .btn{background:#fff!import
 .dsgrid div.today{box-shadow:inset 0 0 0 2px #3DBE8B;background:#E6F7F0}
 .dsgrid b{font-size:11px}.dsgrid i{font-style:normal;font-size:18px;line-height:1.2}.dsgrid span{font-size:9.5px;font-weight:700;line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
+<style>
+/* 7.8 dinner jobs with full names on own line */
+html .card.dincard .jobs,html.dk body .card.dincard .jobs{flex:1 1 100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px!important}
+html .card.dincard .djob,html.dk body .card.dincard .djob{height:auto!important;min-height:28px!important;padding:3px 5px!important;font-size:12px!important;justify-content:flex-start!important;gap:3px!important;white-space:nowrap;overflow:hidden;border-radius:8px!important}
+html .card.dincard .djob b,html.dk body .card.dincard .djob b{font-size:12.5px!important;overflow:hidden;text-overflow:ellipsis}
+html .card.dincard .djob .jl,html.dk body .card.dincard .djob .jl{display:none}
+html .card.dincard .djob:not(.on) b,html.dk body .card.dincard .djob:not(.on) b{color:#9AA3B2!important;font-weight:600}
+html .card.dincard .dinrow,html.dk body .card.dincard .dinrow{padding:5px 6px!important;row-gap:4px!important}
+</style>
+
 
 
 
@@ -1469,7 +1479,7 @@ html .card.dinstrip .btn,html.dk body .card.dinstrip .btn{background:#fff!import
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 7.7 · 6 dec";
+const APPVER="App 7.8 · 6 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2853,7 +2863,7 @@ function viewMat(){
   h+=`<div class="card plan dincard"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">${P?"Tryck 🍳 🍽️ 🧽 för vem som lagar, dukar och diskar.":"Det här blir det till middag."} Middag kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>${P&&!isExtra()&&otherAdult(ui.adult).id?(()=>{const on=(S.settings.matShare||{})[ui.adult]!==false,oa=otherAdult(ui.adult);return `<button class="mshare" data-a="matShare" aria-pressed="${on}"><span class="cb">${on?"✓":""}</span>Visa mina middagar för ${esc((oa.label||oa.name||"").toLowerCase())}</button>`})():""}
     <datalist id="foods">${[...new Set([...FOODS,...wishes.map(x=>x.text)])].map(f=>`<option value="${esc(f)}"></option>`).join("")}</datalist><div class="list">${wk.map(d=>{const m0=dinnerOn(d.k)||{},m=P&&m0.by&&m0.by!==ui.adult&&adults().some(a=>a.id===m0.by)&&(S.settings.matShare||{})[m0.by]===false?{}:m0,wo=whoOn(d.k).a,open=P&&ui.matEdit===d.k,lab=d.label.charAt(0).toUpperCase()+d.label.slice(1,3),mine=!P&&c?jobTxt(m,c):"";
       const jobs=[["cook","🍳","Laga"],["set","🍽️","Duka"],["disk","🧽","Disk"]].map(([k,e,l])=>{const v=k==="cook"?(m.cook||[]):(m[k]?[m[k]]:[]),me=!P&&c&&v.includes(c),who=v.length?v.map(pname).join(" + "):"ingen";
-        return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att välja">${e}<b>${esc(v.length?v.map(pini).join(""):"")}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}">${e} ${l}: <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
+        return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att välja">${e} <span class="jl">${l==="Disk"?"Diskar":l==="Laga"?"Lagar":"Dukar"}</span> <b>${esc(v.length?v.map(pname).join(" + "):"Välj")}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}">${e} ${l}: <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
       return `<div class="dinrow ${d.k===t?"today":""} ${pcls(wo)}"><div class="dd"><b>${esc(lab)}</b><span>${d.d}</span><i class="dwho">${wo==="both"||wo==="split"?"Båda":esc((adults().find(a=>a.id===wo)||{}).label||"").slice(0,5)}</i></div><div class="grow"><div class="dinwrite"><span class="femo">${m.dish?femo(m.dish):"🍽️"}</span>${P?`<input type="text" class="dinin" data-din="${d.k}" value="${esc(m.dish||"")}" placeholder="Skriv middag…" list="foods" aria-label="Middag ${esc(fmtDay(d.k))}" enterkeyhint="done">`:`<b class="dinro">${esc(m.dish||"Inte bestämt än")}</b>`}</div><div class="jobs">${jobs}</div>${mine?`<div class="mine">${esc(mine.charAt(0).toUpperCase()+mine.slice(1))}!</div>`:""}</div>${xmeals(d,m,P)}</div>
       ${open?`<div class="dayedit" id="matedit"><div class="row"><label for="dinFru" style="flex:1;min-width:120px">Frukost<input type="text" id="dinFru" value="${esc(m.fru||"")}" placeholder="T.ex. gröt"></label><label for="dinLun" style="flex:1;min-width:120px">Lunch<input type="text" id="dinLun" value="${esc(m.lun||"")}" placeholder="Tomt = skollunch"></label></div><label for="dish">Middag<input type="text" id="dish" value="${esc(m.dish||"")}" list="foods" placeholder="T.ex. Tacos"></label>
         <b>Hjälper till att laga</b><div class="chips">${people.map(p=>`<button class="chip" data-a="dinCook" data-v="${esc(p.id)}" aria-pressed="${(ui.dinCook||m.cook||[]).includes(p.id)}">${esc(p.n)}</button>`).join("")}</div>
