@@ -1281,6 +1281,24 @@ html .card.wkcard,html.dk .card.wkcard,html.dk body .card.wkcard{display:flex;fl
 .wki{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:#fff;border-radius:12px;padding:8px 10px;font-size:16px}.wki small{color:#6B7585!important;font-weight:700}.wki0{color:#6B7585!important;font-style:italic}
 .inkcats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.inkcat{flex:none;border:2px solid rgba(127,127,127,.25);background:var(--surface,#fff);color:var(--text);border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .inkcat[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0b1a14}.inkcat.add{border-style:dashed}
+html .card.card.dincard,html.dk body .card.card.dincard,html .card.card.dincard,html.dk body .card.card.dincard{background:#fff!important;color:#18212F!important}
+html .card.dincard *,html.dk body .card.dincard *{color:inherit}
+html .card.dincard .muted,html.dk body .card.dincard .muted,html .card.dincard .small.muted,html.dk body .card.dincard .small.muted{color:#6B7585!important}
+html .card.dincard .list,html.dk body .card.dincard .list{gap:6px!important}
+html .card.dincard .dinrow,html.dk body .card.dincard .dinrow{display:grid!important;grid-template-columns:44px 1fr auto;align-items:center;gap:4px 8px;padding:8px 10px!important;border-radius:14px;background:#F3F5F9!important;border:0!important;min-height:0!important}
+html .card.dincard .dinrow.today,html.dk body .card.dincard .dinrow.today{background:#E6F7F0!important;box-shadow:inset 0 0 0 2px #3DBE8B}
+html .card.dincard .dd,html.dk body .card.dincard .dd{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+html .card.dincard .dd b,html.dk body .card.dincard .dd b{font-size:13px}
+html .card.dincard .dd span,html.dk body .card.dincard .dd span{font-size:18px;font-weight:800}
+html .card.dincard .grow,html.dk body .card.dincard .grow{min-width:0}
+html .card.dincard .dinwrite,html.dk body .card.dincard .dinwrite{display:flex;align-items:center;gap:6px}
+html .card.dincard .femo,html.dk body .card.dincard .femo{font-size:20px}
+html .card.dincard .dinin,html.dk body .card.dincard .dinin{background:#fff!important;color:#18212F!important;border:1.5px solid #DCE2EA!important;border-radius:10px!important;padding:8px 10px!important;min-height:0!important;font-size:16px!important;width:100%}
+html .card.dincard .jobs,html.dk body .card.dincard .jobs{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+html .card.dincard .djob,html.dk body .card.dincard .djob{padding:3px 8px!important;font-size:13px!important;min-height:0!important;border-radius:999px!important;background:#fff!important;border:1px solid #DCE2EA!important;color:#18212F!important}
+html .card.dincard .djob.on,html.dk body .card.dincard .djob.on{background:#FFF1D6!important;border-color:#F5C66B!important}
+html .card.dincard .dinrow>.btn,html.dk body .card.dincard .dinrow>.btn{min-height:0!important;width:34px;height:34px;padding:0!important;background:#fff!important;border:1px solid #DCE2EA!important;color:#18212F!important}
+html.dk body .card.dincard .btn,html .card.dincard .btn{background:#EEF2F7!important;color:#18212F!important;border-color:#DCE2EA!important}html.dk body .card.dincard .dinin::placeholder{color:#9AA3B2!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1307,7 +1325,7 @@ html .card.wkcard,html.dk .card.wkcard,html.dk body .card.wkcard{display:flex;fl
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 6.6 · 5 dec";
+const APPVER="App 6.7 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2666,10 +2684,10 @@ function viewMat(){
   const wishes=S.matonskan.filter(x=>x.week===wkey);
   let h=`<div class="mvh ${P?"inpar":""}"><h1>Mat${ic("bowl")}</h1><div class="datep"><button data-a="matWk" data-v="-1" aria-label="Förra veckan">‹</button>Vecka ${isoWeek(wk[0].k)}<button data-a="matWk" data-v="1" aria-label="Nästa vecka">›</button></div></div>`;
   // dinners
-  h+=`<div class="card plan"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">${P?"Skriv middagen direkt på raden.":"Det här blir det till middag."}${P?" Tryck på Laga, Duka eller Disk för att välja vem som hjälper till.":""} Middag kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>
+  h+=`<div class="card plan dincard"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">${P?"Tryck 🍳 🍽️ 🧽 för att välja vem som lagar, dukar och diskar.":"Det här blir det till middag."} Middag kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>
     <datalist id="foods">${[...new Set([...FOODS,...wishes.map(x=>x.text)])].map(f=>`<option value="${esc(f)}"></option>`).join("")}</datalist><div class="list">${wk.map(d=>{const m=dinnerOn(d.k)||{},open=P&&ui.matEdit===d.k,lab=d.label.charAt(0).toUpperCase()+d.label.slice(1,3),mine=!P&&c?jobTxt(m,c):"";
       const jobs=[["cook","🍳","Laga"],["set","🍽️","Duka"],["disk","🧽","Disk"]].map(([k,e,l])=>{const v=k==="cook"?(m.cook||[]):(m[k]?[m[k]]:[]),me=!P&&c&&v.includes(c),who=v.length?v.map(pname).join(" + "):"ingen";
-        return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att välja">${e} ${l}: <b>${esc(who)}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}">${e} ${l}: <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
+        return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att välja">${e} <b>${esc(v.length?v.map(pname).join("+"):"–")}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}">${e} ${l}: <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
       return `<div class="dinrow ${d.k===t?"today":""}"><div class="dd"><b>${esc(lab)}</b><span>${d.d}</span></div><div class="grow"><div class="dinwrite"><span class="femo">${m.dish?femo(m.dish):"🍽️"}</span>${P?`<input type="text" class="dinin" data-din="${d.k}" value="${esc(m.dish||"")}" placeholder="Skriv middag…" list="foods" aria-label="Middag ${esc(fmtDay(d.k))}" enterkeyhint="done">`:`<b class="dinro">${esc(m.dish||"Inte bestämt än")}</b>`}</div><div class="jobs">${jobs}</div>${mine?`<div class="mine">${esc(mine.charAt(0).toUpperCase()+mine.slice(1))}!</div>`:""}</div>${P?`<button class="btn small ghost" data-a="matEdit" data-v="${d.k}" aria-label="${open?"Stäng":"Mer: vem lagar, dukar, anteckningar"}" style="min-width:0;padding:4px 8px;font-size:18px;line-height:1">${open?"×":"⋯"}</button>`:""}</div>
       ${open?`<div class="dayedit" id="matedit"><div class="row"><label for="dinFru" style="flex:1;min-width:120px">Frukost<input type="text" id="dinFru" value="${esc(m.fru||"")}" placeholder="T.ex. gröt"></label><label for="dinLun" style="flex:1;min-width:120px">Lunch<input type="text" id="dinLun" value="${esc(m.lun||"")}" placeholder="Tomt = skollunch"></label></div><label for="dish">Middag<input type="text" id="dish" value="${esc(m.dish||"")}" list="foods" placeholder="T.ex. Tacos"></label>
         <b>Hjälper till att laga</b><div class="chips">${people.map(p=>`<button class="chip" data-a="dinCook" data-v="${esc(p.id)}" aria-pressed="${(ui.dinCook||m.cook||[]).includes(p.id)}">${esc(p.n)}</button>`).join("")}</div>
