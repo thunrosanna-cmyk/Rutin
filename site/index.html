@@ -1249,7 +1249,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 3.8 · 5 dec";
+const APPVER="App 3.9 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1612,7 +1612,7 @@ function viewGuide(){const st=startSteps(),i=st.findIndex(x=>x.k===ui.guide);if(
   return `<div class="gd"><div class="gdtop"><button class="gdback" data-a="guideOff">‹ Listan</button><span>Steg ${i+1} av ${st.length}</span></div>
   <div class="swel-bar"><i style="width:${Math.round(100*n/st.length)}%"></i></div>
   <h1 class="gdh">${esc(x.t)}</h1>${x.done?`<p class="gdok">✓ Klart! Du kan ändra mer eller gå vidare.</p>`:""}${body}
-  <div class="gdnav">${i>0?`<button class="btn ghost" data-a="guidePrev">‹ Förra</button>`:"<span></span>"}<button class="btn primary" data-a="guideNext">${last?"Klart! Till startsidan":"Nästa steg ›"}</button></div></div>`}
+  <div class="gdnav">${i>0?`<button class="btn ghost" data-a="guidePrev">‹ Förra</button>`:"<span></span>"}<button class="btn primary" data-a="guideNext">${last?"Klart! 🎉":"Nästa steg ›"}</button></div></div>`}
 function viewSetup(){const o=obInit(),st=o.step,steps=["Välkommen","Vuxna","Barn","Boende","Bjud in"];
   const L=k2().li;
   let h=`<div class="login setup"><div class="obhero"><div class="obart"></div><div class="obtxt"><div class="lbrand sm"><img src="img/baver-huvud.png" alt="">RUTIN</div><h1>${["Kom igång","Vilka vuxna finns?","Vilka barn?","Var bor barnen?","Bjud in"][st]}</h1><p class="lsub">Steg ${st+1} av ${steps.length}</p></div></div>
@@ -2216,6 +2216,7 @@ document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dat
   const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{const S2=240,c=document.createElement("canvas");c.width=c.height=S2;const x=c.getContext("2d");const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S2,S2);URL.revokeObjectURL(u);
     const data=c.toDataURL("image/jpeg",.82);if(el.dataset.ob){obCollect();const o=obInit();o.ph={...(o.ph||{}),[id]:data};render();return}safe(Store.settings({photos:{...photos(),[id]:data}}));toast("Bilden är sparad");render()};img.onerror=()=>toast("Kunde inte läsa bilden");img.src=u});
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||el.dataset.gren==null)return;const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),k=Number(el.dataset.gren),v=el.value.trim().slice(0,60);if(!g||!g.steps[k]||!v||g.steps[k][1]===v)return;g.steps[k][1]=v;saveGuide(g,false);toast("Namnet är ändrat")});
+window.addEventListener("rutin-famdone",()=>{const sn={...(S.settings.startSeen||{}),bjud:1};safe(Store.settings({startSeen:sn}));const left=startSteps().filter(x=>!x.done&&x.k!=="bjud").length;celebrate("Grymt jobbat!",left?"Familjen är inbjuden. Fortsätt med nästa steg när du vill.":"Nu är allt uppsatt. Välkomna till RUTIN!",0)});
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dataset.aiimg||!el.files||!el.files[0])return;aiImport(el.dataset.aiimg,el.files[0]);el.value=""});
 document.addEventListener("change",async e=>{
   if(e.target.id!=="sFile")return;const files=[...e.target.files];if(!files.length)return;

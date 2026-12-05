@@ -130,7 +130,7 @@
     "#gate input:focus{outline:none;border-color:#3D55D6;background:#fff}" +
     "#gate input.gcode{text-transform:uppercase;letter-spacing:.3em;font-size:24px;text-align:center;font-weight:700}" +
     "#gate button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:48px;padding:0 18px;cursor:pointer}" +
-    "#gate .gbtn{width:100%;background:#3D55D6;color:#fff;font-size:17px}" +
+    "#gate .gbtn{width:100%;background:#3D55D6;color:#fff;font-size:17px}#gate .gdone{min-height:56px;font-size:19px;margin:4px 0 14px}" +
     "#gate .gbtn[disabled]{opacity:.6}" +
     "#gate .gghost{width:100%;background:#EEF1FF;color:#3D55D6;margin-top:8px}" +
     "#gate .glink{background:none;color:#fff;text-decoration:underline;min-height:44px;padding:0;font-weight:600;display:block;margin:6px auto 0}" +
@@ -243,6 +243,7 @@
           '<button class="gbtn" data-g="invite" data-v="child">Skapa kod</button></div>';
       }
     }
+    if (adult) h += '<button class="gbtn gdone" data-g="famDone">Klart! 🎉</button>';
     h += '<div class="gcard"><h2>I familjen</h2>' + (mem.length ? mem.map(function (m) {
       var self = state.user && m.user_id === state.user.id;
       return '<div class="gmem"><span>' + esc(m.label || (m.role === "child" ? "Barn" : "Vuxen")) + (self ? " <small>(du)</small>" : "") + '</span><small>' + (m.role === "child" ? "Barnets telefon" : "Vuxen") +
@@ -320,6 +321,7 @@
     if (a === "signOut") {
       return run(async function () { await sb.auth.signOut(); localStorage.removeItem(LSF); }, function () { location.reload(); });
     }
+    if (a === "famDone") { inv = { role: null, code: "", label: "" }; state.err = ""; hide(); try { window.dispatchEvent(new CustomEvent("rutin-famdone")); } catch (e) {} return; }
     if (a === "close") { inv = { role: null, code: "", label: "" }; state.err = ""; return hide(); }
     if (a === "invite") {
       var label = val(v === "child" ? "clabel" : "ilabel");
