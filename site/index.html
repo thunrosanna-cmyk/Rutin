@@ -975,7 +975,7 @@ html.dk .k2pep{background:linear-gradient(120deg,#2A3346,#33384A)}
 .k2sh b{font-size:19px;margin-bottom:4px}.k2sh button{display:flex;align-items:center;gap:12px;border:0;background:var(--surface);border-radius:16px;padding:14px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);box-shadow:var(--shadow)}
 .k2sh .li{width:24px;height:24px}.k2sh .k2x{justify-content:center;background:transparent;box-shadow:none;color:var(--muted)}
 /* meny med plusknapp */
-.k2nav button.k2plus{font-size:0!important;gap:0!important}
+.k2nav button{font-size:11px!important;padding:6px 1px!important}.k2nav button.k2plus{font-size:0!important;gap:0!important}
 .k2nav button.k2plus svg{width:26px!important;height:26px!important;padding:12px!important;border-radius:50%!important;background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:0 6px 16px rgba(31,58,82,.3)}
 html.st-small .k2 .li{width:28px;height:28px}html.st-small .k2tx b,html.st-small .k2step{font-size:18px}html.st-small .k2pep img{width:84px;height:84px}
 html.st-teen .k2goal{min-height:0}html.st-teen .k2gs{display:none}html.st-teen .k2pep{background:var(--surface)}
@@ -1226,6 +1226,19 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .kfree{margin:4px 0 0;font-weight:800}.kruts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.krut{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(127,127,127,.14)}
 .krut.ok{background:#DDF5E6;color:#1E7A46}.krut.half{background:rgba(245,184,46,.2)}html.dk .krut.ok{background:rgba(95,227,194,.18);color:#7FE0C2}
 .kadd{font-size:13px!important;line-height:1.25}
+.lesseg button{padding:8px 4px}.lesl{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.lesr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08)}
+.lesr.brk{opacity:.6}.lesr.now{outline:2px solid var(--accent)}.lest{display:flex;flex-direction:column;font-weight:800;min-width:52px;font-variant-numeric:tabular-nums}.lest small{font-weight:600;opacity:.6}.less{font-weight:700;font-size:17px}
+.k2coach{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:14px;background:linear-gradient(135deg,#E9E3FF,#DDEBFF);color:#1F3A52;text-align:left;font:inherit}
+.k2coach b{display:block;font-size:17px}.k2coach small{opacity:.75}.k2coach span{flex:1}html.dk .k2coach{background:linear-gradient(135deg,#2E3A66,#24406B);color:#fff}
+.k2tmw,.k2wk{background:var(--surface);border-radius:20px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:stretch!important;text-align:left}.k2tmw>*,.k2wk>*{width:100%;box-sizing:border-box}
+.k2tmh{display:flex;justify-content:space-between;align-items:center}.k2tmh b{font-size:18px}.k2tmh span{font-size:13px;opacity:.7;font-weight:700}
+.k2tmr{display:flex;align-items:center;gap:10px;font-weight:600}.k2tmr .k2t{min-width:44px;font-weight:800;font-size:14px}.k2ich.sm{width:30px;height:30px}.k2ich.sm svg{width:18px;height:18px}.k2tmf{margin:0;font-weight:700}
+.k2tmh{gap:8px}.k2tmh b{flex:1;text-align:left}.k2lnk{width:auto!important;flex:none!important;white-space:nowrap;border:0;background:none;font:inherit;font-weight:800;color:var(--accent);padding:0}
+.k2wkr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.07)}.k2wkr.td{outline:2px solid var(--accent)}
+.k2wkd{display:flex;flex-direction:column;min-width:62px}.k2wkd b{text-transform:capitalize;font-size:14px}.k2wkd small{opacity:.6;font-size:12px}
+.k2wks{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3}.k2wkh{font-size:12px;font-weight:800;opacity:.65;text-transform:capitalize}
+.k2wkt{font-style:normal;font-size:11px;font-weight:800;background:#FFE2C2;color:#7A3E00;border-radius:999px;padding:1px 7px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1252,7 +1265,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 4.3 · 5 dec";
+const APPVER="App 4.7 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1554,7 +1567,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   let tabs;
   if(P){if(ui.tab==="idag")ui.tab="hem";if(ui.tab==="vecka")ui.tab="plan"}
   if(P)tabs=[["hem","Start"],["plan","Schema"],["plugga","Läxa"],["mat","Mat"],["schema","Familjen AB"]];
-  else tabs=[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mal","Mål"],["mer","Mer"]];
+  else tabs=[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mat","Mat"],["mal","Mål"],["mer","Mer"]];
   const hiddenOk=(!P&&ui.child&&["skola","guider","plugga","mat","schema"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
   if(!hiddenOk&&!tabs.some(t=>t[0]===ui.tab))ui.tab=tabs[0][0];
   if(ui.tab!=="plugga"&&ui.study)ui.study=null;
@@ -1568,10 +1581,10 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   if(storeError)h+=`<div class="banner">${esc(storeError)}</div>`;
   const NI={plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',plugga:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 7v13"/>',mat:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',idag:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',hem:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',vecka:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',schema:'<path d="M2 12l6-5 6 5v8H2zM10 9l6-5 6 5v11h-6"/>',skola:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/>',plugga:'<path d="M12 3a6 6 0 0 0-3.5 11c.8.6 1.5 1.6 1.5 3h4c0-1.4.7-2.4 1.5-3A6 6 0 0 0 12 3zM10 20h4"/>',prata:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',installningar:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
   NI.ny='<path d="M12 6v12M6 12h12"/>';NI.mal='<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>';NI.mer='<path d="M5 7h14M5 12h14M5 17h14"/>';
-  const navHtml=`<nav class="bnav ${P?"":"k2nav"}" aria-label="Meny">${tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" ${t[0]==="ny"?'class="k2plus" aria-label="Lägg till"':""} ${ui.tab===t[0]||(hiddenOk&&ui.child&&!P&&t[0]==="idag")?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[t[0]]||NI.idag}</svg>${t[1]}</button>`).join("")}</nav>`;
+  const navHtml=`<nav class="bnav ${P?"":"k2nav"}" aria-label="Meny">${tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" ${t[0]==="ny"?'class="k2plus" aria-label="Lägg till"':""} ${ui.tab===t[0]||(hiddenOk&&ui.child&&!P&&t[0]==="idag"&&ui.tab!=="mat")?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[t[0]]||NI.idag}</svg>${t[1]}</button>`).join("")}</nav>`;
   if(!loaded)h+=`<p class="muted">Hämtar…</p>`;
   h+=navHtml;
-  if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&ui.tab==="skola"))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
+  if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&(ui.tab==="skola"||ui.tab==="mat")))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
   const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child)}:{};
   const BAV=!P&&ui.child&&((ui.tab==="mer"&&ui.k2bavOpen)||(ui.tab==="idag"&&!ui.sub&&!ui.k2rut&&k2().needBav(ui.child)));
   h+=(P&&ui.guide)?viewGuide():BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?viewToday():viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy})[ui.tab])();
@@ -1582,7 +1595,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   gamCheck();
   setTimeout(lateCheck,0);
 }
-let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,dinnerOn,dinnerTime,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe}));
+let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,dinnerOn,dinnerTime,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
 const APPLINK=location.origin+location.pathname.replace(/index\.html$/,"");const HOST=()=>window.RUTIN_HOST||null;
 const slug=(n,taken)=>{const b=(n||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")||"person";let id=b,i=2;while(taken.includes(id))id=b+i++;return id};
 function obInit(){if(!ui.ob)ui.ob={step:0,fam:S.settings.familyName||(HOST()&&HOST().familyName&&HOST().familyName())||"",adults:allAdults().map(a=>({...a})),kids:kids().map(k=>({...k})),pattern:{...pat()}};return ui.ob}
@@ -2105,6 +2118,12 @@ function lessonsCard(c){const ed=ui.lesEdit;const days=[1,2,3,4,5];
     <div class="chips">${days.map(d=>`<button class="chip" data-a="lesDay" data-v="${d}" aria-pressed="${(ed??1)===d}">${WD[d].slice(0,3)} (${lessonsFor(c,(()=>{const x=new Date();x.setDate(x.getDate()+((d-x.getDay()+7)%7));return dkey(x)})()).length})</button>`).join("")}</div>
     <label for="lesTxt">Lektioner på ${WD[ed??1]}<textarea id="lesTxt" style="min-height:170px" placeholder="Exempel:&#10;08.10–09.00 Matte&#10;09.10–10.00 Svenska">${esc(lesTxt(((S.settings.lessons||{})[c]||{})[ed??1]||[]))}</textarea></label>
     <div class="row"><button class="btn primary" data-a="lesSave" data-v="${ed??1}">Spara ${WD[ed??1]}</button><button class="btn small ghost" data-a="lesCopy" data-v="${ed??1}">Kopiera till alla vardagar</button></div></div>`}
+function kidLessons(c){const L=(S.settings.lessons||{})[c]||{},days=[1,2,3,4,5].filter(d=>(L[d]||[]).length);if(!days.length)return `<div class="card"><h2>Mitt skolschema</h2><div class="empty">Inget schema inlagt än. Mamma eller pappa lägger in det.</div></div>`;
+  const now=new Date(),wd=now.getDay(),def=wd>=1&&wd<=5?wd:1,d=ui.lesView||def,nowm=now.getHours()*60+now.getMinutes();
+  const k=(()=>{const x=new Date(now);x.setDate(x.getDate()+((d-wd+7)%7));return dkey(x)})(),T=S.tasks.filter(x=>x.child===c&&!x.done&&x.due===k);
+  const rows=(L[d]||[]).map(x=>{const isNow=d===wd&&toMin(x.t)<=nowm&&x.e&&toMin(x.e)>nowm,tag=T.find(t=>t.subject&&x.s&&x.s.toLowerCase().includes(t.subject.toLowerCase().slice(0,4)));const br=/rast|lunch/i.test(x.s);
+    return `<div class="lesr ${isNow?"now":""} ${br?"brk":""}"><span class="lest">${esc(tdot(x.t))}${x.e?`<small>${esc(tdot(x.e))}</small>`:""}</span><span class="less">${esc(x.s)}${tag?` <span class="pill ${tag.kind==="prov"?"bad":"accent"}">${tag.kind==="prov"?"PROV":"LÄXA"}</span>`:""}${isNow?` <span class="pill good">Nu</span>`:""}</span></div>`}).join("");
+  return `<div class="card"><h2>Mitt skolschema</h2><div class="seg lesseg">${[1,2,3,4,5].map(n=>`<button data-a="lesView" data-v="${n}" aria-pressed="${d===n}">${WD[n].slice(0,3)}${n===wd?" •":""}</button>`).join("")}</div><div class="lesl">${rows||`<div class="empty">Ingen skola ${esc(WD[d])}.</div>`}</div></div>`}
 function viewSchool(){
   const c=ui.child, open=openTasks(c), prov=open.filter(t=>t.kind==="prov"), lax=open.filter(t=>t.kind!=="prov"), done=S.tasks.filter(t=>t.child===c&&t.done).sort((a,b)=>b.ts-a.ts);
   const d=new Date();d.setDate(d.getDate()+1);
@@ -2115,7 +2134,7 @@ function viewSchool(){
     <datalist id="subjects">${["Svenska","Matte","Engelska","SO","NO","Historia","Geografi","Biologi","Fysik","Kemi","Religion","Samhällskunskap","Teknik"].map(s=>`<option value="${s}"></option>`).join("")}</datalist>
     <label for="kTitle">Vad ska göras?<input type="text" id="kTitle" placeholder="${ui.taskKind==="prov"?"T.ex. Glosprov kapitel 4":"T.ex. Läs s. 12–15"}"></label>
     <button class="btn primary" data-a="saveTask">Lägg till ${ui.taskKind==="prov"?"prov":"läxa"}</button></div>`:"";
-  return (ui.role==="parent"?lessonsCard(c):"")+form+`<div class="card"><h2>Kommande prov</h2><div class="list">${prov.length?prov.map(taskRow).join(""):`<div class="empty">Inga prov inlagda.${ui.role==="child"?" Mamma eller pappa lägger in dem här.":""}</div>`}</div></div>
+  return (ui.role==="parent"?lessonsCard(c):kidLessons(c))+form+`<div class="card"><h2>Kommande prov</h2><div class="list">${prov.length?prov.map(taskRow).join(""):`<div class="empty">Inga prov inlagda.${ui.role==="child"?" Mamma eller pappa lägger in dem här.":""}</div>`}</div></div>
   <div class="card"><h2>Läxor</h2><div class="list">${lax.length?lax.map(taskRow).join(""):`<div class="empty">Inga läxor just nu.</div>`}</div></div>
   ${done.length?`<div class="card"><button class="btn ghost" data-a="showDone">${ui.showDone?"Dölj":"Visa"} klara (${done.length})</button>${ui.showDone?`<div class="list">${done.slice(0,30).map(taskRow).join("")}</div>`:""}</div>`:""}`;
 }
@@ -2914,6 +2933,7 @@ document.addEventListener("click",e=>{
     case"qaKid":qaKeep();ui.qa.child=v;render();break;
     case"qaRep":qaKeep();ui.qa.rep=!!v;render();break;
     case"qaClose":ui.qa=null;render();break;
+    case"lesView":ui.lesView=Number(v);render();break;
     case"qaPreset":qaKeep();ui.qa.title=v;if(!ui.qa.time||ui.qa.time==="18:00")ui.qa.time=/Sover/.test(v)?"18:00":"15:00";if(ui.qa.end==="19:00")ui.qa.end="";render();break;
     case"qaSave":{qaKeep();const q=ui.qa,kind=q.kind||"läxa",task=kind==="läxa"||kind==="prov",title=((q.title||"").trim()+(kind==="plan"&&(q.with||"").trim()?" "+q.with.trim():"")).trim(),dt=q.date||dkey();
       let c=q.child||ui.calKid||(kids()[0]||{}).id;if(task&&c==="alla")c=(kids()[0]||{}).id;

@@ -171,6 +171,13 @@ window.__K2 = function (A) {
       const tag = act ? "button" : "div";
       return `<div class="k2row ${past ? "past" : ""}"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><${tag} class="k2card ${x.cur ? "cur" : ""}" ${act}>${x.cur ? `<span class="k2ok">${li("check")}</span>` : `<span class="k2ich uni">${li(x.li)}</span>`}<span class="k2tx"><b>${esc(x.title)}</b>${x.cur ? `<small>${esc(x.sub)}</small>` : (x.e || x.sub) ? `<small>${esc([x.e ? tt(x) : "", x.sub].filter(Boolean).join(" · "))}</small>` : ""}</span>${act ? li("chev", "ch") : ""}</${tag}></div>`;
     }).join("")}</div>`;
+    // imorgon + veckan
+    { const sum = kk => { const it = dayItems(c, kk).filter(x => !/^(Middag|Kvällsrutin|Morgonrutin|Morgonen)$/.test(x.title)); return it.length ? it.map(x => `${x.t ? tdot(x.t) + " " : ""}${x.title}`).slice(0, 3).join(" · ") : "Ledigt"; };
+      const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm), tw = whoOn(tk), tl = openTasks(c).filter(x => x.due === tk);
+      h += `<div class="k2tmw"><div class="k2tmh"><b>Imorgon</b><span>${esc(hosTxt(tw.a))}</span></div>${dayItems(c, tk).map(x => `<div class="k2tmr"><span class="k2t">${x.t ? esc(tdot(x.t)) : ""}</span><span class="k2ich uni sm">${li(x.li)}</span><span>${esc(x.title)}</span></div>`).join("") || `<p class="k2tmf">Ledig dag 🌤️</p>`}${tl.map(x => `<div class="k2tmr"><span class="k2t"></span><span class="k2ich uni sm">${li("book")}</span><span><b>${x.kind === "prov" ? "Prov" : "Läxa"}:</b> ${esc(x.subject || x.title)}</span></div>`).join("")}</div>`;
+      const days = []; for (let i = 0; i < 7; i++) { const x = new Date(d); x.setDate(x.getDate() + i); days.push(x); }
+      h += `<div class="k2wk"><div class="k2tmh"><b>Min vecka</b><button class="k2lnk" data-a="tab" data-v="vecka">Visa mer</button></div>${days.map((x, i) => { const kk = dkey(x), ww = whoOn(kk), tk2 = openTasks(c).filter(y => y.due === kk);
+        return `<div class="k2wkr ${i === 0 ? "td" : ""}"><span class="k2wkd"><b>${i === 0 ? "Idag" : i === 1 ? "Imorgon" : esc(x.toLocaleDateString("sv-SE", { weekday: "short" }).replace(".", ""))}</b><small>${x.getDate()}/${x.getMonth() + 1}</small></span><span class="k2wks">${esc(sum(kk))}${tk2.length ? ` <i class="k2wkt">${tk2.some(y => y.kind === "prov") ? "Prov" : "Läxa"}</i>` : ""}</span><span class="k2wkh">${esc(hosTxt(ww.a).replace(/^Hos /, ""))}</span></div>`; }).join("")}</div>`; }
     // pepp
     const items = routsFor(c).filter(r => !r.parent), dc = items.filter(r => status(r, l, c)).length;
     const gd = gs.filter(([id]) => md.includes(id)).length;
@@ -238,7 +245,7 @@ window.__K2 = function (A) {
   /* ---------- Mer ---------- */
   function viewMore(c) {
     const tm = (window.RUTIN_THEME && RUTIN_THEME.get()) || "auto";
-    const L = [["tab", "skola", "book", "Läxor och prov"], ["tab", "plugga", "sparkle", "Plugga med coachen"], ["tab", "mat", "food", "Mat och middagar"], ["tab", "schema", "home", "Mina hem"],
+    const L = [["k2sch", "", "school", "Mitt skolschema"], ["tab", "skola", "book", "Läxor, prov och coachen"], ["tab", "schema", "home", "Mina hem"],
       ["tab", "guider", "check", "Rutiner"], ["sub", "spel", "game", "Speltid"], ["sub", "checkin", "star", "Checka in"]];
     return `<div class="k2"><div class="k2top"><h1>Mer</h1></div><div class="k2more">${L.map(([a, v, i, t]) => `<button data-a="${a}" data-v="${v}">${li(i)}<span>${t}</span>${li("chev", "ch")}</button>`).join("")}</div>
       <div class="k2more"><button data-a="k2bav">${document.documentElement.classList.contains("nobav") ? li("star") : `<img class="k2bavi" src="${bavSrc(c)}" alt="">`}<span>Min bäver</span>${li("chev", "ch")}</button></div>
@@ -265,10 +272,11 @@ window.__K2 = function (A) {
     if (ui.k2lxDone) return viewLxDone(c);
     if (ui.k2lx) return viewLxTask(c, ui.k2lx);
     const all = S.tasks.filter(t => t.child === c), mode = ui.k2lxMode || "akt";
-    const list = mode === "akt" ? all.filter(t => !t.done && daysUntil(t.due) <= 7).concat(all.filter(t => t.done && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 1)) : all.filter(t => !t.done && daysUntil(t.due) > 7);
+    const list = mode === "sch" ? [] : mode === "akt" ? all.filter(t => !t.done && daysUntil(t.due) <= 7).concat(all.filter(t => t.done && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 1)) : all.filter(t => !t.done && daysUntil(t.due) > 7);
     list.sort((a, b) => String(a.due).localeCompare(String(b.due)));
     return `<div class="k2"><div class="k2top"><h1>Läxor & prov</h1></div>
-      <div class="k2seg"><button data-a="k2lxMode" data-v="akt" aria-pressed="${mode === "akt"}">Aktuellt</button><button data-a="k2lxMode" data-v="kom" aria-pressed="${mode === "kom"}">Kommande</button></div>
+      <div class="k2seg"><button data-a="k2lxMode" data-v="akt" aria-pressed="${mode === "akt"}">Aktuellt</button><button data-a="k2lxMode" data-v="kom" aria-pressed="${mode === "kom"}">Kommande</button><button data-a="k2lxMode" data-v="sch" aria-pressed="${mode === "sch"}">Schema</button></div>
+      ${mode === "sch" ? A.kidLessons(c) : `<button class="k2coach" data-a="tab" data-v="plugga">${li("sparkle")}<span><b>Plugga med coachen</b><small>Öva inför prov och läxor, steg för steg</small></span>${li("chev", "ch")}</button>`}
       <div class="k2wl">${list.map(t => `<button class="k2lxr ${t.done ? "done" : ""}" data-a="k2lx" data-v="${esc(t.id)}"><span class="k2ich ${t.kind === "prov" ? "t4" : "t1"}">${li(t.kind === "prov" ? "trophy" : "book")}</span><span class="k2tx"><b>${esc((t.subject ? t.subject + " – " : "") + t.title)}</b><small>${t.kind === "prov" ? "Prov · " : ""}${esc(whenTxt(t))}${t.min ? " · " + t.min + " min" : ""}</small>${t.done ? `<span class="k2klar">${li("check")} Klar</span>` : t.goal ? stars(gN(t)) : ""}</span>${li("chev", "ch")}</button>`).join("") || `<p class="k2none">${mode === "akt" ? "Inga läxor den här veckan" : "Inget inlagt längre fram"}</p>`}</div>
       <button class="k2main" data-a="k2lx" data-v="ny">Lägg till läxa ${li("plus")}</button></div>`;
   }
@@ -316,6 +324,7 @@ window.__K2 = function (A) {
   function onAct(a, v, b, c) {
     switch (a) {
       case "k2lxMode": ui.k2lxMode = v; render(); return true;
+      case "k2sch": ui.k2lxMode = "sch"; ui.k2lx = null; ui.tab = "skola"; render(); window.scrollTo({ top: 0 }); return true;
       case "k2bav": ui.k2bav = null; ui.k2bavOpen = 1; render(); window.scrollTo({ top: 0 }); return true;
       case "k2bavc": { const [pt, id] = v.split(":"); ui.k2bav = { ...(ui.k2bav || {}), [pt]: id }; render(); return true; }
       case "k2bavsave": { const all = { ...((S.settings && S.settings.bavStyle) || {}) };
