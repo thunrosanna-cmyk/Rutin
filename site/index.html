@@ -1223,6 +1223,9 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .rutmv{display:flex;flex-direction:column;gap:2px}.rutmv button{border:0;background:rgba(127,127,127,.15);color:inherit;border-radius:6px;width:30px;height:20px;font-size:10px;line-height:1}.rutmv button:disabled{opacity:.25}
 .rutst .x{flex:none}
 .rutst:not(.on) .ck{border-style:dashed;font-size:18px}
+.kfree{margin:4px 0 0;font-weight:800}.kruts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.krut{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(127,127,127,.14)}
+.krut.ok{background:#DDF5E6;color:#1E7A46}.krut.half{background:rgba(245,184,46,.2)}html.dk .krut.ok{background:rgba(95,227,194,.18);color:#7FE0C2}
+.kadd{font-size:13px!important;line-height:1.25}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1249,7 +1252,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 3.9 · 5 dec";
+const APPVER="App 4.1 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1449,7 +1452,7 @@ function whoOn(k){
 }
 function actsOn(k,c){const d=parseK(k).getDay(),who=whoOn(k).a;return S.aktiviteter.filter(a=>(!c||a.child==="alla"||a.child===c)&&(!a.home||who==="both"||who==="split"||a.home===who)&&(a.date?a.date===k:((Array.isArray(a.weekdays)?a.weekdays.map(Number).includes(d):Number(a.weekday)===d)&&(!a.from||a.from<=k)&&(!a.to||k<=a.to)))).sort((a,b)=>String(a.time||"").localeCompare(String(b.time||"")))}
 const actWho=a=>a.child==="alla"?"Alla":kname(a.child);
-const TYPES={aktivitet:["Aktivitet","idag"],traning:["Träning","traning"],skola:["Skola","skolatab"],upp:["Vakna","alarm"],syssla:["Syssla","cook"],djur:["Djur","paw"],hamtning:["Hämtning","car"],mat:["Mat","bowl"],spel:["Spel","speltid"],vila:["Nedvarvning","somn"]};
+const TYPES={plan:["Plan","home1"],aktivitet:["Aktivitet","idag"],traning:["Träning","traning"],skola:["Skola","skolatab"],upp:["Vakna","alarm"],syssla:["Syssla","cook"],djur:["Djur","paw"],hamtning:["Hämtning","car"],mat:["Mat","bowl"],spel:["Spel","speltid"],vila:["Nedvarvning","somn"]};
 const PRESETS={syssla:["Laga mat","Duka","Duka av","Diska","Tömma diskmaskinen","Städa rummet","Ta ut soporna"],djur:["Mata katten","Mata hunden","Gå ut med hunden","Byta vatten","Rengöra kattlådan"],skola:["Skola"],upp:["Vakna"],hamtning:["Pappa hämtar vid skolan","Mamma hämtar vid skolan"],traning:["Fotboll","Simning","Dans","Match"]};
 const eveMeal=list=>list.some(x=>/middag|kvällsmat|kvallsmat/i.test(x.title||"")||((x.type==="mat")&&toMin(x.time||x.t)>=15*60));
 const atype=a=>a.type||(/fotb|träning|match|sim|dans|gym|hand/i.test(a.title)?"traning":"aktivitet");
@@ -1797,6 +1800,13 @@ function viewHome(){
   if(pend)T.push(["chat","Svara",`${pend} förfrågan${pend>1?"ar":""} väntar`,"#DCE4FF","tab","vecka"]);
   const v=S.settings.vp;if(v&&v.amounts&&Array.isArray(v.ok)&&!v.ok.includes(me))T.push(["coin","Veckopeng","Godkänn förslaget","#E6F4EC","tab","schema"]);
   kids().forEach(kd=>{const l=getLog(kd.id)||{};if(kd.adhd&&l.medicin!=="good"&&l.medicin!=="none"&&hr<14)T.push(["medicin","Medicin",`${kd.name}: inte markerad`,"#FFE2C2","pick",kd.id])});
+  kids().forEach(kd=>{actsOn(k,kd.id).filter(a=>(a.child===kd.id||a.child==="alla")&&atype(a)==="traning").forEach(a=>T.push(["traning","Träning idag",`${kd.name}: ${a.title}${a.time?" "+tdot(a.time):""}`,"#E3F6E8","pick",kd.id]));
+    actsOn(k,kd.id).filter(a=>a.child===kd.id&&atype(a)==="plan").forEach(a=>T.push(["home1","Plan idag",`${kd.name}: ${a.title}${a.time?" "+tdot(a.time):""}`,"#FCE7F3","pick",kd.id]));
+    S.tasks.filter(x=>x.child===kd.id&&x.kind==="prov"&&!x.done&&x.due).forEach(x=>{const dd=Math.round((parseK(x.due)-parseK(k))/864e5);if(dd>=2&&dd<=7)T.push(["plugga",`Prov om ${dd} dagar`,`${kd.name}: ${x.subject||x.title}`,"#FFF0CC","lxGo",kd.id])})});
+  {const din=dinnerOn(k);if(din&&din.dish)T.push(["bowl","Middag "+tdot(dinnerTime()),din.dish,"#FFF4D9","tab","mat"]);
+   const wd=parseK(k).getDay(),left=(wd===0?1:8-wd),miss=Array.from({length:left},(_,i)=>{const d=parseK(k);d.setDate(d.getDate()+i);return dkey(d)}).filter(d=>!(dinnerOn(d)||{}).dish).length;
+   if(miss)T.push(["bowl","Glöm inte maten",`${miss} ${miss>1?"middagar":"middag"} saknas den här veckan`,"#FFE2C2","tab","mat"])}
+  {const PR=["Prov","Läxa","Sen","Träning","Plan","Medicin","Middag","Glöm"],pr=t=>{const i=PR.findIndex(x=>t[1].startsWith(x));return i<0?99:i};T.sort((a,b)=>pr(a)-pr(b))}
   if(T.length)s+=`<h2 style="margin-top:6px">Viktigt idag</h2><div class="otiles">${T.map(t=>`<button class="otile" style="background:${t[3]}" data-a="${t[4]}" data-v="${esc(t[5])}">${ic(t[0])}<b>${esc(t[1])}</b><span>${esc(t[2])}</span></button>`).join("")}</div>`;
   // kids
   s+=`<h2 style="margin-top:6px">Barnen</h2><div class="okids">${kids().map(kd=>{const l=getLog(kd.id)||{},n=doneCount(kd.id),tot=routsFor(kd.id).length,nx=familyItems(k).find(x=>toMin(x.t)>nowm&&x.who.includes(kd.id));
@@ -2444,15 +2454,15 @@ function taskRows(k,c){const ts=tasksOn(k,c);if(!ts.length)return"";
   return `<div class="dtasks">${ts.map(x=>`<div class="dtask ${x.kind==="prov"?"pv":""} ${x.done?"dn":""}">${x.kind==="prov"?"📝":"📚"}<div class="grow">${x.kind==="prov"?"Prov":"Läxa"}${x.subject?" · "+esc(x.subject):""}: ${esc(x.title)}<small>${c?"":esc(kname(x.child))+" · "}${x.done?"Klar":"Ska vara klar "+esc(fmtDay(x.due).replace(/\.$/,""))}</small></div>${ui.role==="parent"?`<button class="x" data-a="del" data-c="tasks" data-id="${esc(x.id)}" aria-label="Ta bort">×</button>`:""}</div>`).join("")}</div>`}
 function qaForm(k,focus){const q=ui.qa||{},kind=q.kind||"läxa",task=kind==="läxa"||kind==="prov",ks=kids();let c=q.child||focus||(ks[0]||{}).id;if(task&&c==="alla")c=(ks[0]||{}).id;const dt=q.date||k;
   return `<div class="dayedit qa" id="qaform"><b>Lägg till i schemat</b>
-    <div class="chips">${[["läxa","📚 Läxa"],["prov","📝 Prov"],["traning","⚽ Träning"],["aktivitet","⭐ Annat"]].map(([v,l])=>`<button class="chip" data-a="qaKind" data-v="${v}" aria-pressed="${kind===v}">${l}</button>`).join("")}</div>
+    <div class="chips">${[["plan","👋 Plan"],["läxa","📚 Läxa"],["prov","📝 Prov"],["traning","⚽ Träning"],["aktivitet","⭐ Annat"]].map(([v,l])=>`<button class="chip" data-a="qaKind" data-v="${v}" aria-pressed="${kind===v}">${l}</button>`).join("")}</div>
     <div class="chips">${ks.map(kd=>`<button class="chip" data-a="qaKid" data-v="${esc(kd.id)}" aria-pressed="${c===kd.id}">${esc(kd.name)}</button>`).join("")}${task?"":`<button class="chip" data-a="qaKid" data-v="alla" aria-pressed="${c==="alla"}">Alla barn</button>`}</div>
     <label for="qaDate">${task?"Ska vara klar":"Datum"}<input type="date" id="qaDate" value="${esc(dt)}"></label>
     ${task?`<div class="row"><label for="qaSub" style="flex:1;min-width:110px">Ämne<input id="qaSub" type="text" value="${esc(q.sub||"")}" placeholder="T.ex. Engelska"></label><label for="qaTitle" style="flex:2;min-width:150px">Vad?<input id="qaTitle" type="text" value="${esc(q.title||"")}" placeholder="${kind==="prov"?"T.ex. Prov kapitel 4":"T.ex. Glosor sida 12"}"></label></div>${kind==="prov"?`<div class="row"><label for="qaPrep" style="flex:1;min-width:110px">Plugga antal gånger innan<select id="qaPrep">${[1,2,3,4].map(n=>`<option ${Number(q.prep||2)===n?"selected":""}>${n}</option>`).join("")}</select></label><label for="qaSend" style="flex:1;min-width:130px">Skicka "jag klarar det" senast<input type="date" id="qaSend" value="${esc(q.send||"")}"></label></div>`:""}`
-    :`<label for="qaTitle">Vad?<input id="qaTitle" type="text" value="${esc(q.title||"")}" placeholder="${kind==="traning"?"T.ex. Fotboll Alsike":"T.ex. Kalas hos Elsa"}"></label>
-      <div class="row"><label for="qaTime" style="flex:1;min-width:100px">Börjar<input type="time" id="qaTime" value="${esc(q.time||"18:00")}"></label><label for="qaEnd" style="flex:1;min-width:100px">Slutar<input type="time" id="qaEnd" value="${esc(q.end||"19:00")}"></label></div>
+    :`${kind==="plan"?`<div class="chips">${PLANS.map(x=>`<button class="chip" data-a="qaPreset" data-v="${esc(x)}" aria-pressed="${q.title===x}">${esc(x)}</button>`).join("")}</div>`:""}<div class="row"><label for="qaTitle" style="flex:2;min-width:150px">Vad?<input id="qaTitle" type="text" value="${esc(q.title||"")}" placeholder="${kind==="traning"?"T.ex. Fotboll Alsike":kind==="plan"?"T.ex. Går hem med kompis":"T.ex. Kalas hos Elsa"}"></label>${kind==="plan"?`<label for="qaWith" style="flex:1;min-width:110px">Med vem?<input id="qaWith" type="text" value="${esc(q.with||"")}" placeholder="T.ex. Edith"></label>`:""}</div>
+      <div class="row"><label for="qaTime" style="flex:1;min-width:100px">Börjar<input type="time" id="qaTime" value="${esc(q.time||"18:00")}"></label><label for="qaEnd" style="flex:1;min-width:100px">Slutar<input type="time" id="qaEnd" value="${esc(q.end!=null?q.end:"19:00")}"></label></div>
       <div class="seg"><button data-a="qaRep" data-v="" aria-pressed="${!q.rep}">Bara denna dag</button><button data-a="qaRep" data-v="1" aria-pressed="${!!q.rep}">Alla ${esc(WD[parseK(dt).getDay()])}</button></div>`}
     <div class="row"><button class="btn primary small" data-a="qaSave">Spara</button><button class="btn small ghost" data-a="qaClose">Avbryt</button></div></div>`}
-function qaKeep(){const q=ui.qa=ui.qa||{};[["qaTitle","title"],["qaSub","sub"],["qaPrep","prep"],["qaSend","send"],["qaTime","time"],["qaEnd","end"],["qaDate","date"]].forEach(([id,f])=>{const el=$("#"+id);if(el)q[f]=el.value})}
+function qaKeep(){const q=ui.qa=ui.qa||{};[["qaTitle","title"],["qaSub","sub"],["qaPrep","prep"],["qaSend","send"],["qaTime","time"],["qaEnd","end"],["qaDate","date"],["qaWith","with"]].forEach(([id,f])=>{const el=$("#"+id);if(el)q[f]=el.value})}
 function calView(focus){
   const P=ui.role==="parent",v=ui.cv||"vecka",sel=ui.cd||dkey(),sd=parseK(sel),t=dkey();
   if(P&&!focus)focus=ui.calKid||null;
@@ -2510,12 +2520,16 @@ function calView(focus){
   return `<div class="cal"><div class="calhead"><button class="nb" data-a="cnav" data-v="-1" aria-label="Föregående">‹</button>${title}<button class="nb" data-a="cnav" data-v="1" aria-label="Nästa">›</button></div>${kidSel}${seg}${addBtn}
     ${sel!==t?`<button class="btn small ghost" data-a="cd" data-v="${t}" style="align-self:center">Idag</button>`:""}${body}</div>`;
 }
+const PLANS=["Går hem med kompis","Kompis kommer hem","Hämtas av mamma","Hämtas av pappa","Fritids","Sover över hos","Kalas hos"];
+function kidNext(c,k){const d=parseK(k);for(let i=1;i<=10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const kk=dkey(x),it=familyItems(kk).filter(y=>!y.anchor&&y.who.includes(c)).sort((a,b)=>toMin(a.t)-toMin(b.t))[0];if(it)return{k:kk,it}}return null}
+function kidRut(c,k){const l=getLog(c,k)||{},pr=l.guides||{};return guides(c).map(g=>{const n=(pr[g.id]||[]).length;return`<span class="krut ${n>=g.steps.length?"ok":n?"half":""}">${n>=g.steps.length?"✓":n?n+"/"+g.steps.length:"○"} ${esc(g.title)}</span>`}).join("")}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k);
   return `<div class="kcols" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"150px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)),ts=tasksOn(k,kd.id);
     return `<div class="kcol" style="--kc:${kidc(kd.id)}"><button class="kch" data-a="pick" data-v="${esc(kd.id)}">${ava(kd.id)}<b>${esc(kd.name)}</b></button>
       ${ts.map(x=>`<div class="kct ${x.kind==="prov"?"pv":""} ${x.done?"dn":""}">${x.kind==="prov"?"📝 Prov":"📚 Läxa"}<span>${esc((x.subject?x.subject+": ":"")+x.title)}</span></div>`).join("")}
-      ${its.length?its.map(x=>{const tm=toMin(x.t),past=isT&&(x.e?toMin(x.e):tm+1)<=nowm,now=isT&&tm<=nowm&&x.e&&toMin(x.e)>nowm;return `<div class="kci ${past?"past":""} ${now?"now":""}"><span class="kt">${esc(tdot(x.t))}</span>${ic(x.icon)}<span>${esc(x.title)}${x.e?` <span class="muted">–${esc(tdot(x.e))}</span>`:""}</span></div>`}).join(""):`<p class="small muted" style="margin:4px 0">Inget inlagt</p>`}
-      <button class="kadd" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Lägg till</button></div>`}).join("")}</div>`}
+      ${its.length?its.map(x=>{const tm=toMin(x.t),past=isT&&(x.e?toMin(x.e):tm+1)<=nowm,now=isT&&tm<=nowm&&x.e&&toMin(x.e)>nowm;return `<div class="kci ${past?"past":""} ${now?"now":""}"><span class="kt">${esc(tdot(x.t))}</span>${ic(x.icon)}<span>${esc(x.title)}${x.e?` <span class="muted">–${esc(tdot(x.e))}</span>`:""}</span></div>`}).join(""):(()=>{const nx=kidNext(kd.id,k);return `<p class="kfree">Ledig dag 🌤️</p>${nx?`<p class="small muted" style="margin:0">Nästa: ${esc(WD[parseK(nx.k).getDay()].slice(0,3))} ${esc(tdot(nx.it.t))} ${esc(nx.it.title)}</p>`:""}`})()}
+      <div class="kruts">${kidRut(kd.id,k)}</div>
+      <button class="kadd" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Plan, t.ex. går hem med kompis</button></div>`}).join("")}</div>`}
 /* ---------- food: wishes, dinners and kitchen helpers ---------- */
 const dinnerTime=()=>S.settings.dinnerTime||"17:30";
 const dinnerOn=k=>S.middag.find(m=>m.id===k||m.date===k)||null;
@@ -2894,12 +2908,13 @@ document.addEventListener("click",e=>{
       safe(Store.add("tasks",{child:c2,kind,title:ti.slice(0,120),subject:sub.slice(0,40),due:v,done:false,...(kind==="prov"?{prep:2}:{}),by:ui.adult||c2}));ui.lxAdd=null;toast(kind==="prov"?"Provet är inlagt":"Läxan är inlagd");render();break}
     case"calKid":ui.calKid=v||null;render();break;
     case"qaOpen":ui.qa={kind:"läxa",child:ui.calKid||null};render();setTimeout(()=>{const el=$("#qaTitle");if(el)el.focus()},50);break;
-    case"qaGo":ui.tab="schema";ui.mh="schema";ui.cv="dag";ui.cd=b.dataset.k||dkey();ui.qa={kind:"läxa",child:v};render();window.scrollTo({top:0});break;
+    case"qaGo":ui.tab="plan";ui.pseg="kalender";ui.cv="dag";ui.cd=b.dataset.k||dkey();ui.qa={kind:"plan",child:v,time:"15:00",end:""};render();window.scrollTo({top:0});break;
     case"qaKind":qaKeep();ui.qa.kind=v;render();break;
     case"qaKid":qaKeep();ui.qa.child=v;render();break;
     case"qaRep":qaKeep();ui.qa.rep=!!v;render();break;
     case"qaClose":ui.qa=null;render();break;
-    case"qaSave":{qaKeep();const q=ui.qa,kind=q.kind||"läxa",task=kind==="läxa"||kind==="prov",title=(q.title||"").trim(),dt=q.date||dkey();
+    case"qaPreset":qaKeep();ui.qa.title=v;if(!ui.qa.time||ui.qa.time==="18:00")ui.qa.time=/Sover/.test(v)?"18:00":"15:00";if(ui.qa.end==="19:00")ui.qa.end="";render();break;
+    case"qaSave":{qaKeep();const q=ui.qa,kind=q.kind||"läxa",task=kind==="läxa"||kind==="prov",title=((q.title||"").trim()+(kind==="plan"&&(q.with||"").trim()?" "+q.with.trim():"")).trim(),dt=q.date||dkey();
       let c=q.child||ui.calKid||(kids()[0]||{}).id;if(task&&c==="alla")c=(kids()[0]||{}).id;
       if(!title){toast("Skriv vad det är först");break}
       if(task)safe(Store.add("tasks",{child:c,kind,title:title.slice(0,120),subject:(q.sub||"").trim().slice(0,40),due:dt,done:false,...(kind==="prov"?{prep:Number(q.prep)||2,...(q.send?{sendBy:q.send}:{})}:{})}));
