@@ -1275,6 +1275,10 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .gimg img{width:100%;height:100%;object-fit:cover}.gimg.big{width:100%;height:auto;max-height:none;order:-1}.gimg.big img{height:auto;object-fit:contain}.giftrow:has(.gimg.big){flex-wrap:wrap}
 .glnk{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:6px 10px;border-radius:999px;background:rgba(59,130,246,.12);font-weight:800;font-size:14px;text-decoration:none;color:var(--accent);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gphoto{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.gphoto img{width:26px;height:26px;border-radius:6px;object-fit:cover}
+html .card.wkcard,html.dk .card.wkcard,html.dk body .card.wkcard{display:flex;flex-direction:column;gap:10px;background:#fff!important;color:#18212F!important}.wkrh .grow{flex:1;min-width:0}.wkcard *{color:inherit}.wkcard h2{font-size:21px;margin:0}
+.wkr{background:#F3F5F9;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}.wkrh{display:flex;align-items:center;gap:12px}.wkre{font-size:30px}.wkrh b{display:block;font-size:19px}.wkrh small{color:#6B7585!important;font-weight:700}
+.wkplus{width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#F7577A,#FB9A4B);color:#fff!important;font-size:30px;font-weight:700;line-height:1;cursor:pointer;flex:none;box-shadow:0 4px 12px rgba(247,87,122,.35)}
+.wki{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:#fff;border-radius:12px;padding:8px 10px;font-size:16px}.wki small{color:#6B7585!important;font-weight:700}.wki0{color:#6B7585!important;font-style:italic}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1301,7 +1305,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 6.4 · 5 dec";
+const APPVER="App 6.5 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1856,6 +1860,7 @@ function viewHome(){
   const multi=kids().length>1&&!ui.child;
   const seg=`<div class="seg2">${multi?`<button data-a="hvMode" data-v="dag" aria-pressed="${!ui.hview||ui.hview==="dag"}">Barnen</button><button data-a="hvMode" data-v="lista" aria-pressed="${ui.hview==="lista"}">Lista</button>`:`<button data-a="hvMode" data-v="dag" aria-pressed="${ui.hview!=="vecka"}">Dag</button>`}<button data-a="hvMode" data-v="vecka" aria-pressed="${ui.hview==="vecka"}">Vecka</button></div>`;
   s+=startWelcome();
+  s+=weekendCard();
   if(ui.hview==="vecka"){const wk=weekDays(ui.hwOff||0);s+=`<div class="schedcard"><div class="sch-h"><h2><button class="wnav" data-a="hwOff" data-v="-1" aria-label="Förra veckan">‹</button>Vecka ${isoWeek(wk[0].k)}<button class="wnav" data-a="hwOff" data-v="1" aria-label="Nästa vecka">›</button></h2>${seg}</div>${weekGrid(wk)}<p class="small muted" style="margin:0">Tryck på en dag för att se den i detalj.</p></div>`}
   else{const isT=hk===k;s+=`<div class="schedcard"><div class="sch-h"><h2>${isT?(multi?"Idag":"Dagens schema"):esc(fmtDay(hk).replace(/\.$/,""))}</h2><div class="row" style="gap:6px">${isT?`<span class="tpill">${esc(tdot(toHM(nowm)))}</span>`:`<button class="tpill" data-a="hwDay" data-v="${k}">Idag</button>`}${seg}</div></div>${multi&&ui.hview!=="lista"?kidCols(hk,isT,nowm):hItems.length?pathSched(hItems.map(x=>{const t=toMin(x.t),past=isT&&(x.e?toMin(x.e):t+1)<=nowm;return{t:x.t,title:x.title,icon:x.icon,state:isT&&nowAll.includes(x)?"now":past?"past":"",extra:x.e?` <span class="muted small">–${esc(tdot(x.e))}</span>`:"",side:`<span class="kavs">${x.who.map(kav).join("")}</span>`}}),nowm):`<p class="muted small" style="margin:0">Inget inlagt den här dagen.</p>`}</div>`}
   // hero: now / next
@@ -2609,6 +2614,13 @@ function calView(focus){
 const PLANS=["Är med pappa","Är med mamma","Går hem med kompis","Hos kompis","Sover över hos kompis","Kompis kommer hem","Kompis sover över","Träning","Kalas hos","Hämtas hos mamma","Hämtas hos pappa","Fritids"];
 function kidNext(c,k){const d=parseK(k);for(let i=1;i<=10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const kk=dkey(x),it=familyItems(kk).filter(y=>!y.anchor&&y.who.includes(c)).sort((a,b)=>toMin(a.t)-toMin(b.t))[0];if(it)return{k:kk,it}}return null}
 function kidRut(c,k){const l=getLog(c,k)||{},pr=l.guides||{};return guides(c).map(g=>{const n=(pr[g.id]||[]).length;return`<span class="krut ${n>=g.steps.length?"ok":n?"half":""}">${n>=g.steps.length?"✓":n?n+"/"+g.steps.length:"○"} ${esc(g.title)}</span>`}).join("")}
+function weekendCard(){if(ui.role!=="parent"||ui.child||isExtra())return "";const n=new Date(),wd=n.getDay();if(![4,5,6].includes(wd))return "";
+  const sat=new Date(n);sat.setHours(0,0,0,0);sat.setDate(sat.getDate()+(6-wd));const sun=new Date(sat);sun.setDate(sat.getDate()+1);const ks=[dkey(sat),dkey(sun)],wk="wkend-"+ks[0];
+  let hid=false;try{hid=localStorage.getItem(wk)==="1"}catch(e){}if(hid)return "";
+  const rows=ks.map(k=>{const its=familyItems(k).filter(x=>!x.anchor&&x.who&&x.who.length&&!/^(Middag|Kvällsrutin|Morgonrutin|Morgonen)/.test(x.title||""));const w=whoOn(k);
+    return `<div class="wkr"><div class="wkrh"><span class="wkre">${parseK(k).getDay()===6?"🎉":"🌤️"}</span><div class="grow"><b>${esc(fmtDay(k).replace(/\.$/,"").replace(/^./,x=>x.toUpperCase()))}</b><small>${esc(hosTxt(w.a))}</small></div><button class="wkplus" data-a="qaGo" data-v="${esc((kids()[0]||{}).id||"")}" data-k="${k}" aria-label="Lägg in något ${esc(fmtDay(k))}">＋</button></div>
+      ${its.length?its.map(x=>`<div class="wki">${x.t?`<b>${esc(tdot(x.t))}</b>`:""}<span>${esc(x.title)}</span><small>${esc(x.who.map(kname).join(", "))}</small></div>`).join(""):`<div class="wki wki0">Inget inlagt än</div>`}</div>`}).join("");
+  return `<div class="card wkcard"><h2>Har ni bokat något för barnen i helgen?</h2><p class="small" style="margin:0">Kompisträff, aktivitet, kalas eller annat? Lägg in så ser barnen det också.</p>${rows}<button class="btn small ghost" data-a="wkHide" data-v="${wk}" style="align-self:center">Klart för den här helgen</button></div>`}
 function kidRutRel(c,k){const acts=actsOn(k,c);return guides(c,k).filter(g=>g.id==="efter"?schoolOn(c,k):g.id==="traning"?acts.some(a=>atype(a)==="traning"):true)}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
   return `<div class="kc2s" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"160px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
@@ -3188,6 +3200,7 @@ document.addEventListener("click",e=>{
     case"sch":ui.schOff=Number(v)===0?0:ui.schOff+Number(v);render();break;
     case"akind":ui.actKind=v;render();break;
     case"wkSwap":{const P=pat();safe(Store.settings({pattern:{...P,wkEven:P.wkOdd,wkOdd:P.wkEven}}));toast("Helgerna är bytta");break}
+    case"wkHide":try{localStorage.setItem(v,"1")}catch(e){}render();break;
     case"gBig":ui.gBig=ui.gBig===v?null:v;render();break;
     case"gOcc":ui.gOcc=v;render();break;
     case"giftAdd":{const t=($("#gw-"+v)||{}).value||"",l=($("#gl-"+v)||{}).value||"";if(!t.trim()){($("#gw-"+v)||{focus(){}}).focus();return}const occ=ui.gOcc&&giftOccs().some(x=>x[0]===ui.gOcc)?ui.gOcc:giftOccs().filter(x=>ui.role==="parent"||!x[2]||x[2]===ui.child)[0][0];
