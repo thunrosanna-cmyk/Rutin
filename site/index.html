@@ -1218,6 +1218,11 @@ label{min-width:0}
 .rutkids{display:flex;gap:8px;flex-wrap:wrap}.rutkids button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px 5px 5px;font:inherit;font-weight:800;color:inherit}
 .rutkids button>svg,.rutkids button>.ic{width:32px;height:32px;flex:none}.rutkids button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
 html.dk .rutkids button[aria-pressed=true]{color:#0E1824}.linkbtn{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--accent);text-decoration:underline}
+.rutname{flex:1;min-width:0;border:0!important;background:transparent!important;padding:4px 2px!important;font:inherit;font-weight:700;color:inherit;box-shadow:none!important}
+html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!important}.rutname{text-overflow:ellipsis}.rutname:focus{outline:2px solid var(--accent);border-radius:8px}
+.rutmv{display:flex;flex-direction:column;gap:2px}.rutmv button{border:0;background:rgba(127,127,127,.15);color:inherit;border-radius:6px;width:30px;height:20px;font-size:10px;line-height:1}.rutmv button:disabled{opacity:.25}
+.rutst .x{flex:none}
+.rutst:not(.on) .ck{border-style:dashed;font-size:18px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1244,7 +1249,7 @@ html.dk .rutkids button[aria-pressed=true]{color:#0E1824}.linkbtn{border:0;backg
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 3.7 · 5 dec";
+const APPVER="App 3.8 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2210,6 +2215,7 @@ document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dat
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dataset.photo||!el.files||!el.files[0])return;const id=el.dataset.photo,f=el.files[0];
   const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{const S2=240,c=document.createElement("canvas");c.width=c.height=S2;const x=c.getContext("2d");const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S2,S2);URL.revokeObjectURL(u);
     const data=c.toDataURL("image/jpeg",.82);if(el.dataset.ob){obCollect();const o=obInit();o.ph={...(o.ph||{}),[id]:data};render();return}safe(Store.settings({photos:{...photos(),[id]:data}}));toast("Bilden är sparad");render()};img.onerror=()=>toast("Kunde inte läsa bilden");img.src=u});
+document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||el.dataset.gren==null)return;const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),k=Number(el.dataset.gren),v=el.value.trim().slice(0,60);if(!g||!g.steps[k]||!v||g.steps[k][1]===v)return;g.steps[k][1]=v;saveGuide(g,false);toast("Namnet är ändrat")});
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dataset.aiimg||!el.files||!el.files[0])return;aiImport(el.dataset.aiimg,el.files[0]);el.value=""});
 document.addEventListener("change",async e=>{
   if(e.target.id!=="sFile")return;const files=[...e.target.files];if(!files.length)return;
@@ -2355,8 +2361,10 @@ function rutEditor(){const open=ui.gOpen||guides()[0].id;
   ${guides().map(g=>{const on=new Set(g.steps.map(x=>x[1])),isO=open===g.id,L=RUTLIB[g.id];
     return `<div class="rutc ${isO?"open":""}"><button class="ruth" data-a="gOpen" data-v="${esc(g.id)}"><span class="ictile">${ic(g.icon)}</span><span class="grow"><b>${esc(g.title)}</b><small>${g.steps.length} steg${g.lvl==="adhd"?" · Detaljerad":g.lvl==="enkel"?" · Enkel":""}</small></span><span class="chev">${isO?"▴":"▾"}</span></button>
     ${isO?`${L?`<div class="seg rutseg"><button data-a="gLvl" data-v="enkel" aria-pressed="${g.lvl==="enkel"}">Enkel</button><button data-a="gLvl" data-v="adhd" aria-pressed="${g.lvl==="adhd"}">Detaljerad (ADHD)</button></div>`:""}
-      <div class="rutsteps">${rutCands(g).map(st=>{const o=on.has(st[1]);return `<button class="rutst ${o?"on":""}" data-a="gTog" data-v="${esc(st[1])}" aria-pressed="${o}"><span class="ck">${o?"✓":""}</span><span class="ictile sm">${ic(st[0])}</span><span class="grow">${esc(st[1])}</span></button>`}).join("")}</div>
+      <div class="grp" style="margin:10px 12px 0">Med i rutinen (${g.steps.length})</div>
+      <div class="rutsteps">${g.steps.map((st,k)=>`<div class="rutst on"><span class="ictile sm">${ic(st[0])}</span><input class="rutname" data-gren="${k}" value="${esc(st[1])}" aria-label="Namn på steg ${k+1}"><span class="rutmv"><button data-a="gMove" data-v="${k}" data-d="-1" ${k?"":"disabled"} aria-label="Flytta upp">▲</button><button data-a="gMove" data-v="${k}" data-d="1" ${k<g.steps.length-1?"":"disabled"} aria-label="Flytta ner">▼</button></span><button class="x" data-a="gTog" data-v="${esc(st[1])}" aria-label="Ta bort">×</button></div>`).join("")||`<div class="empty">Inga steg än. Välj bland förslagen nedan.</div>`}</div>
       <div class="row rutadd"><input type="text" id="gNewStep" placeholder="Eget steg, t.ex. Mata katten"><button class="btn small" data-a="gAddOwn">Lägg till</button></div>
+      ${(()=>{const rest=rutCands(g).filter(st=>!on.has(st[1]));return rest.length?`<div class="grp" style="margin:10px 12px 0">Fler förslag, tryck för att lägga till</div><div class="rutsteps">${rest.map(st=>`<button class="rutst" data-a="gTog" data-v="${esc(st[1])}"><span class="ck">+</span><span class="ictile sm">${ic(st[0])}</span><span class="grow">${esc(st[1])}</span></button>`).join("")}</div>`:""})()}
       ${ui.guide!=="rut"?`<div class="row between"><button class="btn small ghost" data-a="guide" data-v="${esc(g.id)}">Visa som barnet ser den</button><button class="btn small ghost" data-a="gEditGo" data-v="${esc(g.id)}">Byt namn</button></div>`:""}`:""}</div>`}).join("")}
   <button class="btn ghost" data-a="gNew">+ Ny rutin</button></div>`}
 function viewGuides(){
@@ -2935,10 +2943,11 @@ document.addEventListener("click",e=>{
       break}
     case"rutKid":ui.rutKid=v;ui.gOpen=null;render();break;
     case"rutCopy":{const src=JSON.parse(JSON.stringify(guides())),kg={...(S.settings.kguides||{})};kids().forEach(k=>{if(k.id!==gKid())kg[k.id]=JSON.parse(JSON.stringify(src))});S.settings={...S.settings,kguides:kg};safe(Store.settings({kguides:kg}));toast("Kopierat!");render();break}
+    case"gMove":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),k=Number(v),d=Number(b.dataset.d),t=k+d;if(!g||t<0||t>=g.steps.length)break;[g.steps[k],g.steps[t]]=[g.steps[t],g.steps[k]];saveGuide(g,false);break}
     case"gOpen":ui.gOpen=(ui.gOpen||guides()[0].id)===v?"_":v;render();break;
     case"gLvl":{const id=ui.gOpen||guides()[0].id,g=guides().find(x=>x.id===id);if(g)saveGuide(rutPreset(g,v),false);break}
     case"gTog":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id)));if(!g)break;const cands=rutCands(g),i=g.steps.findIndex(x=>x[1]===v);
-      if(i>=0){const [r]=g.steps.splice(i,1);g.off=[...(g.off||[]).filter(x=>x[1]!==v),r]}else{const st=cands.find(x=>x[1]===v);if(!st)break;g.off=(g.off||[]).filter(x=>x[1]!==v);const order=cands.map(x=>x[1]);g.steps.push(st);g.steps.sort((a,b)=>order.indexOf(a[1])-order.indexOf(b[1]))}
+      if(i>=0){const [r]=g.steps.splice(i,1);g.off=[...(g.off||[]).filter(x=>x[1]!==v),r]}else{const st=cands.find(x=>x[1]===v);if(!st)break;g.off=(g.off||[]).filter(x=>x[1]!==v);const order=cands.map(x=>x[1]);g.steps.push(st)}
       saveGuide(g,false);break}
     case"gAddOwn":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),t=($("#gNewStep")||{}).value;if(!g||!t||!t.trim())break;g.steps.push(["mood",t.trim().slice(0,60),2]);saveGuide(g,false);break}
     case"gEditGo":ui.guide=v;ui.gEdit=v;ui.gDraft=JSON.parse(JSON.stringify(guides()));render();break;
