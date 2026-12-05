@@ -116,7 +116,7 @@ window.__K2 = function (A) {
     if (les.length) { const le = les[les.length - 1]; out.push({ t: les[0].t, e: le.e || le.t, title: "Skola", sub: les.length + " lektioner", li: "school", go: "skola" }); }
     acts.filter(a => !(les.length && atype(a) === "skola")).forEach(a => out.push({ t: a.time, e: a.end, title: a.title, li: lic(aicon(a), a.title) }));
     const job = din ? jobTxt(din, c) : "";
-    if (!out.some(x => x.li === "food" && toMin(x.t) >= 15 * 60)) out.push({ t: dinnerTime(), title: din && din.dish ? "Middag: " + din.dish : "Middag", sub: job ? "👉 " + job.charAt(0).toUpperCase() + job.slice(1) + "!" : "", li: "food", go: "mat" });
+    if (!out.some(x => x.li === "food" && toMin(x.t) >= 15 * 60)) out.push({ t: dinnerTime(k), title: din && din.dish ? "Middag: " + din.dish : "Middag", sub: job ? "👉 " + job.charAt(0).toUpperCase() + job.slice(1) + "!" : "", li: "food", go: "mat" });
     dayAnchors(k, [...acts.map(a => a.time), ...les.map(x => x.t)]).forEach(x => out.push({ t: x.t, title: x.title, li: lic(x.icon, x.title) }));
     return out.filter(x => toMin(x.t) != null).sort((a, b) => toMin(a.t) - toMin(b.t));
   }
