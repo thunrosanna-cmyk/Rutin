@@ -23,9 +23,9 @@
 
   // Kod från länk (?kod=ABC123) fylls i automatiskt
   try {
-    var q = new URLSearchParams(location.search).get("kod");
-    if (q) { state.code = q.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); localStorage.setItem("rutin-kod", state.code); history.replaceState(null, "", location.pathname); }
-    else state.code = localStorage.getItem("rutin-kod") || "";
+    var qs = new URLSearchParams(location.search), q = qs.get("kod");
+    if (q) { state.kidLink = qs.get("b") === "1"; try { localStorage.setItem("rutin-kodtyp", state.kidLink ? "b" : "v"); } catch (e) {} state.code = q.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); localStorage.setItem("rutin-kod", state.code); history.replaceState(null, "", location.pathname); }
+    else { state.code = localStorage.getItem("rutin-kod") || ""; state.kidLink = localStorage.getItem("rutin-kodtyp") !== "v"; }
   } catch (e) {}
 
   /* ---------- AI (Edge Function "ai" i Supabase) ---------- */
@@ -196,9 +196,9 @@
 
   function viewSignedOut() {
     var t = state.tab;
-    if (t === "kid") return show(logo + "<h1>Hej! Skriv din kod</h1><p class=\"gsub\">Mamma eller pappa har en kod med sex tecken till dig.</p>" + installTip() +
+    if (t === "kid") return show(logo + "<h1>Hej! Skriv din kod</h1><p class=\"gsub\">Mamma eller pappa har en kod med sex tecken till dig." + (state.code ? " Den är redan ifylld, tryck bara på knappen." : "") + "</p>" +
       '<div class="gcard">' + msgs() + '<label>Din kod<input class="gcode" id="gcode" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" value="' + esc(state.code) + '"></label>' +
-      '<button class="gbtn" data-g="kidGo"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Ett ögonblick…" : "Koppla in mig") + "</button></div>" +
+      '<button class="gbtn" data-g="kidGo"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Ett ögonblick…" : "Koppla in mig") + "</button></div>" + installTip() +
       '<button class="glink" data-g="tab" data-v="in">Jag är vuxen</button>');
     show(logo + '<img class="ghero" src="img/baver-hero.jpg" alt="">' + "<h1>Din vardag – på ditt sätt</h1><p class=\"gsub\">Rutiner, schema, läxor, mat och vem som har barnen.</p>" + installTip() +
       '<div class="gcard"><div class="gseg"><button data-g="tab" data-v="in" aria-pressed="' + (t === "in") + '">Logga in</button><button data-g="tab" data-v="up" aria-pressed="' + (t === "up") + '">Skapa konto</button></div>' + msgs() +
@@ -332,9 +332,9 @@
     }
     if (a === "invDone") { inv = { role: null, code: "", label: "" }; return loadMembers().then(viewFamily); }
     if (a === "share" || a === "copy") {
-      var link = appUrl() + "?kod=" + inv.code;
+      var link = appUrl() + "?kod=" + inv.code + (inv.role === "child" ? "&b=1" : "");
       var text = inv.role === "child"
-        ? "Din kod till RUTIN: " + inv.code + "\nÖppna " + appUrl() + " och tryck \"Är du barn?\"."
+        ? "Hej! Tryck på länken så kopplas RUTIN in på din telefon:\n" + link + "\n(Din kod är " + inv.code + ")"
         : "Du är inbjuden till " + state.fam.name + " i RUTIN. Skapa ett konto och skriv koden " + inv.code + "\n" + link;
       if (a === "share" && navigator.share) { navigator.share({ title: "RUTIN", text: text }).catch(function () {}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { state.info = "Kopierat! Klistra in i ett sms."; viewFamily(); }, function () { state.info = "Koden är " + inv.code; viewFamily(); });
@@ -353,14 +353,15 @@
   window.RUTIN_HOST = {
     openFamily: function () { if (!state.fam) return; state.err = ""; state.info = ""; viewFamily(); loadMembers().then(function () { if (el && !el.hidden) viewFamily(); }); },
     familyName: function () { return state.fam ? state.fam.name : ""; },
-    role: function () { return state.me ? state.me.role : ""; }
+    role: function () { return state.me ? state.me.role : ""; },
+    label: function () { return state.me ? (state.me.label || "") : ""; }
   };
 
   function boot() {
     show(logo + '<p class="gsub">Startar…</p>');
     sb.auth.getSession().then(function (r) {
       state.user = r.data && r.data.session ? r.data.session.user : null;
-      if (state.user) loadFamily(); else { if (state.code) state.tab = "kid"; viewSignedOut(); }
+      if (state.user) loadFamily(); else { if (state.code) state.tab = state.kidLink ? "kid" : "up"; viewSignedOut(); }
     });
     sb.auth.onAuthStateChange(function (ev, session) {
       var had = state.user; state.user = session ? session.user : null;

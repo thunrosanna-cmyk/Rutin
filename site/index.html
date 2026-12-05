@@ -1252,7 +1252,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 4.1 · 5 dec";
+const APPVER="App 4.3 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1545,7 +1545,8 @@ function applyLook(){const H=document.documentElement,k=ui.role==="child"&&ui.ch
 const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.","Börja med det lättaste."],dag:["Snyggt jobbat hittills!","Ta en paus och drick vatten.","Du är på gång!"],kvall:["Bra jobbat idag!","Lugn kväll, bra sömn.","Imorgon är en ny chans."]};
 function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
   return`<div class="bavc"><img src="img/baver-tumme.jpg" alt=""><div><b>${esc(msg)}</b>${all?`<span>${done} av ${all} klara idag</span><i class="bavbar"><i style="width:${Math.round(100*done/Math.max(1,all))}%"></i></i>`:""}</div></div>`}
-function render(){if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
+function autoKid(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.role||H.role()!=="child")return;const lb=(H.label?H.label():"").trim().toLowerCase(),ks=kids(),k=ks.find(x=>(x.name||"").trim().toLowerCase()===lb)||ks.find(x=>lb&&(x.name||"").toLowerCase().startsWith(lb))||(ks.length===1?ks[0]:null);if(!k)return;ui.role="child";ui.child=k.id;ui.adult=null;localStorage.setItem("rutin-role",JSON.stringify({role:"child",child:k.id,adult:null}))}catch(e){}}
+function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
