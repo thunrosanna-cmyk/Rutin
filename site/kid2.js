@@ -155,7 +155,7 @@ window.__K2 = function (A) {
     const prov = openTasks(c).filter(t => t.kind === "prov" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7)[0];
     if (prov) { const n = daysUntil(prov.due); h += `<button class="k2alert pv" data-a="tab" data-v="skola">${li("book")}<span><b>${esc(prov.subject || prov.title)}prov</b> ${n === 0 ? "idag" : n === 1 ? "imorgon" : "om " + n + " dagar"}${prov.prep ? ` · plugga ${prov.prep} gånger innan` : ""}</span>${li("chev", "ch")}</button>`; }
     // påminnelse kvällen innan skoldag
-    { const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm), twd = tm.getDay(), school = lessonsFor(c, tk).length || (twd > 0 && twd < 6 && actsOn(tk, c).some(a => atype(a) === "skola"));
+    { const tm = new Date(d); tm.setDate(tm.getDate() + 1); const tk = dkey(tm), twd = tm.getDay(), school = A.schoolOn ? A.schoolOn(c, tk) : (twd > 0 && twd < 6 && lessonsFor(c, tk).length);
       const lk = "klader_" + tk;
       if (d.getHours() >= 17 && school) h += `<button class="k2alert rem" data-a="k2mal" data-v="${lk}" aria-pressed="${(l.mal || []).includes(lk)}">${li("shirt")}<span>${(l.mal || []).includes(lk) ? "Kläder och väska är klara till imorgon" : "Lägg fram kläder och packa väskan till imorgon"}</span>${(l.mal || []).includes(lk) ? li("check", "ch") : ""}</button>`; }
     // tidslinje

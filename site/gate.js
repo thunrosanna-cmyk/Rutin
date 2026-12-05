@@ -24,7 +24,7 @@
   // Kod från länk (?kod=ABC123) fylls i automatiskt
   try {
     var qs = new URLSearchParams(location.search), q = qs.get("kod");
-    if (q) { state.kidLink = qs.get("b") === "1"; try { localStorage.setItem("rutin-kodtyp", state.kidLink ? "b" : "v"); } catch (e) {} state.code = q.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); localStorage.setItem("rutin-kod", state.code); history.replaceState(null, "", location.pathname); }
+    if (q) { state.fromLink = true; state.kidLink = qs.get("b") === "1"; try { localStorage.setItem("rutin-kodtyp", state.kidLink ? "b" : "v"); } catch (e) {} state.code = q.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); localStorage.setItem("rutin-kod", state.code); history.replaceState(null, "", location.pathname); }
     else { state.code = localStorage.getItem("rutin-kod") || ""; state.kidLink = localStorage.getItem("rutin-kodtyp") !== "v"; }
   } catch (e) {}
 
@@ -174,6 +174,10 @@
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Ingen kontakt. Kolla internet och försök igen.";
     return m || "Något gick fel. Försök igen.";
   }
+  var BAK = "rutin-auth-bak";
+  function saveBak(se) { try { if (se && se.refresh_token) localStorage.setItem(BAK, JSON.stringify({ a: se.access_token, r: se.refresh_token })); } catch (e) {} }
+  function readBak() { try { return JSON.parse(localStorage.getItem(BAK) || "null"); } catch (e) { return null; } }
+  function wasKid() { try { return localStorage.getItem("rutin-kodtyp") === "b" || (JSON.parse(localStorage.getItem("rutin-role") || "{}").role === "child"); } catch (e) { return false; } }
   function isAnon() { return !!(state.user && state.user.is_anonymous); }
   function standalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
   function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
@@ -196,7 +200,7 @@
 
   function viewSignedOut() {
     var t = state.tab;
-    if (t === "kid") return show(logo + "<h1>Hej! Skriv din kod</h1><p class=\"gsub\">Mamma eller pappa har en kod med sex tecken till dig." + (state.code ? " Den är redan ifylld, tryck bara på knappen." : "") + "</p>" +
+    if (t === "kid") return show(logo + "<h1>Hej! Skriv din kod</h1><p class=\"gsub\">" + (!state.code && wasKid() ? "Telefonen tappade kopplingen. Be mamma eller pappa trycka på <b>Ny länk</b> vid ditt namn under Familj och inbjudningar, och tryck sen på länken." : "Mamma eller pappa har en kod med sex tecken till dig.") + (state.code ? " Den är redan ifylld, tryck bara på knappen." : "") + "</p>" +
       '<div class="gcard">' + msgs() + '<label>Din kod<input class="gcode" id="gcode" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" value="' + esc(state.code) + '"></label>' +
       '<button class="gbtn" data-g="kidGo"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Ett ögonblick…" : "Koppla in mig") + "</button></div>" + installTip() +
       '<button class="glink" data-g="tab" data-v="in">Jag är vuxen</button>');
@@ -247,7 +251,7 @@
     h += '<div class="gcard"><h2>I familjen</h2>' + (mem.length ? mem.map(function (m) {
       var self = state.user && m.user_id === state.user.id;
       return '<div class="gmem"><span>' + esc(m.label || (m.role === "child" ? "Barn" : "Vuxen")) + (self ? " <small>(du)</small>" : "") + '</span><small>' + (m.role === "child" ? "Barnets telefon" : "Vuxen") +
-        (adult && !self ? ' · <button class="glink" style="display:inline;color:#B3261E;min-height:0" data-g="kick" data-v="' + esc(m.user_id) + '">Ta bort</button>' : "") + "</small></div>";
+        (adult && m.role === "child" ? ' · <button class="glink" style="display:inline;min-height:0" data-g="relink" data-v="' + esc(m.label || "") + '">Ny länk</button>' : "") + (adult && !self ? ' · <button class="glink" style="display:inline;color:#B3261E;min-height:0" data-g="kick" data-v="' + esc(m.user_id) + '">Ta bort</button>' : "") + "</small></div>";
     }).join("") : "<p>Laddar…</p>") + "</div>";
     h += installTip() + '<div class="gcard"><button class="gghost" style="margin-top:0" data-g="signOut">' + (isAnon() ? "Koppla bort den här telefonen" : "Logga ut") + "</button></div>";
     show(h);
@@ -260,7 +264,8 @@
   async function loadFamily() {
     if (!state.user) return viewSignedOut();
     var r = await sb.from("members").select("family_id,role,label,families(id,name)").eq("user_id", state.user.id);
-    if (r.error) { state.err = errText(r.error); return viewNoFamily(); }
+    if (r.error) { state.tries = (state.tries || 0) + 1; show(logo + '<p class="gsub">Får ingen kontakt just nu. Försöker igen…</p>'); return setTimeout(loadFamily, Math.min(30000, 2000 * state.tries)); }
+    state.tries = 0;
     var rows = r.data || [];
     if (!rows.length) {
       // En kod från länk används direkt för barn
@@ -319,7 +324,7 @@
       return run(async function () { var r = await sb.rpc("create_family", { fam_name: fam, my_label: lab }); if (r.error) throw r.error; localStorage.setItem(LSF, r.data); state.next = loadFamily; }, viewNoFamily);
     }
     if (a === "signOut") {
-      return run(async function () { await sb.auth.signOut(); localStorage.removeItem(LSF); }, function () { location.reload(); });
+      return run(async function () { await sb.auth.signOut(); localStorage.removeItem(LSF); try { localStorage.removeItem(BAK); localStorage.removeItem("rutin-role"); } catch (e) {} }, function () { location.reload(); });
     }
     if (a === "famDone") { inv = { role: null, code: "", label: "" }; state.err = ""; hide(); try { window.dispatchEvent(new CustomEvent("rutin-famdone")); } catch (e) {} return; }
     if (a === "close") { inv = { role: null, code: "", label: "" }; state.err = ""; return hide(); }
@@ -328,6 +333,12 @@
       return run(async function () {
         var r = await sb.rpc("create_invite", { fid: state.fam.id, inv_role: v, inv_label: label }); if (r.error) throw r.error;
         inv = { role: v, code: r.data, label: label };
+      }, viewFamily);
+    }
+    if (a === "relink") {
+      return run(async function () {
+        var r = await sb.rpc("create_invite", { fid: state.fam.id, inv_role: "child", inv_label: v }); if (r.error) throw r.error;
+        inv = { role: "child", code: r.data, label: v }; state.info = "Skicka länken till " + (v || "barnet") + ". Telefonen kopplas in direkt när länken öppnas.";
       }, viewFamily);
     }
     if (a === "invDone") { inv = { role: null, code: "", label: "" }; return loadMembers().then(viewFamily); }
@@ -359,12 +370,15 @@
 
   function boot() {
     show(logo + '<p class="gsub">Startar…</p>');
-    sb.auth.getSession().then(function (r) {
-      state.user = r.data && r.data.session ? r.data.session.user : null;
-      if (state.user) loadFamily(); else { if (state.code) state.tab = state.kidLink ? "kid" : "up"; viewSignedOut(); }
+    sb.auth.getSession().then(async function (r) {
+      var se = r.data && r.data.session;
+      if (!se) { var b = readBak(); if (b && b.r) { try { var x = await sb.auth.setSession({ access_token: b.a, refresh_token: b.r }); if (!x.error && x.data.session) se = x.data.session; else { var y = await sb.auth.refreshSession({ refresh_token: b.r }); if (!y.error && y.data.session) se = y.data.session; } } catch (e) {} } }
+      if (se) saveBak(se);
+      state.user = se ? se.user : null;
+      if (state.user) loadFamily(); else { if (state.code) state.tab = state.kidLink ? "kid" : "up"; viewSignedOut(); if (state.fromLink && state.kidLink && state.code.length === 6) { state.fromLink = false; setTimeout(function () { var b = el && el.querySelector("[data-g=kidGo]"); if (b) b.click(); }, 300); } }
     });
     sb.auth.onAuthStateChange(function (ev, session) {
-      var had = state.user; state.user = session ? session.user : null;
+      var had = state.user; state.user = session ? session.user : null; if (session) saveBak(session);
       if (ev === "PASSWORD_RECOVERY") {
         var pw = prompt("Välj ett nytt lösenord (minst 6 tecken)");
         if (pw) sb.auth.updateUser({ password: pw }).then(function (r) { alert(r.error ? errText(r.error) : "Lösenordet är bytt."); });

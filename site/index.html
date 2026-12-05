@@ -1239,6 +1239,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 .k2wkd{display:flex;flex-direction:column;min-width:62px}.k2wkd b{text-transform:capitalize;font-size:14px}.k2wkd small{opacity:.6;font-size:12px}
 .k2wks{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3}.k2wkh{font-size:12px;font-weight:800;opacity:.65;text-transform:capitalize}
 .k2wkt{font-style:normal;font-size:11px;font-weight:800;background:#FFE2C2;color:#7A3E00;border-radius:999px;padding:1px 7px}
+.dinro{font-weight:800;font-size:17px;padding:10px 4px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1265,7 +1266,7 @@ html.dk .rutname,html .rutst .rutname{background:transparent!important;border:0!
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 4.7 · 5 dec";
+const APPVER="App 4.8 · 5 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1349,16 +1350,20 @@ const DEFGUIDES=[
 ];
 const baseGuides=()=>{const g=S.settings.guides;if(!(Array.isArray(g)&&g.length))return DEFGUIDES;return g.some(x=>x.id==="efter")?g:[...g,DEFGUIDES.find(x=>x.id==="efter")]};
 const gKid=()=>ui.role==="parent"?(ui.rutKid||ui.child||(kids()[0]||{}).id):ui.child;
-const guides=(c=gKid())=>{const K=(S.settings.kguides||{})[c];return Array.isArray(K)&&K.length?K:baseGuides()};
+const guidesRaw=(c=gKid())=>{const K=(S.settings.kguides||{})[c];return Array.isArray(K)&&K.length?K:baseGuides()};
+function schoolOn(c,k){if(isLov(k))return false;const wd=parseK(k).getDay();if(wd<1||wd>5)return false;const L=(S.settings.lessons||{})[c]||{},has=[1,2,3,4,5].some(d=>(L[d]||[]).length);return !has||lessonsFor(c,k).length>0||actsOn(k,c).some(a=>atype(a)==="skola")}
+const SCHOOLSTEP=/väsk|kläder till imorgon|ta med snacks/i;
+const guides=(c=gKid(),k=dkey())=>{const G=guidesRaw(c);if(!c)return G;const tm=parseK(k);tm.setDate(tm.getDate()+1);const sT=schoolOn(c,k),sM=schoolOn(c,dkey(tm));
+  return G.map(g=>{const chk=g.id==="kvall"?sM:g.id==="morgon"?sT:true;if(chk)return g;const st=g.steps.filter(x=>!SCHOOLSTEP.test(x[1]||""));return st.length&&st.length<g.steps.length?{...g,steps:st}:g})};
 function setGuides(next){const c=gKid(),kg={...(S.settings.kguides||{}),[c]:next};S.settings={...S.settings,kguides:kg};return safe(Store.settings({kguides:kg}))}
-function stars(c){let n=0;S.logs.filter(l=>l.child===c).forEach(l=>{n+=routsFor(c).filter(r=>!r.parent&&status(r,l,c)).length;Object.entries(l.guides||{}).forEach(([g,d])=>{const G=guides(c).find(x=>x.id===g);if(G&&d.length>=G.steps.length)n+=3})});
+function stars(c){let n=0;S.logs.filter(l=>l.child===c).forEach(l=>{n+=routsFor(c).filter(r=>!r.parent&&status(r,l,c)).length;Object.entries(l.guides||{}).forEach(([g,d])=>{const G=guides(c,l.date).find(x=>x.id===g);if(G&&d.length>=G.steps.length)n+=3})});
   n+=S.study.filter(s=>s.child===c&&s.passed).length*5;n+=S.study.filter(s=>s.child===c&&s.trophy).reduce((a,s)=>a+({brons:2,silver:4,guld:7}[s.trophy]||0),0);n+=allDoneDays(c)*5;return n}
 const kidItems=c=>routsFor(c).filter(r=>!r.parent);
 const allDoneDays=c=>S.logs.filter(l=>l.child===c&&kidItems(c).every(r=>status(r,l,c))).length;
 function dayStreak(c){const ds=new Set(S.logs.filter(l=>l.child===c&&l.mood).map(l=>l.date||String(l.id).split("_").pop()));let n=0;const d=new Date();if(!ds.has(dkey(d)))d.setDate(d.getDate()-1);while(ds.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 const LEVELS=[[0,"Nybörjare"],[15,"Upptäckare"],[40,"Stjärnskott"],[80,"Rutinhjälte"],[150,"Mästare"],[250,"Legend"],[400,"Superstjärna"],[600,"Rutinkung"]];
 function gLevel(c){const st=stars(c);let i=0;LEVELS.forEach((l,j)=>{if(st>=l[0])i=j});const nx=LEVELS[i+1];return{i,n:i+1,name:LEVELS[i][1],st,next:nx,pct:nx?Math.round((st-LEVELS[i][0])/(nx[0]-LEVELS[i][0])*100):100,left:nx?nx[0]-st:0}}
-function guideCount(c,id){return S.logs.filter(l=>l.child===c&&(l.guides||{})[id]&&(()=>{const G=guides(c).find(x=>x.id===id);return G&&l.guides[id].length>=G.steps.length})()).length}
+function guideCount(c,id){return S.logs.filter(l=>l.child===c&&(l.guides||{})[id]&&(()=>{const G=guides(c,l.date).find(x=>x.id===id);return G&&l.guides[id].length>=G.steps.length})()).length}
 function badges(c){const L=S.logs.filter(l=>l.child===c),sk=dayStreak(c),best=Math.max(sk,Number((kid(c)||{}).bestStreak)||0);
   return[["mood","Första check-in",L.some(l=>l.mood)],["star","Allt klart en dag",allDoneDays(c)>=1],["alarm","3 dagar i rad",best>=3],["star","7 dagar i rad",best>=7],
     ["morgon","Morgonhjälte",guideCount(c,"morgon")>=5],["somn","Kvällsstjärna",guideCount(c,"kvall")>=5],["traning","Träningsproffs",trainLogs(c).length>=5],
@@ -1595,7 +1600,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   gamCheck();
   setTimeout(lateCheck,0);
 }
-let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,dinnerOn,dinnerTime,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
+let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
 const APPLINK=location.origin+location.pathname.replace(/index\.html$/,"");const HOST=()=>window.RUTIN_HOST||null;
 const slug=(n,taken)=>{const b=(n||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")||"person";let id=b,i=2;while(taken.includes(id))id=b+i++;return id};
 function obInit(){if(!ui.ob)ui.ob={step:0,fam:S.settings.familyName||(HOST()&&HOST().familyName&&HOST().familyName())||"",adults:allAdults().map(a=>({...a})),kids:kids().map(k=>({...k})),pattern:{...pat()}};return ui.ob}
@@ -2245,7 +2250,7 @@ document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dat
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dataset.photo||!el.files||!el.files[0])return;const id=el.dataset.photo,f=el.files[0];
   const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{const S2=240,c=document.createElement("canvas");c.width=c.height=S2;const x=c.getContext("2d");const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S2,S2);URL.revokeObjectURL(u);
     const data=c.toDataURL("image/jpeg",.82);if(el.dataset.ob){obCollect();const o=obInit();o.ph={...(o.ph||{}),[id]:data};render();return}safe(Store.settings({photos:{...photos(),[id]:data}}));toast("Bilden är sparad");render()};img.onerror=()=>toast("Kunde inte läsa bilden");img.src=u});
-document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||el.dataset.gren==null)return;const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),k=Number(el.dataset.gren),v=el.value.trim().slice(0,60);if(!g||!g.steps[k]||!v||g.steps[k][1]===v)return;g.steps[k][1]=v;saveGuide(g,false);toast("Namnet är ändrat")});
+document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||el.dataset.gren==null)return;const id=ui.gOpen||guidesRaw()[0].id,g=JSON.parse(JSON.stringify(guidesRaw().find(x=>x.id===id))),k=Number(el.dataset.gren),v=el.value.trim().slice(0,60);if(!g||!g.steps[k]||!v||g.steps[k][1]===v)return;g.steps[k][1]=v;saveGuide(g,false);toast("Namnet är ändrat")});
 window.addEventListener("rutin-famdone",()=>{const sn={...(S.settings.startSeen||{}),bjud:1};safe(Store.settings({startSeen:sn}));const left=startSteps().filter(x=>!x.done&&x.k!=="bjud").length;celebrate("Grymt jobbat!",left?"Familjen är inbjuden. Fortsätt med nästa steg när du vill.":"Nu är allt uppsatt. Välkomna till RUTIN!",0)});
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dataset.aiimg||!el.files||!el.files[0])return;aiImport(el.dataset.aiimg,el.files[0]);el.value=""});
 document.addEventListener("change",async e=>{
@@ -2386,10 +2391,10 @@ const RUTLIB={
 const rutCands=g=>{const L=RUTLIB[g.id],seen=new Set(),out=[];const add=st=>{if(!st||seen.has(st[1]))return;seen.add(st[1]);out.push(st)};
   if(!g.lvl)(g.steps||[]).forEach(add);if(L){L.adhd.forEach(add);L.all.forEach(add)}(g.steps||[]).forEach(add);(g.off||[]).forEach(add);return out};
 function rutPreset(g,lvl){const L=RUTLIB[g.id];if(!L)return g;return{...g,lvl,off:[],steps:(lvl==="adhd"?L.adhd:L.all).map(x=>[...x])}}
-function rutEditor(){const open=ui.gOpen||guides()[0].id;
+function rutEditor(){const open=ui.gOpen||guidesRaw()[0].id;
   const rk=gKid(),kk=kids();
   return `<div class="card rutl"><h2>Rutiner${kk.length>1?"":" för "+esc(kname(rk))}</h2>${kk.length>1?`<div class="rutkids">${kk.map(k=>`<button data-a="rutKid" data-v="${esc(k.id)}" aria-pressed="${k.id===rk}">${ava(k.id)}${esc(k.name)}</button>`).join("")}</div><p class="small muted" style="margin:0">Du ändrar rutinerna för <b>${esc(kname(rk))}</b>.${kk.length>1?` <button class="linkbtn" data-a="rutCopy">Kopiera till ${esc(kk.filter(k=>k.id!==rk).map(k=>k.name).join(" och "))}</button>`:""}</p>`:""}${ui.guide==="rut"?"":`<p class="muted" style="margin:0">Välj en färdig rutin, enkel eller detaljerad för barn med ADHD. Tryck på ett steg för att ta med det eller ta bort det.</p>`}
-  ${guides().map(g=>{const on=new Set(g.steps.map(x=>x[1])),isO=open===g.id,L=RUTLIB[g.id];
+  ${guidesRaw().map(g=>{const on=new Set(g.steps.map(x=>x[1])),isO=open===g.id,L=RUTLIB[g.id];
     return `<div class="rutc ${isO?"open":""}"><button class="ruth" data-a="gOpen" data-v="${esc(g.id)}"><span class="ictile">${ic(g.icon)}</span><span class="grow"><b>${esc(g.title)}</b><small>${g.steps.length} steg${g.lvl==="adhd"?" · Detaljerad":g.lvl==="enkel"?" · Enkel":""}</small></span><span class="chev">${isO?"▴":"▾"}</span></button>
     ${isO?`${L?`<div class="seg rutseg"><button data-a="gLvl" data-v="enkel" aria-pressed="${g.lvl==="enkel"}">Enkel</button><button data-a="gLvl" data-v="adhd" aria-pressed="${g.lvl==="adhd"}">Detaljerad (ADHD)</button></div>`:""}
       <div class="grp" style="margin:10px 12px 0">Med i rutinen (${g.steps.length})</div>
@@ -2572,11 +2577,11 @@ function viewMat(){
   const wishes=S.matonskan.filter(x=>x.week===wkey);
   let h=`<div class="mvh ${P?"inpar":""}"><h1>Mat${ic("bowl")}</h1><div class="datep"><button data-a="matWk" data-v="-1" aria-label="Förra veckan">‹</button>Vecka ${isoWeek(wk[0].k)}<button data-a="matWk" data-v="1" aria-label="Nästa vecka">›</button></div></div>`;
   // dinners
-  h+=`<div class="card plan"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">Skriv middagen direkt på raden.${P?" Tryck på Laga, Duka eller Disk för att välja vem som hjälper till.":""} Middag kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>
+  h+=`<div class="card plan"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">${P?"Skriv middagen direkt på raden.":"Det här blir det till middag."}${P?" Tryck på Laga, Duka eller Disk för att välja vem som hjälper till.":""} Middag kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>
     <datalist id="foods">${[...new Set([...FOODS,...wishes.map(x=>x.text)])].map(f=>`<option value="${esc(f)}"></option>`).join("")}</datalist><div class="list">${wk.map(d=>{const m=dinnerOn(d.k)||{},open=P&&ui.matEdit===d.k,lab=d.label.charAt(0).toUpperCase()+d.label.slice(1,3),mine=!P&&c?jobTxt(m,c):"";
       const jobs=[["cook","🍳","Laga"],["set","🍽️","Duka"],["disk","🧽","Disk"]].map(([k,e,l])=>{const v=k==="cook"?(m.cook||[]):(m[k]?[m[k]]:[]),me=!P&&c&&v.includes(c),who=v.length?v.map(pname).join(" + "):"ingen";
         return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att byta">${e} ${l}: <b>${esc(who)}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}">${e} ${l}: <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
-      return `<div class="dinrow ${d.k===t?"today":""}"><div class="dd"><b>${esc(lab)}</b><span>${d.d}</span></div><div class="grow"><div class="dinwrite"><span class="femo">${m.dish?femo(m.dish):"🍽️"}</span><input type="text" class="dinin" data-din="${d.k}" value="${esc(m.dish||"")}" placeholder="Skriv middag…" list="foods" aria-label="Middag ${esc(fmtDay(d.k))}" enterkeyhint="done"></div><div class="jobs">${jobs}</div>${mine?`<div class="mine">${esc(mine.charAt(0).toUpperCase()+mine.slice(1))}!</div>`:""}</div>${P?`<button class="btn small ghost" data-a="matEdit" data-v="${d.k}" aria-label="${open?"Stäng":"Mer: vem lagar, dukar, anteckningar"}" style="min-width:0;padding:4px 8px;font-size:18px;line-height:1">${open?"×":"⋯"}</button>`:""}</div>
+      return `<div class="dinrow ${d.k===t?"today":""}"><div class="dd"><b>${esc(lab)}</b><span>${d.d}</span></div><div class="grow"><div class="dinwrite"><span class="femo">${m.dish?femo(m.dish):"🍽️"}</span>${P?`<input type="text" class="dinin" data-din="${d.k}" value="${esc(m.dish||"")}" placeholder="Skriv middag…" list="foods" aria-label="Middag ${esc(fmtDay(d.k))}" enterkeyhint="done">`:`<b class="dinro">${esc(m.dish||"Inte bestämt än")}</b>`}</div><div class="jobs">${jobs}</div>${mine?`<div class="mine">${esc(mine.charAt(0).toUpperCase()+mine.slice(1))}!</div>`:""}</div>${P?`<button class="btn small ghost" data-a="matEdit" data-v="${d.k}" aria-label="${open?"Stäng":"Mer: vem lagar, dukar, anteckningar"}" style="min-width:0;padding:4px 8px;font-size:18px;line-height:1">${open?"×":"⋯"}</button>`:""}</div>
       ${open?`<div class="dayedit" id="matedit"><div class="row"><label for="dinFru" style="flex:1;min-width:120px">Frukost<input type="text" id="dinFru" value="${esc(m.fru||"")}" placeholder="T.ex. gröt"></label><label for="dinLun" style="flex:1;min-width:120px">Lunch<input type="text" id="dinLun" value="${esc(m.lun||"")}" placeholder="Tomt = skollunch"></label></div><label for="dish">Middag<input type="text" id="dish" value="${esc(m.dish||"")}" list="foods" placeholder="T.ex. Tacos"></label>
         <b>Hjälper till att laga</b><div class="chips">${people.map(p=>`<button class="chip" data-a="dinCook" data-v="${esc(p.id)}" aria-pressed="${(ui.dinCook||m.cook||[]).includes(p.id)}">${esc(p.n)}</button>`).join("")}</div>
         <div class="row"><label for="dinSet" style="flex:1;min-width:120px">Dukar<select id="dinSet"><option value="">Ingen</option>${people.map(p=>`<option value="${esc(p.id)}" ${m.set===p.id?"selected":""}>${esc(p.n)}</option>`).join("")}</select></label>
@@ -2585,11 +2590,11 @@ function viewMat(){
     ${P?`<button class="btn small" data-a="dinRotate">Fördela köksjobben jämnt mellan barnen</button>`:""}</div>`;
   h+=mealGrid(wk,P);
   // wishes
-  h+=`<div class="card plan"><h2>${ic("chat")}${P?"Barnens önskningar":"Vad är du sugen på?"}</h2>
+  const wh=`<div class="card plan matwish"><h2>${ic("chat")}${P?"Barnens önskningar":"Vad är du sugen på?"}</h2>
     ${!P?`<div class="chips">${FOODS.map(f=>`<button class="chip" data-a="wish" data-v="${esc(f)}" aria-pressed="${wishes.some(x=>x.child===c&&x.text===f)}"><span class="cfemo">${femo(f)}</span>${esc(f)}</button>`).join("")}</div>
       <div class="row"><input type="text" id="wishTxt" placeholder="Något annat? Skriv här" style="flex:1;min-width:150px"><button class="btn small primary" data-a="wishAdd">Önska</button></div>`:""}
     <div class="list">${wishes.length?Object.values(wishes.reduce((m,x)=>{const k=x.text.toLowerCase();(m[k]=m[k]||{text:x.text,who:[],ids:[]}).who.push(x.child);m[k].ids.push(x.id);return m},{})).sort((a,b)=>b.who.length-a.who.length).map(w=>`<div class="item"><span class="bigfemo" aria-hidden="true">${femo(w.text)}</span><div class="grow"><div class="t">${esc(w.text)}</div><div class="small muted">Önskat av ${esc([...new Set(w.who)].map(kname).join(" och "))}</div></div>${P?`<select data-wishday="${esc(w.text)}" aria-label="Lägg på dag" style="width:auto"><option value="">Lägg på dag…</option>${wk.map(d=>`<option value="${d.k}">${esc(d.label)} ${d.d}</option>`).join("")}</select>`:""}</div>`).join(""):`<div class="empty">${P?"Inga önskningar än den här veckan.":"Tryck på det du är sugen på."}</div>`}</div></div>`;
-  return h;
+  if(P)return h+wh;const cut=h.indexOf('<div class="card plan">');return h.slice(0,cut)+wh+h.slice(cut);
 }
 /* ---------- helpers (mormor, farmor ...) ---------- */
 const DEFHELP=["Mormor","Morfar","Farmor","Farfar","Barnvakt"];
@@ -2979,27 +2984,27 @@ document.addEventListener("click",e=>{
       else{const its=ui.role==="child"?routsFor(c).filter(r=>!r.parent):routsFor(c);if(its.every(r=>status(r,getLog(c),c))&&!its.every(r=>status(r,prev,c))){celebrate("Allt klart idag!",`Du klarade alla rutiner, ${kname(c)}! Du är en stjärna.`,5)}else if(ui.role==="child"&&["mood","speltid","extraMed","trainType","trainMin"].indexOf(k)<0){toast(cheer());plusOne(1)}}
       break}
     case"rutKid":ui.rutKid=v;ui.gOpen=null;render();break;
-    case"rutCopy":{const src=JSON.parse(JSON.stringify(guides())),kg={...(S.settings.kguides||{})};kids().forEach(k=>{if(k.id!==gKid())kg[k.id]=JSON.parse(JSON.stringify(src))});S.settings={...S.settings,kguides:kg};safe(Store.settings({kguides:kg}));toast("Kopierat!");render();break}
-    case"gMove":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),k=Number(v),d=Number(b.dataset.d),t=k+d;if(!g||t<0||t>=g.steps.length)break;[g.steps[k],g.steps[t]]=[g.steps[t],g.steps[k]];saveGuide(g,false);break}
-    case"gOpen":ui.gOpen=(ui.gOpen||guides()[0].id)===v?"_":v;render();break;
-    case"gLvl":{const id=ui.gOpen||guides()[0].id,g=guides().find(x=>x.id===id);if(g)saveGuide(rutPreset(g,v),false);break}
-    case"gTog":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id)));if(!g)break;const cands=rutCands(g),i=g.steps.findIndex(x=>x[1]===v);
+    case"rutCopy":{const src=JSON.parse(JSON.stringify(guidesRaw())),kg={...(S.settings.kguides||{})};kids().forEach(k=>{if(k.id!==gKid())kg[k.id]=JSON.parse(JSON.stringify(src))});S.settings={...S.settings,kguides:kg};safe(Store.settings({kguides:kg}));toast("Kopierat!");render();break}
+    case"gMove":{const id=ui.gOpen||guidesRaw()[0].id,g=JSON.parse(JSON.stringify(guidesRaw().find(x=>x.id===id))),k=Number(v),d=Number(b.dataset.d),t=k+d;if(!g||t<0||t>=g.steps.length)break;[g.steps[k],g.steps[t]]=[g.steps[t],g.steps[k]];saveGuide(g,false);break}
+    case"gOpen":ui.gOpen=(ui.gOpen||guidesRaw()[0].id)===v?"_":v;render();break;
+    case"gLvl":{const id=ui.gOpen||guidesRaw()[0].id,g=guidesRaw().find(x=>x.id===id);if(g)saveGuide(rutPreset(g,v),false);break}
+    case"gTog":{const id=ui.gOpen||guidesRaw()[0].id,g=JSON.parse(JSON.stringify(guidesRaw().find(x=>x.id===id)));if(!g)break;const cands=rutCands(g),i=g.steps.findIndex(x=>x[1]===v);
       if(i>=0){const [r]=g.steps.splice(i,1);g.off=[...(g.off||[]).filter(x=>x[1]!==v),r]}else{const st=cands.find(x=>x[1]===v);if(!st)break;g.off=(g.off||[]).filter(x=>x[1]!==v);const order=cands.map(x=>x[1]);g.steps.push(st)}
       saveGuide(g,false);break}
-    case"gAddOwn":{const id=ui.gOpen||guides()[0].id,g=JSON.parse(JSON.stringify(guides().find(x=>x.id===id))),t=($("#gNewStep")||{}).value;if(!g||!t||!t.trim())break;g.steps.push(["mood",t.trim().slice(0,60),2]);saveGuide(g,false);break}
-    case"gEditGo":ui.guide=v;ui.gEdit=v;ui.gDraft=JSON.parse(JSON.stringify(guides()));render();break;
+    case"gAddOwn":{const id=ui.gOpen||guidesRaw()[0].id,g=JSON.parse(JSON.stringify(guidesRaw().find(x=>x.id===id))),t=($("#gNewStep")||{}).value;if(!g||!t||!t.trim())break;g.steps.push(["mood",t.trim().slice(0,60),2]);saveGuide(g,false);break}
+    case"gEditGo":ui.guide=v;ui.gEdit=v;ui.gDraft=JSON.parse(JSON.stringify(guidesRaw()));render();break;
     case"guide":ui.guide=v||null;ui.gEdit=null;render();window.scrollTo({top:0});break;
     case"guideGo":ui.tab="guider";ui.guide=v;render();window.scrollTo({top:0});break;
     case"gStep":{const g=guides().find(x=>x.id===ui.guide),i=Number(v),l=getLog(c)||{},pr={...(l.guides||{})},d=[...(pr[g.id]||[])];const at=d.indexOf(i);at<0?d.push(i):d.splice(at,1);pr[g.id]=d;
       const wasDone=(l.guides&&l.guides[g.id]||[]).length>=g.steps.length;setLog(c,{guides:pr});
       if(d.length>=g.steps.length&&!wasDone){celebrate(`${g.title} klar!`,cheer()+" Du fixade alla steg!",3);if(ui.role==="child")notify(c,"guide",`${kname(c)} klarade guiden "${g.title}"!`)}else if(at<0){toast(cheer());plusOne(1)}break}
     case"gReset":{const l=getLog(c)||{},pr={...(l.guides||{})};pr[ui.guide]=[];setLog(c,{guides:pr});break}
-    case"gEdit":ui.gEdit=ui.guide;ui.gDraft=JSON.parse(JSON.stringify(guides()));render();break;
+    case"gEdit":ui.gEdit=ui.guide;ui.gDraft=JSON.parse(JSON.stringify(guidesRaw()));render();break;
     case"gEditOff":ui.gEdit=null;render();break;
     case"gAddStep":case"gDelStep":{const gs=collectGuide();if(a==="gAddStep")gs.steps.push(["mood","Nytt steg"]);else gs.steps.splice(Number(v),1);saveGuide(gs,false);break}
     case"gSave":saveGuide(collectGuide(),true);break;
-    case"gDelete":{if(ui.confirmDel!=="g"+ui.guide){ui.confirmDel="g"+ui.guide;b.textContent="Säker? Tryck igen";return}ui.confirmDel=null;setGuides(guides().filter(x=>x.id!==ui.guide));ui.guide=null;ui.gEdit=null;break}
-    case"gNew":{const id="g"+uid();setGuides([...guides(),{id,title:"Ny rutin",icon:"guider",steps:[["mood","Första steget"]]}]);ui.guide=id;ui.gEdit=id;break}
+    case"gDelete":{if(ui.confirmDel!=="g"+ui.guide){ui.confirmDel="g"+ui.guide;b.textContent="Säker? Tryck igen";return}ui.confirmDel=null;setGuides(guidesRaw().filter(x=>x.id!==ui.guide));ui.guide=null;ui.gEdit=null;break}
+    case"gNew":{const id="g"+uid();setGuides([...guidesRaw(),{id,title:"Ny rutin",icon:"guider",steps:[["mood","Första steget"]]}]);ui.guide=id;ui.gEdit=id;break}
     case"sub":ui.sub=v||null;ui.openQ=null;render();window.scrollTo({top:0});break;
     case"openQ":ui.openQ=v;render();break;
     case"gRun":ui.nowG=v;ui.tab="idag";ui.sub=null;ui.guide=null;render();window.scrollTo({top:0});break;
@@ -3155,9 +3160,9 @@ document.addEventListener("click",e=>{
       safe(Store.settings(d)).then(()=>toast("Sparat!"));break}
   }
 });
-function collectGuide(){const g=JSON.parse(JSON.stringify(guides().find(x=>x.id===ui.guide)));const t=$("#gTitle");if(t){g.title=t.value.trim()||g.title;g.icon=$("#gIcon").value;
+function collectGuide(){const g=JSON.parse(JSON.stringify(guidesRaw().find(x=>x.id===ui.guide)));const t=$("#gTitle");if(t){g.title=t.value.trim()||g.title;g.icon=$("#gIcon").value;
   const icons=[...document.querySelectorAll(".gsi")],txt=[...document.querySelectorAll(".gst")];g.steps=txt.map((el,i)=>[icons[i].value,el.value.trim()||"Steg"])}return g}
-function saveGuide(g,close){const next=guides().map(x=>x.id===g.id?g:x);setGuides(next).then(()=>{if(close)toast("Rutinen är sparad")});if(close)ui.gEdit=null;render()}
+function saveGuide(g,close){const next=guidesRaw().map(x=>x.id===g.id?g:x);setGuides(next).then(()=>{if(close)toast("Rutinen är sparad")});if(close)ui.gEdit=null;render()}
 function collectKids(){const q=c=>[...document.querySelectorAll(c)],names=q(".kn"),lims=q(".kp"),ad=q(".kadhd"),le=q(".klearn"),fo=q(".kfocus"),go=q(".kgoal"),re=q(".kreward"),lk=q(".klook"),bv=q(".kbav"),ag=q(".kage");
   if(!names.length)return kids();return names.map((el,i)=>({...kid(el.dataset.kid),id:el.dataset.kid,name:el.value.trim()||kid(el.dataset.kid).name,playLimit:Number(lims[i].value)||60,adhd:ad[i].checked,learn:le[i].value,focus:Number(fo[i].value)||10,goal:Number(go[i].value)||50,reward:re[i].value.trim(),...(()=>{const old=kid(el.dataset.kid),born=ag[i]&&ag[i].value?ag[i].value:old.born||"",age=bornAge(born)||Number(old.age)||0,byAge=age?(age<=10?"small":age<=14?"mid":"teen"):"",lv=lk[i]?lk[i].value:(old.look||"mid");return{born:born||undefined,age:age||undefined,look:byAge&&(age!==Number(old.age||0)||born!==(old.born||""))?byAge:lv}})(),bav:bv[i]?bv[i].checked:kid(el.dataset.kid).bav}))}
 function setRole(r,c,a){ui.role=r;ui.child=c;ui.adult=a||null;ui.tab=null;try{localStorage.setItem("rutin-role",JSON.stringify({role:r,child:c,adult:a||null}))}catch(e){}render();window.scrollTo({top:0})}
