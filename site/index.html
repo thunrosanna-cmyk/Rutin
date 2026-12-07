@@ -1533,6 +1533,10 @@ html.kidl .k2seg button[aria-pressed=true],html.kidl .k2days button[aria-pressed
 html.kidl .k2nav button.k2plus svg{background:var(--kfun)!important;box-shadow:0 6px 16px rgba(255,94,142,.35)!important}
 html.kidl .k2days button[aria-pressed=true] *{color:#fff!important}
 html.kidl .bnav button[aria-current=page]{color:#E8455F!important}
+</style><style>
+.k2rewto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 40px 6px 10px}.k2rewto span{font-weight:800;font-size:14px;margin-right:2px}
+.k2rewto button{border:1.5px solid #E2D9CC;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-weight:800;font-size:13px;color:#1F3A52}
+.k2rewto button[aria-pressed=true]{background:linear-gradient(135deg,#FF9A5A,#FF5E8E);border-color:transparent;color:#fff}
 </style>
 
 
@@ -1580,7 +1584,7 @@ html.kidl .bnav button[aria-current=page]{color:#E8455F!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 9.3 · 7 dec";
+const APPVER="App 9.4 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2933,9 +2937,9 @@ const HELLO={morgon:["Godmorgon! Idag blir en bra dag ☀️","Godmorgon, stjär
 function helloFor(c){const h=(S.settings.hello||{})[c];if(h&&h.date===dkey()&&h.text){const a=adults().find(x=>x.id===h.by)||allAdults().find(x=>x.id===h.by);return{text:h.text,by:a?(a.label||a.name):""}}const hr=new Date().getHours(),L=hr<10?HELLO.morgon:hr<17?HELLO.dag:HELLO.kvall;return{text:L[new Date().getDate()%L.length],by:""}}
 function helloEdit(c){const h=(S.settings.hello||{})[c],cur=h&&h.date===dkey()?h.text:"";if(ui.helloK!==c)return `<button class="kc2hello" data-a="helloOpen" data-v="${esc(c)}">💬 ${cur?"Hälsning: "+esc(cur):"Skriv en glad hälsning"}</button>`;
   return `<div class="kc2hellof"><input id="hello-${esc(c)}" maxlength="80" value="${esc(cur)}" placeholder="T.ex. Godmorgon! Du är grym 💛"><div class="chips">${["Godmorgon! Du är grym 💛","Lycka till idag! 🍀","Jag är stolt över dig ⭐"].map(t=>`<button class="chip" data-a="helloPick" data-v="${esc(c)}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row"><button class="btn hfsave" data-a="helloSave" data-v="${esc(c)}">Skicka</button><button class="btn ghost" data-a="helloOpen" data-v="">Avbryt</button></div></div>`}
-function goalReqs(c){const G=((S.settings.kidGoals||{})[c]||[]).filter(g=>g.reward&&g.st==="forslag");if(!G.length)return "";
+function goalReqs(c){const G=((S.settings.kidGoals||{})[c]||[]).filter(g=>g.reward&&g.st==="forslag"&&(!g.to||g.to==="alla"||ui.role!=="parent"||g.to===ui.adult));if(!G.length)return "";
   return G.map(g=>ui.gEditId===g.id?`<div class="kc2req"><b>🎁 ${esc(kname(c))} önskar</b><span>${esc(g.text)}</span><input id="gr-${esc(g.id)}" value="${esc(g.reward)}" maxlength="60"><select id="gp-${esc(g.id)}">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===g.per?"selected":""}>${n===7?"Varje dag":n+" ggr/vecka"}</option>`).join("")}</select><input id="gn-${esc(g.id)}" placeholder="Meddelande (frivilligt)" maxlength="60"><div class="row"><button class="btn hfsave" data-a="gReq" data-v="save" data-k="${esc(c)}" data-id="${esc(g.id)}">Godkänn ändrat</button><button class="btn ghost" data-a="gReq" data-v="cancel" data-k="${esc(c)}" data-id="${esc(g.id)}">Avbryt</button></div></div>`
-  :`<div class="kc2req"><b>🎁 ${esc(kname(c))} önskar en belöning</b><span>Mål: ${esc(g.text)} ${g.per===7?"varje dag":g.per+" ggr/vecka"}<br>Belöning: <b>${esc(g.reward)}</b></span><div class="row"><button class="btn hfsave" data-a="gReq" data-v="ok" data-k="${esc(c)}" data-id="${esc(g.id)}">Godkänn</button><button class="btn" data-a="gReq" data-v="edit" data-k="${esc(c)}" data-id="${esc(g.id)}">Ändra</button><button class="btn ghost" data-a="gReq" data-v="no" data-k="${esc(c)}" data-id="${esc(g.id)}">Nej</button></div></div>`).join("")}
+  :`<div class="kc2req"><b>🎁 ${esc(kname(c))} önskar en belöning${g.to&&g.to!=="alla"?" av dig":" av er båda"}</b><span>Mål: ${esc(g.text)} ${g.per===7?"varje dag":g.per+" ggr/vecka"}<br>Belöning: <b>${esc(g.reward)}</b></span><div class="row"><button class="btn hfsave" data-a="gReq" data-v="ok" data-k="${esc(c)}" data-id="${esc(g.id)}">Godkänn</button><button class="btn" data-a="gReq" data-v="edit" data-k="${esc(c)}" data-id="${esc(g.id)}">Ändra</button><button class="btn ghost" data-a="gReq" data-v="no" data-k="${esc(c)}" data-id="${esc(g.id)}">Nej</button></div></div>`).join("")}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
   return `<div class="kc2s" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"160px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
     const up=isT?its.find(x=>(x.e?toMin(x.e):toMin(x.t)+1)>nowm):null,nx=up?null:kidNext(kd.id,k);
