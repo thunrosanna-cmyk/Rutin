@@ -174,7 +174,8 @@
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Ingen kontakt. Kolla internet och försök igen.";
     return m || "Något gick fel. Försök igen.";
   }
-  var BAK = "rutin-auth-bak";
+  var BAK = "rutin-auth-bak", KC = "rutin-kidcode";
+  function kidCode() { try { return localStorage.getItem(KC) || ""; } catch (e) { return ""; } }
   function saveBak(se) { try { if (se && se.refresh_token) localStorage.setItem(BAK, JSON.stringify({ a: se.access_token, r: se.refresh_token })); } catch (e) {} }
   function readBak() { try { return JSON.parse(localStorage.getItem(BAK) || "null"); } catch (e) { return null; } }
   function wasKid() { try { return localStorage.getItem("rutin-kodtyp") === "b" || (JSON.parse(localStorage.getItem("rutin-role") || "{}").role === "child"); } catch (e) { return false; } }
@@ -200,7 +201,7 @@
 
   function viewSignedOut() {
     var t = state.tab;
-    if (t === "kid") return show(logo + "<h1>Hej! Skriv din kod</h1><p class=\"gsub\">" + (!state.code && wasKid() ? "Telefonen tappade kopplingen. Be mamma eller pappa trycka på <b>Ny länk</b> vid ditt namn under Familj och inbjudningar, och tryck sen på länken." : "Mamma eller pappa har en kod med sex tecken till dig.") + (state.code ? " Den är redan ifylld, tryck bara på knappen." : "") + "</p>" +
+    if (t === "kid") return show(logo + "<h1>Hej! Skriv din kod</h1><p class=\"gsub\">" + (!state.code && wasKid() ? "Telefonen tappade kopplingen. Skriv din kod igen, den gäller alltid. Mamma eller pappa ser den vid ditt namn under Familj och inbjudningar." : "Mamma eller pappa har en kod med sex tecken till dig.") + (state.code ? " Den är redan ifylld, tryck bara på knappen." : "") + "</p>" +
       '<div class="gcard">' + msgs() + '<label>Din kod<input class="gcode" id="gcode" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" value="' + esc(state.code) + '"></label>' +
       '<button class="gbtn" data-g="kidGo"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Ett ögonblick…" : "Koppla in mig") + "</button></div>" + installTip() +
       '<button class="glink" data-g="tab" data-v="in">Jag är vuxen</button>');
@@ -237,7 +238,7 @@
         h += '<div class="gcard"><h2>' + (inv.role === "child" ? "Kod till barnets telefon" : "Inbjudningskod") + (inv.label ? " – " + esc(inv.label) : "") + "</h2>" +
           '<div class="gbig">' + esc(inv.code) + "</div><p>" + (inv.role === "child"
             ? "Öppna RUTIN på barnets telefon eller platta, tryck <b>Är du barn?</b> och skriv koden. Barnet behöver inget konto."
-            : "Skicka koden eller länken. Den andra vuxna skapar ett konto och skriver koden.") + " Koden går att använda en gång och gäller i 7 dagar.</p>" +
+            : "Skicka koden eller länken. Den andra vuxna skapar ett konto och skriver koden.") + (inv.role === "child" ? " Koden är barnets egen och gäller alltid. Tappar telefonen kopplingen loggar den in sig själv igen, eller så skriver barnet samma kod." : " Koden går att använda en gång och gäller i 7 dagar.") + "</p>" +
           '<div class="grow"><button class="gbtn" data-g="share">Skicka</button><button class="gghost" style="margin-top:0" data-g="copy">Kopiera</button></div>' +
           '<button class="gghost" data-g="invDone">Klar</button></div>';
       } else {
@@ -248,10 +249,12 @@
       }
     }
     if (adult) h += '<button class="gbtn gdone" data-g="famDone">Klart! 🎉</button>';
+    var seenKid = {};
+    mem = mem.filter(function (m) { if (m.role !== "child") return true; var k = (m.label || "").toLowerCase(); if (seenKid[k]) return false; seenKid[k] = 1; return true; });
     h += '<div class="gcard"><h2>I familjen</h2>' + (mem.length ? mem.map(function (m) {
       var self = state.user && m.user_id === state.user.id;
       return '<div class="gmem"><span>' + esc(m.label || (m.role === "child" ? "Barn" : "Vuxen")) + (self ? " <small>(du)</small>" : "") + '</span><small>' + (m.role === "child" ? "Barnets telefon" : "Vuxen") +
-        (adult && m.role === "child" ? ' · <button class="glink" style="display:inline;min-height:0" data-g="relink" data-v="' + esc(m.label || "") + '">Ny länk</button>' : "") + (adult && !self ? ' · <button class="glink" style="display:inline;color:#B3261E;min-height:0" data-g="kick" data-v="' + esc(m.user_id) + '">Ta bort</button>' : "") + "</small></div>";
+        (adult && m.role === "child" ? ((state.kidCodes || {})[(m.label || "").toLowerCase()] ? ' · Kod <b class="gkc">' + esc(state.kidCodes[(m.label || "").toLowerCase()]) + '</b>' : "") + ' · <button class="glink" style="display:inline;min-height:0" data-g="relink" data-v="' + esc(m.label || "") + '">Ny kod/länk</button>' : "") + (adult && !self ? ' · <button class="glink" style="display:inline;color:#B3261E;min-height:0" data-g="kick" data-v="' + esc(m.user_id) + '">Ta bort</button>' : "") + "</small></div>";
     }).join("") : "<p>Laddar…</p>") + "</div>";
     h += installTip() + '<div class="gcard"><button class="gghost" style="margin-top:0" data-g="signOut">' + (isAnon() ? "Koppla bort den här telefonen" : "Logga ut") + "</button></div>";
     show(h);
@@ -282,6 +285,7 @@
   async function loadMembers() {
     var r = await sb.from("members").select("user_id,role,label,created_at").eq("family_id", state.fam.id).order("created_at");
     state.members = r.data || [];
+    try { var ri = await sb.from("invites").select("code,label,role,expires_at").eq("family_id", state.fam.id).eq("role", "child").order("expires_at", { ascending: false }); var kc = {}; (ri.data || []).forEach(function (x) { var k = (x.label || "").toLowerCase(); if (!kc[k]) kc[k] = x.code; }); state.kidCodes = kc; } catch (e) { state.kidCodes = {}; }
   }
 
   document.addEventListener("click", function (e) {
@@ -311,7 +315,7 @@
       return run(async function () {
         if (!state.user) { var r = await sb.auth.signInAnonymously(); if (r.error) throw r.error; state.user = r.data.user; }
         var r2 = await sb.rpc("redeem_invite", { inv_code: code }); if (r2.error) throw r2.error;
-        localStorage.setItem(LSF, r2.data); state.next = loadFamily;
+        localStorage.setItem(LSF, r2.data); try { localStorage.setItem(KC, code); } catch (e) {} state.next = loadFamily;
       }, viewSignedOut);
     }
     if (a === "redeem") {
@@ -324,7 +328,7 @@
       return run(async function () { var r = await sb.rpc("create_family", { fam_name: fam, my_label: lab }); if (r.error) throw r.error; localStorage.setItem(LSF, r.data); state.next = loadFamily; }, viewNoFamily);
     }
     if (a === "signOut") {
-      return run(async function () { await sb.auth.signOut(); localStorage.removeItem(LSF); try { localStorage.removeItem(BAK); localStorage.removeItem("rutin-role"); } catch (e) {} }, function () { location.reload(); });
+      return run(async function () { await sb.auth.signOut(); localStorage.removeItem(LSF); try { localStorage.removeItem(BAK); localStorage.removeItem(KC); localStorage.removeItem("rutin-role"); } catch (e) {} }, function () { location.reload(); });
     }
     if (a === "famDone") { inv = { role: null, code: "", label: "" }; state.err = ""; hide(); try { window.dispatchEvent(new CustomEvent("rutin-famdone")); } catch (e) {} return; }
     if (a === "close") { inv = { role: null, code: "", label: "" }; state.err = ""; return hide(); }
@@ -373,6 +377,7 @@
     sb.auth.getSession().then(async function (r) {
       var se = r.data && r.data.session;
       if (!se) { var b = readBak(); if (b && b.r) { try { var x = await sb.auth.setSession({ access_token: b.a, refresh_token: b.r }); if (!x.error && x.data.session) se = x.data.session; else { var y = await sb.auth.refreshSession({ refresh_token: b.r }); if (!y.error && y.data.session) se = y.data.session; } } catch (e) {} } }
+      if (!se && kidCode()) { show(logo + '<p class="gsub">Kopplar in igen…</p>'); try { var an = await sb.auth.signInAnonymously(); if (!an.error && an.data.session) { var rd = await sb.rpc("redeem_invite", { inv_code: kidCode() }); if (!rd.error) { localStorage.setItem(LSF, rd.data); se = an.data.session; } else { state.code = kidCode(); state.tab = "kid"; state.kidLink = true; } } } catch (e) {} }
       if (se) saveBak(se);
       state.user = se ? se.user : null;
       if (state.user) loadFamily(); else { if (state.code) state.tab = state.kidLink ? "kid" : "up"; viewSignedOut(); if (state.fromLink && state.kidLink && state.code.length === 6) { state.fromLink = false; setTimeout(function () { var b = el && el.querySelector("[data-g=kidGo]"); if (b) b.click(); }, 300); } }
