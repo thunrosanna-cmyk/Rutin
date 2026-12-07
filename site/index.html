@@ -1577,6 +1577,14 @@ html .wherec select,html .wherec .whedit{color:#1F3A52}
 .whreq{display:flex;flex-direction:column;gap:6px;background:#FFF4D6;color:#1F3A52;border-radius:12px;padding:10px 12px;margin:6px 0}.whreq span{font-size:14px}.whreq input{font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid #E2D9CC;background:#fff;color:#1F3A52}
 .whreq.no{background:#FFE4E1}.whreq.ok{background:#DDF3E1}
 .whd u.rq{position:absolute;top:2px;left:3px;width:auto;height:auto;background:#F5B82E;color:#1F3A52;border:0;border-radius:6px;font-size:10px;font-weight:900;text-decoration:none;padding:0 4px}
+</style><style>
+/* 10.1 tydliga dagar */
+html .wherec .whd,html .wherec .whd.jl,html .wherec .whd.jr{margin:3px!important;border-radius:11px!important;overflow:visible!important;box-shadow:inset 0 0 0 1.5px rgba(31,58,82,.08)}
+html .wherec .whd.lov::before{border-radius:11px 11px 0 0}
+html .wherec .whd.jr::after{content:"";position:absolute;right:-7px;top:42%;width:8px;height:16%;background:var(--wc);z-index:0}
+html .wherec .whd small{font-size:11px!important;opacity:.7}
+html .wherec .whd b{font-size:17px!important}
+html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 </style>
 
 
@@ -1624,7 +1632,7 @@ html .wherec select,html .wherec .whedit{color:#1F3A52}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 10.0 · 7 dec";
+const APPVER="App 10.1 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
