@@ -1474,6 +1474,16 @@ html .k2alert.pk.am,html.dk body .k2alert.pk.am{background:#FFD54A!important;fon
 html .k2alert.pk[aria-pressed=true],html.dk body .k2alert.pk[aria-pressed=true]{background:#E3F7EE!important}
 @media (prefers-reduced-motion:reduce){.k2alert.pk.am{animation:none}}
 </style>
+<style>
+html .card.talkc,html.dk body .card.talkc{background:#E6EDF7!important;color:#18212F!important}
+html .card.talkc *,html.dk body .card.talkc *{color:inherit}
+html .card.talkc .muted,html.dk body .card.talkc .muted{color:#5B6676!important}
+html .card.talkc input,html .card.talkc textarea,html.dk body .card.talkc input,html.dk body .card.talkc textarea{background:#fff!important;color:#18212F!important;border:1.5px solid #CBD5E3!important}
+html .card.talkc .item,html.dk body .card.talkc .item{background:#fff!important;border-color:#D6DEEA!important}
+html .card.talkc .btn:not(.primary),html.dk body .card.talkc .btn:not(.primary){background:#fff!important;color:#18212F!important;border-color:#CBD5E3!important}
+html .card.talkc .chip,html.dk body .card.talkc .chip{background:#fff!important;color:#18212F!important}
+</style>
+
 
 
 
@@ -1514,7 +1524,7 @@ html .k2alert.pk[aria-pressed=true],html.dk body .k2alert.pk[aria-pressed=true]{
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.3 · 7 dec";
+const APPVER="App 8.4 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -3151,7 +3161,7 @@ function viewTalk(){
   const open=S.samtal.filter(x=>!x.done).sort((a,b)=>(b.prio?1:0)-(a.prio?1:0)||a.ts-b.ts), done=S.samtal.filter(x=>x.done).sort((a,b)=>b.ts-a.ts).slice(0,15);
   const t=dkey(), next=S.moten.filter(m=>m.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const nx=new Date();nx.setDate(nx.getDate()+3);
-  return `<div class="card"><div class="hello">${ic("schema")}<div><h2>Att prata om när vi ses</h2><p class="small muted">Lägg in saker här när ni kommer på dem, så finns de samlade till nästa gång ni ses.</p></div></div>
+  return `<div class="card talkc"><div class="hello">${ic("schema")}<div><h2>Att prata om när vi ses</h2><p class="small muted">Lägg in saker här när ni kommer på dem, så finns de samlade till nästa gång ni ses.</p></div></div>
     <div class="row"><input type="text" id="tNew" placeholder="T.ex. Sommarens schema, tandläkare, Vincents prov" style="flex:1;min-width:180px"><button class="btn primary" data-a="talkAdd">Lägg till</button></div>
     <div class="chips"><button class="chip" data-a="talkPrio" aria-pressed="${!!ui.talkPrio}">Viktigt</button>${kids().map(k=>`<button class="chip" data-a="talkKid" data-v="${esc(k.id)}" aria-pressed="${ui.talkKid===k.id}">${esc(k.name)}</button>`).join("")}</div>
     <div class="list">${open.length?open.map(x=>`<div class="item"><button class="check" data-a="talkDone" data-id="${esc(x.id)}" role="checkbox" aria-checked="false" aria-label="Pratat om"></button>
