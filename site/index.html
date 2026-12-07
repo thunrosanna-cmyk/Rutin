@@ -1580,7 +1580,7 @@ html.kidl .bnav button[aria-current=page]{color:#E8455F!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 9.2 · 7 dec";
+const APPVER="App 9.3 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1888,7 +1888,9 @@ const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.
 function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
   return`<div class="bavc"><img src="img/baver-tumme.jpg" alt=""><div><b>${esc(msg)}</b>${all?`<span>${done} av ${all} klara idag</span><i class="bavbar"><i style="width:${Math.round(100*done/Math.max(1,all))}%"></i></i>`:""}</div></div>`}
 function autoKid(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.role||H.role()!=="child")return;const lb=(H.label?H.label():"").trim().toLowerCase(),ks=kids(),k=ks.find(x=>(x.name||"").trim().toLowerCase()===lb)||ks.find(x=>lb&&(x.name||"").toLowerCase().startsWith(lb))||(ks.length===1?ks[0]:null);if(!k)return;ui.role="child";ui.child=k.id;ui.adult=null;localStorage.setItem("rutin-role",JSON.stringify({role:"child",child:k.id,adult:null}))}catch(e){}}
-function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
+function isAdmin(){try{const H=HOST();if(!H||!H.role||!H.role())return true;return H.isAdmin?!!H.isAdmin():true}catch(e){return true}}
+function autoAdult(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.role||H.role()!=="adult")return;const lb=(H.label?H.label():"").trim().toLowerCase();if(!lb)return;const as=allAdults(),m=x=>[(x.name||""),(x.label||"")].map(y=>y.trim().toLowerCase()),a=as.find(x=>m(x).includes(lb))||as.find(x=>m(x).some(y=>y&&(y.startsWith(lb)||lb.startsWith(y))));if(!a)return;ui.role="parent";ui.adult=a.id;ui.child=null;localStorage.setItem("rutin-role",JSON.stringify({role:"parent",child:null,adult:a.id}))}catch(e){}}
+function render(){autoKid();autoAdult();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
@@ -3073,7 +3075,7 @@ function summerCard(){const y=summerYear();
     ${(()=>{const sl=skolLov().find(l=>l.id==="sommarlov"&&l.from.startsWith(String(y)));return (sl?`<p class="small" style="margin:0;font-weight:800">🏫 Skolan slutar ${esc(fmtDay(sl.from).replace(/\.$/,""))} är första lovdagen.</p>`:"")+paintCal(sl?sl.from:`${y}-06-01`,`${y}-08-31`,"s"+y,"sommaren")})()}</div>`;
 }
 function viewSchedule(){
-  if(ui.role==="child")return `<div class="row between"><h1>Mina hem</h1><button class="avatarbtn" data-a="logout">${ava(ui.child)}Byt användare</button></div><div class="item phrow" style="margin-bottom:8px">${ava(ui.child)}<div class="grow"><div class="t">Din bild</div><div class="small muted">Välj ett foto på dig själv</div></div>${photoBtn(ui.child,photos()[ui.child]?"Byt":"Ladda upp")}</div>`+packCard()+viewScheduleInner()+contactsCard(true);
+  if(ui.role==="child")return `<div class="row between"><h1>Mina hem</h1>${isAdmin()?`<button class="avatarbtn" data-a="logout">${ava(ui.child)}Byt användare</button>`:""}</div><div class="item phrow" style="margin-bottom:8px">${ava(ui.child)}<div class="grow"><div class="t">Din bild</div><div class="small muted">Välj ett foto på dig själv</div></div>${photoBtn(ui.child,photos()[ui.child]?"Byt":"Ladda upp")}</div>`+packCard()+viewScheduleInner()+contactsCard(true);
   let seg=ui.mh||(isExtra()?"packa":"familj");if(seg==="schema")seg=isExtra()?"packa":"familj";
   const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
   let h=`<h1>Familjen AB</h1><div class="segnav">${segs.map(x=>`<button data-a="mh" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`;
@@ -3298,7 +3300,7 @@ document.addEventListener("click",e=>{
     case"pinback":ui.pin=ui.pin.slice(0,-1);render();break;
     case"pinclear":ui.pin="";render();break;
     case"pincancel":ui.pinMode=false;render();break;
-    case"logout":ui.role=null;ui.child=null;ui.adult=null;ui.study=null;ui.tab=null;try{sessionStorage.removeItem("rutin-role");localStorage.removeItem("rutin-role")}catch(e){}render();break;
+    case"logout":if(!isAdmin()&&ui.role){toast("Du är inloggad som "+(ui.role==="parent"?aname(ui.adult):kname(ui.child))+" 👍");break}ui.role=null;ui.child=null;ui.adult=null;ui.study=null;ui.tab=null;try{sessionStorage.removeItem("rutin-role");localStorage.removeItem("rutin-role")}catch(e){}render();break;
     case"home":ui.child=null;ui.tab="hem";ui.study=null;render();break;
     case"canIt":{const s=S.study.find(x=>x.id===id);if(!s)return;safe(Store.update("study",id,{kan:Date.now()}));notify(s.child,"kan",`${kname(s.child)} säger att hen kan "${s.title}" nu! Förhör gärna eller kör quizet tillsammans.`);celebrate("Grymt!","Mamma eller pappa har fått en notis om att du kan det.",3);render();break}
     case"exRole":ui.exRole=ui.exRole===v?null:v;render();break;

@@ -266,7 +266,7 @@
 
   async function loadFamily() {
     if (!state.user) return viewSignedOut();
-    var r = await sb.from("members").select("family_id,role,label,families(id,name)").eq("user_id", state.user.id);
+    var r = await sb.from("members").select("family_id,role,label,families(id,name,created_by)").eq("user_id", state.user.id);
     if (r.error) { state.tries = (state.tries || 0) + 1; show(logo + '<p class="gsub">Får ingen kontakt just nu. Försöker igen…</p>'); return setTimeout(loadFamily, Math.min(30000, 2000 * state.tries)); }
     state.tries = 0;
     var rows = r.data || [];
@@ -369,7 +369,8 @@
     openFamily: function () { if (!state.fam) return; state.err = ""; state.info = ""; viewFamily(); loadMembers().then(function () { if (el && !el.hidden) viewFamily(); }); },
     familyName: function () { return state.fam ? state.fam.name : ""; },
     role: function () { return state.me ? state.me.role : ""; },
-    label: function () { return state.me ? (state.me.label || "") : ""; }
+    label: function () { return state.me ? (state.me.label || "") : ""; },
+    isAdmin: function () { return !!(state.fam && state.user && state.fam.created_by === state.user.id); }
   };
 
   function boot() {
