@@ -1467,6 +1467,14 @@ html .schedlight .seg2 button[aria-pressed=true],html.dk body .schedlight .seg2 
 .k2wknav b{font-size:17px}.k2wknav button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer}.k2wknav button svg{width:22px;height:22px}
 .k2p{margin-top:-6px}
 </style>
+<style>
+html .k2alert.pk,html.dk body .k2alert.pk{background:#FFF4D6!important;color:#18212F!important}
+html .k2alert.pk.am,html.dk body .k2alert.pk.am{background:#FFD54A!important;font-size:17px;box-shadow:0 0 0 3px #F5B82E,0 6px 14px rgba(245,184,46,.35)!important;animation:kpulse2 1.6s ease-in-out infinite}
+@keyframes kpulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+html .k2alert.pk[aria-pressed=true],html.dk body .k2alert.pk[aria-pressed=true]{background:#E3F7EE!important}
+@media (prefers-reduced-motion:reduce){.k2alert.pk.am{animation:none}}
+</style>
+
 
 
 
@@ -1506,7 +1514,7 @@ html .schedlight .seg2 button[aria-pressed=true],html.dk body .schedlight .seg2 
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.2 · 6 dec";
+const APPVER="App 8.3 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1598,7 +1606,8 @@ const guides=(c=gKid(),k=dkey())=>{const G=guidesRaw(c);if(!c)return G;const tm=
   return G.map(g=>{const chk=g.id==="kvall"?sM:g.id==="morgon"?sT:true;let r=g;if(!chk){const st=g.steps.filter(x=>!SCHOOLSTEP.test(x[1]||""));if(st.length&&st.length<g.steps.length)r={...g,steps:st}}
     const ev=g.id==="kvall"?evM:g.id==="morgon"?evT:[];if(ev.length){const add=ev.map(a=>[SKICON(a),(g.id==="kvall"?"Packa till ":"Ta med till ")+a.title+(a.pack?": "+a.pack:""),3]),steps=[...r.steps];let i=steps.findIndex(x=>/packa väskan/i.test(x[1]||""));i=i<0?Math.min(2,steps.length):i+1;steps.splice(i,0,...add);r={...r,steps}}
     return r})};
-const schoolEvs=(c,k)=>c?actsOn(k,c).filter(a=>atype(a)==="skola"):[];
+const IDH=/idrott|idh\b|gympa|gymnastik/i;
+const schoolEvs=(c,k)=>{if(!c)return[];const ev=actsOn(k,c).filter(a=>atype(a)==="skola");if(!ev.some(a=>IDH.test(a.title||""))&&lessonsFor(c,k).some(x=>IDH.test(typeof x==="string"?x:(x.s||x.title||""))))ev.push({id:"idh-"+k,type:"skola",title:"Idrott",pack:(S.settings.idhPack||"Idrottskläder, skor och handduk"),auto:1});return ev};
 const SKOLEV=[["Simning","🏊","Badkläder, handduk och schampo"],["Skridskor","⛸️","Skridskor, hjälm och varma kläder"],["Utflykt","🥾","Matsäck, vattenflaska och kläder efter väder"],["Idrott ute","🏃","Ombyte och skor för ute"],["Matsäck","🥪","Matsäck och vattenflaska"]];
 const SKICON=a=>/sim|bad/i.test(a.title)?"bottle":/matsäck|utflykt/i.test(a.title)?"snacks":"tshirt";
 function setGuides(next){const c=gKid(),kg={...(S.settings.kguides||{}),[c]:next};S.settings={...S.settings,kguides:kg};return safe(Store.settings({kguides:kg}))}
