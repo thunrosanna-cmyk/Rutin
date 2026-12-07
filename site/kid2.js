@@ -146,6 +146,7 @@ window.__K2 = function (A) {
       <div class="k2h"><span class="k2av">${ava(c)}</span><div class="k2ht"><h1>Hej ${esc(kname(c))}!</h1><p>Idag är det ${esc(date)} · ${esc(hosTxt(w.a))}</p></div>
         <button class="k2icon" data-a="k2notis" aria-label="Notiser">${li("bell")}${unread ? `<i class="k2dot"></i>` : ""}</button></div>
       <div class="k2seg"><button aria-pressed="true">Idag</button><button data-a="tab" data-v="vecka">Vecka</button><button data-a="tab" data-v="skola">Planera</button></div>`;
+    if (A.helloFor) { const hh = A.helloFor(c); h += `<div class="k2hello">${hh.by ? `<b>💬 ${esc(hh.by)}:</b> ` : ""}${esc(hh.text)}</div>`; }
     // Dagens mål
     const gs = goalsToday(c, k), md = l.mal || [];
     h += `<div class="k2goal"><div class="k2gs">${li("sun", "sun")}</div><div class="k2gl"><b>Dagens mål</b>${gs.map(([id, t]) => `<button class="k2gc" data-a="k2mal" data-v="${esc(id)}" aria-pressed="${md.includes(id)}"><span>${md.includes(id) ? li("check") : ""}</span>${esc(t)}</button>`).join("")}</div></div>`;

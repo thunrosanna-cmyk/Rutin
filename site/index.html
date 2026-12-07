@@ -1483,6 +1483,22 @@ html .card.talkc .item,html.dk body .card.talkc .item{background:#fff!important;
 html .card.talkc .btn:not(.primary),html.dk body .card.talkc .btn:not(.primary){background:#fff!important;color:#18212F!important;border-color:#CBD5E3!important}
 html .card.talkc .chip,html.dk body .card.talkc .chip{background:#fff!important;color:#18212F!important}
 </style>
+<style>
+.kc2hello{width:100%;border:1.5px dashed #F5C66B;background:#FFF8E6;color:#7A4B00;border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;font-weight:700;text-align:left;margin-top:6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc2hellof{display:flex;flex-direction:column;gap:6px;margin-top:6px}.kc2hellof input{font-size:15px!important;padding:8px 10px!important;border-radius:10px!important;background:#fff!important;color:#18212F!important;border:1.5px solid #DCE2EA!important}
+.kc2hellof .chip{font-size:12px!important;padding:4px 8px!important;min-height:0!important;background:#FFF8E6!important;color:#18212F!important;border-color:#F5C66B!important}
+.k2hello{margin:10px 0 2px;background:#FFF4D6;border:2px solid #F5C66B;border-radius:18px;padding:12px 14px;font-size:17px;font-weight:700;color:#18212F;line-height:1.3;position:relative}
+.k2hello b{color:#B45309}
+</style>
+<style>
+html .card.dincard .mine,html.dk body .card.dincard .mine{flex:1 1 100%;background:#FFE08A!important;color:#18212F!important;border-radius:12px!important;padding:6px 10px!important;font-size:14px!important;font-weight:800;margin-top:2px}
+html .card.dincard .djob.me,html.dk body .card.dincard .djob.me{background:#3DBE8B!important;border-color:#3DBE8B!important;color:#fff!important}
+html .card.dincard .djob.me b,html.dk body .card.dincard .djob.me b{color:#fff!important}
+html .card.dincard span.djob,html.dk body .card.dincard span.djob{white-space:normal!important;overflow:visible!important}
+html .card.dincard span.djob b,html.dk body .card.dincard span.djob b{overflow:visible!important;text-overflow:clip!important}
+</style>
+
+
 
 
 
@@ -1524,7 +1540,7 @@ html .card.talkc .chip,html.dk body .card.talkc .chip{background:#fff!important;
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.4 · 7 dec";
+const APPVER="App 8.6 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1658,7 +1674,7 @@ function nudge(c){const h=new Date().getHours(),k=kid(c),l=getLog(c)||{};
   if(h<18)return[l.traning==="good"?"bottle":"traning",l.traning==="good"?"Bra tränat! Drick vatten nu.":"Rör på dig en stund. Kolla Guider om du har träning."];
   if(h<20)return["plate","Middag och sedan läxor om du har några."];
   return["somn","Snart läggdags. Kör Kvällen-guiden."];}
-const CHEER=["Toppen!","Snyggt!","Bra jobbat!","Grymt!","Kanon!","Superbra!"];
+const CHEER=["Yeyy!!! 🎉","Magiskt bra! ✨","Duktig du är! ⭐","Grymt jobbat! 💪","Wow, vad bra! 🌟","Snyggt! 🙌","Du är en stjärna! ⭐","Kanon! 🚀","Superbra! 💛","Heja dig! 🥳"];
 const cheer=()=>CHEER[Math.floor(Math.random()*CHEER.length)];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1868,7 +1884,7 @@ function render(){autoKid();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.r
   gamCheck();
   setTimeout(lateCheck,0);
 }
-let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,schoolEvs,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
+let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,schoolEvs,helloFor,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
 const APPLINK=location.origin+location.pathname.replace(/index\.html$/,"");const HOST=()=>window.RUTIN_HOST||null;
 const slug=(n,taken)=>{const b=(n||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")||"person";let id=b,i=2;while(taken.includes(id))id=b+i++;return id};
 function obInit(){if(!ui.ob)ui.ob={step:0,fam:S.settings.familyName||(HOST()&&HOST().familyName&&HOST().familyName())||"",adults:allAdults().map(a=>({...a})),kids:kids().map(k=>({...k})),pattern:{...pat()}};return ui.ob}
@@ -2871,6 +2887,10 @@ function weekendCard(){if(ui.role!=="parent"||ui.child||isExtra())return "";cons
       ${its.length?its.map(x=>`<div class="wki">${x.t?`<b>${esc(tdot(x.t))}</b>`:""}<span>${esc(x.title)}</span><small>${esc(x.who.map(kname).join(", "))}</small></div>`).join(""):`<div class="wki wki0">Inget inlagt än</div>`}</div>`}).join("");
   return `<div class="card wkcard"><h2>Har ni bokat något för barnen i helgen?</h2><p class="small" style="margin:0">Kompisträff, aktivitet, kalas eller annat? Lägg in så ser barnen det också.</p>${rows}<button class="btn small ghost" data-a="wkHide" data-v="${wk}" style="align-self:center">Klart för den här helgen</button></div>`}
 function kidRutRel(c,k){const acts=actsOn(k,c);return guides(c,k).filter(g=>g.id==="efter"?schoolOn(c,k):g.id==="traning"?acts.some(a=>atype(a)==="traning"):true)}
+const HELLO={morgon:["Godmorgon! Idag blir en bra dag ☀️","Godmorgon, stjärna! Ett steg i taget 💛","Hej sömntuta! Du fixar det här 💪","Godmorgon! Du är grym 🌟"],dag:["Heja dig! Du är på gång 🙌","Snyggt jobbat hittills! ✨","Du är grym, glöm inte det 💛"],kvall:["Bra jobbat idag! 🌙","Mysig kväll, du har gjort ett bra jobb ⭐","Snart dags att vila, duktig du är 💤"]};
+function helloFor(c){const h=(S.settings.hello||{})[c];if(h&&h.date===dkey()&&h.text){const a=adults().find(x=>x.id===h.by)||allAdults().find(x=>x.id===h.by);return{text:h.text,by:a?(a.label||a.name):""}}const hr=new Date().getHours(),L=hr<10?HELLO.morgon:hr<17?HELLO.dag:HELLO.kvall;return{text:L[new Date().getDate()%L.length],by:""}}
+function helloEdit(c){const h=(S.settings.hello||{})[c],cur=h&&h.date===dkey()?h.text:"";if(ui.helloK!==c)return `<button class="kc2hello" data-a="helloOpen" data-v="${esc(c)}">💬 ${cur?"Hälsning: "+esc(cur):"Skriv en glad hälsning"}</button>`;
+  return `<div class="kc2hellof"><input id="hello-${esc(c)}" maxlength="80" value="${esc(cur)}" placeholder="T.ex. Godmorgon! Du är grym 💛"><div class="chips">${["Godmorgon! Du är grym 💛","Lycka till idag! 🍀","Jag är stolt över dig ⭐"].map(t=>`<button class="chip" data-a="helloPick" data-v="${esc(c)}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row"><button class="btn hfsave" data-a="helloSave" data-v="${esc(c)}">Skicka</button><button class="btn ghost" data-a="helloOpen" data-v="">Avbryt</button></div></div>`}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
   return `<div class="kc2s" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"160px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
     const up=isT?its.find(x=>(x.e?toMin(x.e):toMin(x.t)+1)>nowm):null,nx=up?null:kidNext(kd.id,k);
@@ -2881,7 +2901,7 @@ function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
       <div class="kc2sec"><h4>Idag</h4>${rows||`<div class="kc2free">Ledig dag 🌤️</div>`}</div>
       ${up?`<div class="kc2next"><small>Nästa</small><b>${esc(tdot(up.t))} ${esc(up.title)}</b></div>`:nx?`<div class="kc2next"><small>Nästa</small><b>${esc(fmtDay(nx.k).replace(/\.$/,""))} ${esc(tdot(nx.it.t))} · ${esc(nx.it.title)}</b></div>`:""}
       ${R?`<div class="kc2sec"><h4>Rutiner</h4><div class="kc2gs">${R}</div></div>`:""}
-      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse</button></div>`}).join("")}</div>`}
+      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse</button>${helloEdit(kd.id)}</div>`}).join("")}</div>`}
 /* ---------- food: wishes, dinners and kitchen helpers ---------- */
 const dinnerTime=k=>(k&&(dinnerOn(k)||{}).time)||S.settings.dinnerTime||"17:30";
 const dinnerOn=k=>S.middag.find(m=>m.id===k||m.date===k)||null;
@@ -2910,7 +2930,7 @@ function viewMat(){
   h+=`<div class="card plan dincard"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">${P?"Tryck 🍳 🍽️ 🧽 för vem som lagar, dukar och diskar. Tryck på tiden för att ändra just den dagen.":"Det här blir det till middag."} ${P?"Vanlig tid":"Middag"} kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>${P&&!isExtra()&&otherAdult(ui.adult).id?(()=>{const on=(S.settings.matShare||{})[ui.adult]!==false,oa=otherAdult(ui.adult);return `<button class="mshare" data-a="matShare" aria-pressed="${on}"><span class="cb">${on?"✓":""}</span>Visa mina middagar för ${esc((oa.label||oa.name||"").toLowerCase())}</button>`})():""}
     <datalist id="foods">${[...new Set([...FOODS,...wishes.map(x=>x.text)])].map(f=>`<option value="${esc(f)}"></option>`).join("")}</datalist><div class="list">${wk.map(d=>{const m0=dinnerOn(d.k)||{},m=P&&m0.by&&m0.by!==ui.adult&&adults().some(a=>a.id===m0.by)&&(S.settings.matShare||{})[m0.by]===false?{}:m0,wo=whoOn(d.k).a,open=P&&ui.matEdit===d.k,lab=d.label.charAt(0).toUpperCase()+d.label.slice(1,3),mine=!P&&c?jobTxt(m,c):"";
       const jobs=[["cook","🍳","Laga"],["set","🍽️","Duka"],["disk","🧽","Disk"]].map(([k,e,l])=>{const v=k==="cook"?(m.cook||[]):(m[k]?[m[k]]:[]),me=!P&&c&&v.includes(c),who=v.length?v.map(pname).join(" + "):"ingen";
-        return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att välja">${e} <span class="jl">${l==="Disk"?"Diskar":l==="Laga"?"Lagar":"Dukar"}</span> <b>${esc(v.length?v.map(pname).join(" + "):"Välj")}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}">${e} ${l}: <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
+        return P?`<button class="djob ${v.length?"on":""}" data-a="dinJob" data-v="${d.k}" data-c="${k}" aria-label="${l}: ${esc(who)}. Tryck för att välja">${e} <span class="jl">${l==="Disk"?"Diskar":l==="Laga"?"Lagar":"Dukar"}</span> <b>${esc(v.length?v.map(pname).join(" + "):"Välj")}</b></button>`:!v.length?"":`<span class="djob on ${me?"me":""}" title="${l}">${e} <b>${esc(me?"Du!":who)}</b></span>`}).join("")+(m.clear?`<span class="djob on">Dukar av: <b>${esc(pname(m.clear))}</b></span>`:"");
       return `<div class="dinrow ${d.k===t?"today":""} ${pcls(wo)}"><div class="dd"><b>${esc(lab)}</b><span>${d.d}</span><i class="dwho">${wo==="both"||wo==="split"?"Båda":esc((adults().find(a=>a.id===wo)||{}).label||"").slice(0,5)}</i></div><div class="grow"><div class="dinwrite"><span class="femo">${m.dish?femo(m.dish):"🍽️"}</span>${P?`<input type="text" class="dinin" data-din="${d.k}" value="${esc(m.dish||"")}" placeholder="Skriv middag…" list="foods" aria-label="Middag ${esc(fmtDay(d.k))}" enterkeyhint="done"><input type="time" class="dtime ${m.time?"own":""}" data-din="${d.k}" data-f="time" value="${esc(m.time||dinnerTime())}" aria-label="Middagstid ${esc(fmtDay(d.k))}">`:`<b class="dinro">${esc(m.dish||"Inte bestämt än")}</b><small class="dtro">${esc(tdot(dinnerTime(d.k)))}</small>`}</div><div class="jobs">${jobs}</div>${mine?`<div class="mine">${esc(mine.charAt(0).toUpperCase()+mine.slice(1))}!</div>`:""}</div>${xmeals(d,m,P)}</div>
       ${open?`<div class="dayedit" id="matedit"><div class="row"><label for="dinFru" style="flex:1;min-width:120px">Frukost<input type="text" id="dinFru" value="${esc(m.fru||"")}" placeholder="T.ex. gröt"></label><label for="dinLun" style="flex:1;min-width:120px">Lunch<input type="text" id="dinLun" value="${esc(m.lun||"")}" placeholder="Tomt = skollunch"></label></div><label for="dish">Middag<input type="text" id="dish" value="${esc(m.dish||"")}" list="foods" placeholder="T.ex. Tacos"></label>
         <b>Hjälper till att laga</b><div class="chips">${people.map(p=>`<button class="chip" data-a="dinCook" data-v="${esc(p.id)}" aria-pressed="${(ui.dinCook||m.cook||[]).includes(p.id)}">${esc(p.n)}</button>`).join("")}</div>
@@ -3294,6 +3314,9 @@ document.addEventListener("click",e=>{
     case"qaKid":qaKeep();ui.qa.child=v;render();break;
     case"qaSkol":{qaKeep();const e=SKOLEV.find(x=>x[0]===v);ui.qa.title=v;if(e&&(!ui.qa.pack||SKOLEV.some(x=>x[2]===ui.qa.pack)))ui.qa.pack=e[2];render();break}
     case"matShare":{const ms={...(S.settings.matShare||{})};ms[ui.adult]=ms[ui.adult]===false;S.settings={...S.settings,matShare:ms};safe(Store.settings({matShare:ms}));toast(ms[ui.adult]?"Den andra föräldern ser dina middagar":"Dina middagar visas bara för dig");render();break}
+    case"helloOpen":ui.helloK=v||null;render();if(v){const el=$("#hello-"+v);el&&el.focus()}break;
+    case"helloPick":{const el=$("#hello-"+v);if(el)el.value=b.dataset.t;break}
+    case"helloSave":{const el=$("#hello-"+v),t=(el?el.value:"").trim().slice(0,80),hh={...(S.settings.hello||{})};if(t)hh[v]={text:t,date:dkey(),by:ui.adult};else delete hh[v];S.settings={...S.settings,hello:hh};safe(Store.settings({hello:hh}));ui.helloK=null;toast(t?kname(v)+" ser hälsningen på sin startsida":"Hälsningen är borttagen");render();break}
     case"qaRep":qaKeep();ui.qa.rep=!!v;render();break;
     case"qaClose":ui.qa=null;render();break;
     case"lesView":ui.lesView=Number(v);render();break;
