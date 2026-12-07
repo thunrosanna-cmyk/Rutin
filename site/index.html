@@ -1524,6 +1524,15 @@ html .kc2req .btn:not(.hfsave),html.dk body .kc2req .btn:not(.hfsave){background
 #k2pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:9999;background:#FFD54A;color:#18212F;font-weight:900;font-size:26px;padding:18px 26px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.25);text-align:center;max-width:86vw}
 #k2pop.on{animation:k2pop 1.4s ease-out}
 @keyframes k2pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+</style><style>
+/* 9.1 kul färg för barn + nav i linje */
+.bnav button:not(.k2plus) svg{box-sizing:content-box!important;padding:4px 12px!important;border-radius:12px!important;background:transparent}
+.bnav button[aria-current=page]:not(.k2plus) svg{background:var(--accent-soft)!important}
+html.kidl{--accent:#FF6B5E!important;--accent-ink:#fff!important;--accent-soft:#FFE3DD!important;--kfun:linear-gradient(135deg,#FF9A5A,#FF5E8E)}
+html.kidl .k2seg button[aria-pressed=true],html.kidl .k2days button[aria-pressed=true],html.kidl .k2main,html.kidl .k2goals button[aria-pressed=true]{background:var(--kfun)!important;color:#fff!important;box-shadow:0 6px 16px rgba(255,94,142,.3)}
+html.kidl .k2nav button.k2plus svg{background:var(--kfun)!important;box-shadow:0 6px 16px rgba(255,94,142,.35)!important}
+html.kidl .k2days button[aria-pressed=true] *{color:#fff!important}
+html.kidl .bnav button[aria-current=page]{color:#E8455F!important}
 </style>
 
 
@@ -1571,7 +1580,7 @@ html .kc2req .btn:not(.hfsave),html.dk body .kc2req .btn:not(.hfsave){background
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 9.0 · 7 dec";
+const APPVER="App 9.1 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1873,7 +1882,7 @@ function journeySvg(c){
 /* ---------- shell ---------- */
 const LOOKS={small:"7–10 år: mer bäver, större bilder",mid:"11–14 år: färgglad, bävern som coach",teen:"15–18 år: stilren och diskret"};
 const kidLook=()=>ui.role==="child"||(ui.role==="parent"&&!!ui.child&&ui.tab==="hem");
-function applyLook(){{const kl=kidLook();if(window.__kidLight!==kl){window.__kidLight=kl;window.RUTIN_THEME&&RUTIN_THEME.apply&&RUTIN_THEME.apply()}}const H=document.documentElement,k=ui.role==="child"&&ui.child?kid(ui.child):null;["st-small","st-mid","st-teen","st-par","nobav"].forEach(x=>H.classList.remove(x));
+function applyLook(){{const kl=kidLook();if(window.__kidLight!==kl){window.__kidLight=kl;window.RUTIN_THEME&&RUTIN_THEME.apply&&RUTIN_THEME.apply()}}const H=document.documentElement,k=ui.role==="child"&&ui.child?kid(ui.child):null;["st-small","st-mid","st-teen","st-par","nobav"].forEach(x=>H.classList.remove(x));H.classList.toggle("kidl",!!kidLook());
   if(k){const lk=LOOKS[k.look]?k.look:"mid";H.classList.add("st-"+lk);if(lk==="teen"?!k.bav:k.bav===false)H.classList.add("nobav")}else if(ui.role==="parent")H.classList.add("st-par")}
 const PEPP={morgon:["Ett steg i taget. Du fixar det!","Bra start ger en bra dag.","Börja med det lättaste."],dag:["Snyggt jobbat hittills!","Ta en paus och drick vatten.","Du är på gång!"],kvall:["Bra jobbat idag!","Lugn kväll, bra sömn.","Imorgon är en ny chans."]};
 function bavCard(c,done,all){const H=document.documentElement;if(H.classList.contains("nobav"))return"";const hr=new Date().getHours(),set=hr<10?PEPP.morgon:hr<18?PEPP.dag:PEPP.kvall,msg=all&&done>=all?"Allt klart! Du är grym!":set[new Date().getDate()%set.length];
