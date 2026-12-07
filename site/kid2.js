@@ -232,7 +232,8 @@ window.__K2 = function (A) {
   }
 
   /* ---------- Mål ---------- */
-  const goalsOf = c => { const g = (S.settings.kidGoals || {})[c]; return Array.isArray(g) && g.length ? g : [{ id: "trana", text: "Träna", per: 3 }, { id: "lasa", text: "Läsa", per: 4 }, { id: "nyttigt", text: "Äta nyttigt", per: 5 }]; };
+  const goalsOf = c => { const g = (S.settings.kidGoals || {})[c]; return Array.isArray(g) ? g : []; };
+  const GEX = [["Träning", 3], ["Bädda sängen", 7], ["Städa rummet", 1], ["Hjälpa mamma", 2], ["Hjälpa pappa", 2], ["Bara socker på lördagar!", 7], ["Vara aktiv ute", 3], ["Dammsuga", 1], ["Städa toaletten", 1], ["Gå ut med soporna", 2], ["Panta", 1]];
   function weekCount(c, gid) { return weekDays(0).filter(d => { const l = getLog(c, d.k); return l && (l.gd || {})[gid]; }).length; }
   function viewGoals(c) {
     const G = goalsOf(c), tot = G.reduce((s, g) => s + g.per, 0), got = G.reduce((s, g) => s + Math.min(g.per, weekCount(c, g.id)), 0);
@@ -241,8 +242,9 @@ window.__K2 = function (A) {
     return `<div class="k2"><div class="k2top"><h1>${li("trophy", "tr")} Mina mål</h1></div>
       <div class="k2ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${pct}%</text></svg>
         <div><small>Veckans mål</small><b>${got} av ${tot}</b><p>Tryck på ett mål när du har gjort det idag.</p></div></div>
-      <div class="k2gl2">${G.map(g => { const n = weekCount(c, g.id), on = !!today[g.id]; return `<button class="k2gr ${on ? "ok" : ""}" data-a="k2gd" data-v="${esc(g.id)}" aria-pressed="${on}"><span class="k2c">${on ? li("check") : ""}</span><span class="k2st">${esc(g.text)} ${g.per} ggr</span><small>${Math.min(n, g.per)}/${g.per}</small></button>`; }).join("")}</div>
-      <div class="k2new"><input id="k2gtxt" placeholder="Nytt mål, t.ex. Läsa 20 min" maxlength="40"><select id="k2gper" aria-label="Gånger per vecka">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option ${n === 3 ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="k2gl2">${G.length ? G.map(g => { const n = weekCount(c, g.id), on = !!today[g.id]; return `<div class="k2grw"><button class="k2gr ${on ? "ok" : ""}" data-a="k2gd" data-v="${esc(g.id)}" aria-pressed="${on}"><span class="k2c">${on ? li("check") : ""}</span><span class="k2st">${esc(g.text)} <small>${g.per === 7 ? "varje dag" : g.per + " ggr/vecka"}</small></span><small>${Math.min(n, g.per)}/${g.per}</small></button><button class="k2gx" data-a="k2gdel" data-v="${esc(g.id)}" aria-label="Ta bort ${esc(g.text)}">×</button></div>`; }).join("") : `<p class="k2none">Välj dina egna mål! Tryck på ett exempel nedan eller skriv ett eget.</p>`}</div>
+      <h2 class="k2h2">Tryck för att lägga till</h2><div class="k2gex">${GEX.filter(([t]) => !G.some(g => g.text === t)).map(([t, n]) => `<button data-a="k2gex" data-v="${esc(t)}" data-n="${n}">＋ ${esc(t)}</button>`).join("")}</div>
+      <h2 class="k2h2">Eget mål</h2><div class="k2new"><input id="k2gtxt" placeholder="T.ex. Läsa 20 min" maxlength="40"><label class="k2per"><select id="k2gper" aria-label="Gånger per vecka">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${n === 3 ? "selected" : ""}>${n === 7 ? "Varje dag" : n + " ggr/v"}</option>`).join("")}</select></label></div>
       <button class="k2main" data-a="k2gadd">Lägg till mål ${li("plus")}</button>
       <h2 class="k2h2">${li("star")} Belöningar</h2>${gamCard(c)}</div>`;
   }
@@ -360,6 +362,8 @@ window.__K2 = function (A) {
         if (!on) { if (d.length >= g.steps.length) { celebrate(`${g.title} klar!`, cheer() + " Du fixade alla steg!", 3); notify(c, "guide", `${kname(c)} klarade "${g.title}"!`); } else { toast(cheer()); plusOne(1); } }
         return true; }
       case "k2gd": { const l = getLog(c) || {}, gd = { ...(l.gd || {}) }; gd[v] = !gd[v]; if (!gd[v]) delete gd[v]; setLog(c, { gd }); if (gd[v]) { toast(cheer()); plusOne(1); } return true; }
+      case "k2gex": { const all = { ...(S.settings.kidGoals || {}) }; all[c] = [...goalsOf(c), { id: "g" + Date.now().toString(36), text: v.slice(0, 40), per: Number(b.dataset.n) || 3 }]; S.settings = { ...S.settings, kidGoals: all }; safe(Store.settings({ kidGoals: all })); toast("Yeyy! " + v + " är ditt mål 🎉"); render(); return true; }
+      case "k2gdel": { const all = { ...(S.settings.kidGoals || {}) }; all[c] = goalsOf(c).filter(g => g.id !== v); S.settings = { ...S.settings, kidGoals: all }; safe(Store.settings({ kidGoals: all })); render(); return true; }
       case "k2gadd": { const el = document.getElementById("k2gtxt"), t = el ? el.value.trim() : ""; if (!t) { if (el) el.focus(); return true; }
         const per = Number(document.getElementById("k2gper").value) || 3, all = { ...(S.settings.kidGoals || {}) }; all[c] = [...goalsOf(c), { id: "g" + Date.now().toString(36), text: t.slice(0, 40), per }];
         safe(Store.settings({ kidGoals: all })); toast("Målet är tillagt"); return true; }
