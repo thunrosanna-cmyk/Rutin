@@ -1514,6 +1514,18 @@ html .card.dincard span.djob b,html.dk body .card.dincard span.djob b{overflow:v
 .kc2req .row{gap:6px;flex-wrap:wrap}.kc2req .btn{min-height:0!important;padding:6px 10px!important;font-size:13px!important}
 html .kc2req .btn:not(.hfsave),html.dk body .kc2req .btn:not(.hfsave){background:#fff!important;border:1px solid #DCE2EA!important}
 </style>
+<style>
+/* 9.0 routine list readable in night mode, arrows, pop */
+.k2rut.night .k2step.sm:not(.ok){background:rgba(255,255,255,.14)!important;color:#fff!important}
+.k2rut.night .k2step.sm:not(.ok) .k2st{color:#fff!important;opacity:1!important}.k2rut.night .k2step.sm:not(.ok) small{color:#C9D6E6!important}
+.k2rut.night .k2step.big:not(.now):not(.ok){background:rgba(255,255,255,.1)!important}
+.k2step.sm{font-size:15px!important;padding:8px 12px!important}
+.k2arrow{text-align:center;font-size:20px;line-height:1;margin:-4px 0;color:#3DBE8B;font-weight:900}
+#k2pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:9999;background:#FFD54A;color:#18212F;font-weight:900;font-size:26px;padding:18px 26px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.25);text-align:center;max-width:86vw}
+#k2pop.on{animation:k2pop 1.4s ease-out}
+@keyframes k2pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+</style>
+
 
 
 
@@ -1559,7 +1571,7 @@ html .kc2req .btn:not(.hfsave),html.dk body .kc2req .btn:not(.hfsave){background
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.9 · 7 dec";
+const APPVER="App 9.0 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1693,7 +1705,7 @@ function nudge(c){const h=new Date().getHours(),k=kid(c),l=getLog(c)||{};
   if(h<18)return[l.traning==="good"?"bottle":"traning",l.traning==="good"?"Bra tränat! Drick vatten nu.":"Rör på dig en stund. Kolla Guider om du har träning."];
   if(h<20)return["plate","Middag och sedan läxor om du har några."];
   return["somn","Snart läggdags. Kör Kvällen-guiden."];}
-const CHEER=["Yeyy!!! 🎉","Magiskt bra! ✨","Duktig du är! ⭐","Grymt jobbat! 💪","Wow, vad bra! 🌟","Snyggt! 🙌","Du är en stjärna! ⭐","Kanon! 🚀","Superbra! 💛","Heja dig! 🥳"];
+const CHEER=["Grymt bra jobbat! 💪","Yeyy!!! 🎉","Magiskt bra! ✨","Duktig du är! ⭐","Grymt jobbat! 💪","Wow, vad bra! 🌟","Snyggt! 🙌","Du är en stjärna! ⭐","Kanon! 🚀","Superbra! 💛","Heja dig! 🥳"];
 const cheer=()=>CHEER[Math.floor(Math.random()*CHEER.length)];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

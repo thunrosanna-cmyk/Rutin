@@ -110,6 +110,7 @@ window.__K2 = function (A) {
   const TONE = { school: "sky", dumbbell: "mint", food: "rose", bowl: "rose", book: "lilac", game: "sun", bed: "lilac2", people: "sun", alarm: "sky", car: "peach", bus: "peach", shoe: "peach" };
   A.li = li;
 
+  function pop(t) { let el = document.getElementById("k2pop"); if (!el) { el = document.createElement("div"); el.id = "k2pop"; document.body.appendChild(el); } el.textContent = t; el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); clearTimeout(pop.t); pop.t = setTimeout(() => el.classList.remove("on"), 1400); }
   /* ---------- dagens rader ---------- */
   function dayItems(c, k) {
     const acts = actsOn(k, c), les = lessonsFor(c, k), din = dinnerOn(k), out = [];
@@ -209,7 +210,7 @@ window.__K2 = function (A) {
     else if (dn) foot = `<div class="k2foot ok">${li("star")}<div><b>Bra jobbat!</b><small>Ta nästa steg →</small></div></div>`;
     return `<div class="k2 k2rut ${night ? "night" : ""}"><button class="k2back" data-a="k2rut" data-v="" aria-label="Tillbaka">${li("back")}</button>
       <div class="k2rh"><div><h1>${esc(g.title)}</h1><p>${dn} av ${n} klara${dn < n ? ` · ca ${g.steps.filter((_, j) => !done.includes(j)).reduce((t, x) => t + est(x), 0)} min kvar` : ""}</p><i class="k2bar"><i style="width:${Math.round(100 * dn / n)}%"></i></i></div>${document.documentElement.classList.contains("nobav") ? "" : `<img src="${bavSrc(c)}" alt="">`}</div>
-      <div class="k2steps">${(() => { const open = g.steps.map((_, j) => j).filter(j => !done.includes(j)), big = open.slice(0, 3); return g.steps.map((s, j) => { const ok = done.includes(j), sz = ok ? "sm" : j === big[0] ? "big now" : big.includes(j) ? "big" : "sm"; return `<button class="k2step ${ok ? "ok" : ""} ${sz}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span><span class="k2ich t${j % 6}">${li(lic(s[0], s[1]))}</span><span class="k2st">${esc(s[1])}</span><small class="k2min">${ok ? "Klar!" : sz === "big now" ? "👆 Tryck när klar" : "ca " + est(s) + " min"}</small></button>`; }).join(""); })()}</div>
+      <div class="k2steps">${(() => { const open = g.steps.map((_, j) => j).filter(j => !done.includes(j)), big = open.slice(0, 3); return g.steps.map((s, j) => { const ok = done.includes(j), sz = ok ? "sm" : j === big[0] ? "big now" : big.includes(j) ? "big" : "sm"; return `<button class="k2step ${ok ? "ok" : ""} ${sz}" data-a="k2tog" data-g="${esc(g.id)}" data-v="${j}" aria-pressed="${ok}"><span class="k2c">${ok ? li("check") : ""}</span><span class="k2ich t${j % 6}">${li(lic(s[0], s[1]))}</span><span class="k2st">${esc(s[1])}</span><small class="k2min">${ok ? "Klar!" : sz === "big now" ? "👆 Tryck när klar" : "ca " + est(s) + " min"}</small></button>` + (big.includes(j) && j !== big[big.length - 1] ? `<div class="k2arrow" aria-hidden="true">↓</div>` : ""); }).join(""); })()}</div>
       ${foot}</div>`;
   }
 
@@ -360,7 +361,7 @@ window.__K2 = function (A) {
       case "k2mal": { const l = getLog(c) || {}, m = [...(l.mal || [])], on = m.includes(v); setLog(c, { mal: on ? m.filter(x => x !== v) : [...m, v] }); if (!on) { toast(cheer()); plusOne(1); } return true; }
       case "k2tog": { const g = guides().find(x => x.id === b.dataset.g), i = Number(v), l = getLog(c) || {}, pr = { ...(l.guides || {}) }; let d = [...(pr[g.id] || [])];
         const on = d.includes(i); d = on ? d.filter(x => x !== i) : [...d, i]; pr[g.id] = d; setLog(c, { guides: pr });
-        if (!on) { if (d.length >= g.steps.length) { celebrate(`${g.title} klar!`, cheer() + " Du fixade alla steg!", 3); notify(c, "guide", `${kname(c)} klarade "${g.title}"!`); } else { toast(cheer()); plusOne(1); } }
+        if (!on) { if (d.length >= g.steps.length) { celebrate(`${g.title} klar!`, cheer() + " Du fixade alla steg!", 3); notify(c, "guide", `${kname(c)} klarade "${g.title}"!`); } else { pop(cheer()); plusOne(1); } }
         return true; }
       case "k2gd": { const l = getLog(c) || {}, gd = { ...(l.gd || {}) }; gd[v] = !gd[v]; if (!gd[v]) delete gd[v]; setLog(c, { gd }); if (gd[v]) { toast(cheer()); plusOne(1); } return true; }
       case "k2gex": { const all = { ...(S.settings.kidGoals || {}) }; all[c] = [...goalsOf(c), { id: "g" + Date.now().toString(36), text: v.slice(0, 40), per: Number(b.dataset.n) || 3 }]; S.settings = { ...S.settings, kidGoals: all }; safe(Store.settings({ kidGoals: all })); toast("Yeyy! " + v + " är ditt mål 🎉"); render(); return true; }
