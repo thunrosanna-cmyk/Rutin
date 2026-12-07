@@ -1504,6 +1504,17 @@ html .card.dincard span.djob b,html.dk body .card.dincard span.djob b{overflow:v
 .k2new{display:flex!important;gap:8px!important;align-items:stretch}.k2new input{flex:1 1 auto!important;width:auto!important;min-width:0!important;font-size:16px!important;padding:12px!important;border-radius:14px!important;background:#fff!important;border:1.5px solid #E2D9CC!important}
 .k2new .k2per{flex:0 0 112px;display:flex}.k2new select{width:100%!important;font-size:15px!important;border-radius:14px!important;background:#fff!important;border:1.5px solid #E2D9CC!important;padding:0 8px!important}
 </style>
+<style>
+.k2gwrap{display:flex;flex-direction:column;gap:4px}
+.k2rew{margin:0 40px 2px 10px;font-size:13px;font-weight:700;background:#FFF4D6;border-radius:10px;padding:6px 10px;color:#7A4B00}.k2rew.ok{background:#E3F7EE;color:#1E7F59}.k2rew.nej{background:#F3F4F6;color:#6B7585}
+.k2rewb{margin:0 40px 2px 10px;border:1.5px dashed #F5C66B;background:transparent;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:#7A4B00;text-align:left;cursor:pointer}
+.k2rewf{display:flex;gap:6px;margin:0 40px 2px 10px}.k2rewf input{flex:1;min-width:0;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid #E2D9CC;background:#fff}.k2rewf .k2main{width:auto;padding:8px 14px;min-height:0}
+.kc2req{display:flex;flex-direction:column;gap:6px;margin-top:6px;background:#FFF4D6;border:2px solid #F5C66B;border-radius:12px;padding:8px 10px;color:#18212F!important;font-size:14px}
+.kc2req *{color:#18212F!important}.kc2req input,.kc2req select{font-size:14px!important;padding:6px 8px!important;border-radius:8px!important;background:#fff!important;border:1.5px solid #DCE2EA!important;min-height:0!important}
+.kc2req .row{gap:6px;flex-wrap:wrap}.kc2req .btn{min-height:0!important;padding:6px 10px!important;font-size:13px!important}
+html .kc2req .btn:not(.hfsave),html.dk body .kc2req .btn:not(.hfsave){background:#fff!important;border:1px solid #DCE2EA!important}
+</style>
+
 
 
 
@@ -1548,7 +1559,7 @@ html .card.dincard span.djob b,html.dk body .card.dincard span.djob b{overflow:v
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 8.7 · 7 dec";
+const APPVER="App 8.8 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2899,6 +2910,9 @@ const HELLO={morgon:["Godmorgon! Idag blir en bra dag ☀️","Godmorgon, stjär
 function helloFor(c){const h=(S.settings.hello||{})[c];if(h&&h.date===dkey()&&h.text){const a=adults().find(x=>x.id===h.by)||allAdults().find(x=>x.id===h.by);return{text:h.text,by:a?(a.label||a.name):""}}const hr=new Date().getHours(),L=hr<10?HELLO.morgon:hr<17?HELLO.dag:HELLO.kvall;return{text:L[new Date().getDate()%L.length],by:""}}
 function helloEdit(c){const h=(S.settings.hello||{})[c],cur=h&&h.date===dkey()?h.text:"";if(ui.helloK!==c)return `<button class="kc2hello" data-a="helloOpen" data-v="${esc(c)}">💬 ${cur?"Hälsning: "+esc(cur):"Skriv en glad hälsning"}</button>`;
   return `<div class="kc2hellof"><input id="hello-${esc(c)}" maxlength="80" value="${esc(cur)}" placeholder="T.ex. Godmorgon! Du är grym 💛"><div class="chips">${["Godmorgon! Du är grym 💛","Lycka till idag! 🍀","Jag är stolt över dig ⭐"].map(t=>`<button class="chip" data-a="helloPick" data-v="${esc(c)}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row"><button class="btn hfsave" data-a="helloSave" data-v="${esc(c)}">Skicka</button><button class="btn ghost" data-a="helloOpen" data-v="">Avbryt</button></div></div>`}
+function goalReqs(c){const G=((S.settings.kidGoals||{})[c]||[]).filter(g=>g.reward&&g.st==="forslag");if(!G.length)return "";
+  return G.map(g=>ui.gEditId===g.id?`<div class="kc2req"><b>🎁 ${esc(kname(c))} önskar</b><span>${esc(g.text)}</span><input id="gr-${esc(g.id)}" value="${esc(g.reward)}" maxlength="60"><select id="gp-${esc(g.id)}">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===g.per?"selected":""}>${n===7?"Varje dag":n+" ggr/vecka"}</option>`).join("")}</select><input id="gn-${esc(g.id)}" placeholder="Meddelande (frivilligt)" maxlength="60"><div class="row"><button class="btn hfsave" data-a="gReq" data-v="save" data-k="${esc(c)}" data-id="${esc(g.id)}">Godkänn ändrat</button><button class="btn ghost" data-a="gReq" data-v="cancel" data-k="${esc(c)}" data-id="${esc(g.id)}">Avbryt</button></div></div>`
+  :`<div class="kc2req"><b>🎁 ${esc(kname(c))} önskar en belöning</b><span>Mål: ${esc(g.text)} ${g.per===7?"varje dag":g.per+" ggr/vecka"}<br>Belöning: <b>${esc(g.reward)}</b></span><div class="row"><button class="btn hfsave" data-a="gReq" data-v="ok" data-k="${esc(c)}" data-id="${esc(g.id)}">Godkänn</button><button class="btn" data-a="gReq" data-v="edit" data-k="${esc(c)}" data-id="${esc(g.id)}">Ändra</button><button class="btn ghost" data-a="gReq" data-v="no" data-k="${esc(c)}" data-id="${esc(g.id)}">Nej</button></div></div>`).join("")}
 function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
   return `<div class="kc2s" style="grid-template-columns:repeat(${ks.length},minmax(${ks.length>2?"160px":"0"},1fr))">${ks.map(kd=>{const its=fi.filter(x=>!x.anchor&&x.who.includes(kd.id)).sort((a,b)=>toMin(a.t)-toMin(b.t)),ts=tasksOn(k,kd.id),l=getLog(kd.id,k)||{},pr=l.guides||{};
     const up=isT?its.find(x=>(x.e?toMin(x.e):toMin(x.t)+1)>nowm):null,nx=up?null:kidNext(kd.id,k);
@@ -2909,7 +2923,7 @@ function kidCols(k,isT,nowm){const ks=kids(),fi=familyItems(k),w=whoOn(k);
       <div class="kc2sec"><h4>Idag</h4>${rows||`<div class="kc2free">Ledig dag 🌤️</div>`}</div>
       ${up?`<div class="kc2next"><small>Nästa</small><b>${esc(tdot(up.t))} ${esc(up.title)}</b></div>`:nx?`<div class="kc2next"><small>Nästa</small><b>${esc(fmtDay(nx.k).replace(/\.$/,""))} ${esc(tdot(nx.it.t))} · ${esc(nx.it.title)}</b></div>`:""}
       ${R?`<div class="kc2sec"><h4>Rutiner</h4><div class="kc2gs">${R}</div></div>`:""}
-      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse</button>${helloEdit(kd.id)}</div>`}).join("")}</div>`}
+      <button class="kc2add" data-a="qaGo" data-v="${esc(kd.id)}" data-k="${k}">＋ Ny händelse</button>${helloEdit(kd.id)}${goalReqs(kd.id)}</div>`}).join("")}</div>`}
 /* ---------- food: wishes, dinners and kitchen helpers ---------- */
 const dinnerTime=k=>(k&&(dinnerOn(k)||{}).time)||S.settings.dinnerTime||"17:30";
 const dinnerOn=k=>S.middag.find(m=>m.id===k||m.date===k)||null;
@@ -3325,6 +3339,10 @@ document.addEventListener("click",e=>{
     case"helloOpen":ui.helloK=v||null;render();if(v){const el=$("#hello-"+v);el&&el.focus()}break;
     case"helloPick":{const el=$("#hello-"+v);if(el)el.value=b.dataset.t;break}
     case"helloSave":{const el=$("#hello-"+v),t=(el?el.value:"").trim().slice(0,80),hh={...(S.settings.hello||{})};if(t)hh[v]={text:t,date:dkey(),by:ui.adult};else delete hh[v];S.settings={...S.settings,hello:hh};safe(Store.settings({hello:hh}));ui.helloK=null;toast(t?kname(v)+" ser hälsningen på sin startsida":"Hälsningen är borttagen");render();break}
+    case"gReq":{const kc=b.dataset.k,gid=id,all={...(S.settings.kidGoals||{})},L=(all[kc]||[]).slice(),i=L.findIndex(g=>g.id===gid);if(i<0)break;
+      if(v==="edit"){ui.gEditId=gid;render();break}if(v==="cancel"){ui.gEditId=null;render();break}
+      let g={...L[i]};if(v==="ok")g.st="ok";else if(v==="no")g.st="nej";else if(v==="save"){const r=($("#gr-"+gid)||{}).value,pp=Number(($("#gp-"+gid)||{}).value)||g.per,nt=(($("#gn-"+gid)||{}).value||"").trim();g={...g,reward:(r||g.reward).trim().slice(0,60),per:pp,st:"ok",note:nt}}
+      L[i]=g;all[kc]=L;S.settings={...S.settings,kidGoals:all};safe(Store.settings({kidGoals:all}));ui.gEditId=null;toast(g.st==="ok"?"Godkänt! "+kname(kc)+" ser det under Mål":"Svarat");render();break}
     case"qaRep":qaKeep();ui.qa.rep=!!v;render();break;
     case"qaClose":ui.qa=null;render();break;
     case"lesView":ui.lesView=Number(v);render();break;
