@@ -1548,6 +1548,31 @@ html.kidl .bnav button[aria-current=page]{color:#E8455F!important}
 </style><style>
 html .g1.bought,html.dk body .g1.bought{background:#D9F4DF!important;border:2px solid #7CCB8A!important;box-shadow:none!important;opacity:1!important}
 html .g1.bought .g1t,html.dk body .g1.bought .g1t{color:#1F3A52!important}
+</style><style>
+/* 9.8 ljus kalender */
+html .wherec,html.dk body .wherec{background:#FBF7F2!important;color:#1F3A52!important;--text:#1F3A52;--muted:#6B7686;--surface-2:#F1EAE1;--pa:#F2B79C;--pb:#B9DCAB;--pa-soft:#FBE3D7;--pb-soft:#E3F1DC}
+html .wherec h2,html .wherec b,html .wherec p,html.dk body .wherec h2,html.dk body .wherec b,html.dk body .wherec p{color:#1F3A52!important}
+html .wherec .par.p0,html.dk body .wherec .par.p0{background:#FBE3D7!important;color:#9A3E22!important}
+html .wherec .par.p1,html.dk body .wherec .par.p1{background:#E3F1DC!important;color:#3D6634!important}
+html .wherec .par i{background:currentColor}
+html .wherec .par.lovlg,html.dk body .wherec .par.lovlg{background:#FFE4F2!important;color:#9D2463!important}
+html .wherec .lovlg i{background:#FF9ED2!important}
+html .wherec .whw{gap:0!important}
+html .wherec .whd{color:#1F3A52!important;margin:2px;border-radius:12px}
+html .wherec .whd.jl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+html .wherec .whd.jr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+html .wherec .whd.past{opacity:.5}
+html .wherec .whd.today{outline:3px solid #1F3A52;outline-offset:-3px;z-index:1}
+html .wherec .whd.sel{outline:3px solid #FF6B5E;outline-offset:-3px;transform:none;z-index:2}
+html .wherec .whpan,html.dk body .wherec .whpan{background:#fff!important;color:#1F3A52!important;border-radius:16px}
+html .wherec .whi{background:#F6F1EA;color:#1F3A52;font-size:14px;padding:5px 10px}
+html .wherec .whi.lv{background:#FFE4F2}
+html .wherec .btn,html.dk body .wherec .btn{background:#F1EAE1!important;color:#1F3A52!important;border-color:#E2D9CC!important}
+html .wherec .btn.primary,html.dk body .wherec .btn.primary{background:#1F3A52!important;color:#fff!important}
+html .wherec .addbig,html.dk body .wherec .addbig{color:#1F3A52!important;border-color:#B9C6D3!important;background:transparent!important}
+html .wherec .whnav .nb{background:#F1EAE1;color:#1F3A52}
+html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
+html .wherec select,html .wherec .whedit{color:#1F3A52}
 </style>
 
 
@@ -1595,7 +1620,7 @@ html .g1.bought .g1t,html.dk body .g1.bought .g1t{color:#1F3A52!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 9.7 · 7 dec";
+const APPVER="App 9.8 · 7 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -3202,8 +3227,8 @@ function whereCard(){
   const t=dkey(),w=whoOn(t),ho=nextHand(),base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-((base.getDay()+6)%7)+(ui.whOff||0)*7);const P=pat(),ty=P.type||"2255",ed=ui.whEdit;
   const col=a=>a==="both"?"var(--good)":aidx(a)?"var(--pb)":"var(--pa)";
   const weeks=[0,1,2,3].map(o=>{const ks=Array.from({length:7},(_,i)=>{const x=new Date(base);x.setDate(base.getDate()+o*7+i);return dkey(x)});
-    return `<div class="whw"><span class="whn">v.${isoWeek(ks[0])}</span>${ks.map(k=>{const v=whoOn(k),ch=S.perioder.some(p=>p.from===k&&p.to===k),d=parseK(k),tr=tripsOn(k);
-      return `<button class="whd ${k===t?"today":""} ${k<t?"past":""} ${tr.length?"trip":""} ${helpOn(k).length?"help":""} ${isLov(k)?"lov":""} ${(ui.whSel||(ui.whOff?dkey(base):t))===k?"sel":""}" style="--wc:${v.a?col(v.a):"var(--surface-2)"}" data-a="whTap" data-v="${k}" aria-label="${esc(fmtDay(k))}: ${esc(v.a?atitle(v.a):"inte bestämt")}${tr.map(r=>", "+esc(aname(r.adult))+" bortrest").join("")}. Tryck för att byta"><small>${WD[d.getDay()].slice(0,1).toUpperCase()}</small><b>${d.getDate()}</b>${ch?"<i>⇄</i>":""}${tr.length?`<em>✈</em>`:""}${(()=>{const m=whMini(k);return m.length?`<span class="whm">${m.join("")}</span>`:""})()}</button>`}).join("")}</div>`}).join("");
+    const wa=ks.map(k=>whoOn(k).a);return `<div class="whw"><span class="whn">v.${isoWeek(ks[0])}</span>${ks.map((k,ii)=>{const jn=(wa[ii]&&wa[ii]===wa[ii-1]?" jl":"")+(wa[ii]&&wa[ii]===wa[ii+1]?" jr":""),v=whoOn(k),ch=S.perioder.some(p=>p.from===k&&p.to===k),d=parseK(k),tr=tripsOn(k);
+      return `<button class="whd${jn} ${k===t?"today":""} ${k<t?"past":""} ${tr.length?"trip":""} ${helpOn(k).length?"help":""} ${isLov(k)?"lov":""} ${(ui.whSel||(ui.whOff?dkey(base):t))===k?"sel":""}" style="--wc:${v.a?col(v.a):"var(--surface-2)"}" data-a="whTap" data-v="${k}" aria-label="${esc(fmtDay(k))}: ${esc(v.a?atitle(v.a):"inte bestämt")}${tr.map(r=>", "+esc(aname(r.adult))+" bortrest").join("")}. Tryck för att byta"><small>${WD[d.getDay()].slice(0,1).toUpperCase()}</small><b>${d.getDate()}</b>${ch?"<i>⇄</i>":""}${tr.length?`<em>✈</em>`:""}${(()=>{const m=whMini(k);return m.length?`<span class="whm">${m.join("")}</span>`:""})()}</button>`}).join("")}</div>`}).join("");
   const endD=new Date(base);endD.setDate(base.getDate()+27);const midD=new Date(base);midD.setDate(base.getDate()+13);
   const nav=`<div class="whnav"><button class="nb" data-a="whOff" data-v="-4" aria-label="Tidigare veckor">‹</button><div class="whnt"><b>${esc(MON[midD.getMonth()].replace(/^./,x=>x.toUpperCase()))} ${midD.getFullYear()}</b><small>${base.getDate()} ${MON[base.getMonth()].slice(0,3)} – ${endD.getDate()} ${MON[endD.getMonth()].slice(0,3)}</small></div><button class="nb" data-a="whOff" data-v="4" aria-label="Senare veckor">›</button></div>${ui.whOff?`<button class="btn small ghost" data-a="whOff" data-v="0" style="align-self:center">Till idag</button>`:""}`;
   const lovs=skolLov().filter(l=>l.to>=dkey(base)&&l.from<=dkey(endD));
@@ -3217,9 +3242,9 @@ function whereCard(){
     <p class="whnow">Idag hos <b>${esc(w.a?atitle(w.a):"inte bestämt")}</b>${ho?` · byte ${ho.days===0?"idag":ho.days===1?"imorgon":esc(fmtDay(ho.k))} till ${esc(((adult(ho.to)||{}).label||atitle(ho.to)).toLowerCase())}`:""}</p>
     <div class="wklegend">${adults().map(a=>`<span class="par ${pcls(a.id)}"><i></i>${esc(atitle(a.id))}</span>`).join("")}<span class="par lovlg"><i></i>Lov</span></div>
     ${nav}<div class="whgrid">${weeks}</div>${(()=>{const k=ui.whSel||(ui.whOff?dkey(base):t);const v=whoOn(k),ad=adults(),oth=ad.find(a=>a.id!==v.a)||ad[0],ch=S.perioder.some(p=>p.from===k&&p.to===k),H=helpOn(k);
-      return `<div class="whpan"><b>${esc(fmtDay(k).replace(/\.$/,"").replace(/^./,x=>x.toUpperCase()))} · hos ${esc(v.a?atitle(v.a):"inte bestämt")}</b>
+      return `<div class="whpan"><b>${esc(fmtDay(k).replace(/\.$/,"").replace(/^./,x=>x.toUpperCase()))} · hos ${esc(v.a?atitle(v.a):"inte bestämt")}</b>${whInfo(k)}
       ${H.map(h=>`<div class="note" style="background:#FCE7F3;color:#5b1739">${esc(helpTxt(h))}${h.shared===false?" · 🔒 bara du":""}<button class="x" data-a="del" data-c="hjalp" data-id="${esc(h.id)}" aria-label="Ta bort">×</button></div>`).join("")}
-      ${ui.helpFor===k&&ui.helpSrc==="wh"?helpForm(k):`<div class="row"><button class="btn small primary" data-a="whSwap" data-v="${k}">${ch?"↩ Tillbaka till vanligt":"⇄ Byt till "+esc(oth?((oth.label||oth.name)||"").toLowerCase():"")}</button><button class="btn small" data-a="helpFor" data-src="wh" data-v="${k}">＋ Hjälp / barnvakt</button><button class="btn small" data-a="whPlan" data-v="${k}">＋ Ny händelse (t.ex. med pappa)</button></div>`}${ui.qa&&ui.qaSrc==="wh"&&ui.qa.date===k?qaForm(k):""}${whInfo(k)}${actsOn(k).filter(a=>atype(a)==="plan").map(a=>`<div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:8px">👋 ${esc(a.child==="alla"?"Alla barn":kname(a.child))}: ${esc(a.title)}${a.time?" "+esc(tdot(a.time))+(a.end?"–"+esc(tdot(a.end)):""):""}<button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div>`})()}${lovs.length?`<div class="whlov">${lovs.map(l=>`<span>🌸 <b>${esc(l.name)}</b> ${esc(fmtDay(l.from))} – ${esc(fmtDay(l.to))}</span>`).join("")}</div>`:""}
+      ${ui.helpFor===k&&ui.helpSrc==="wh"?helpForm(k):`<div class="row"><button class="btn small primary" data-a="whSwap" data-v="${k}">${ch?"↩ Tillbaka till vanligt":"⇄ Byt till "+esc(oth?((oth.label||oth.name)||"").toLowerCase():"")}</button><button class="btn small" data-a="helpFor" data-src="wh" data-v="${k}">＋ Hjälp / barnvakt</button><button class="btn small" data-a="whPlan" data-v="${k}">＋ Ny händelse (t.ex. med pappa)</button></div>`}${ui.qa&&ui.qaSrc==="wh"&&ui.qa.date===k?qaForm(k):""}${actsOn(k).filter(a=>atype(a)==="plan").map(a=>`<div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:8px">👋 ${esc(a.child==="alla"?"Alla barn":kname(a.child))}: ${esc(a.title)}${a.time?" "+esc(tdot(a.time))+(a.end?"–"+esc(tdot(a.end)):""):""}<button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div>`})()}${lovs.length?`<div class="whlov">${lovs.map(l=>`<span>🌸 <b>${esc(l.name)}</b> ${esc(fmtDay(l.from))} – ${esc(fmtDay(l.to))}</span>`).join("")}</div>`:""}
     ${ui.qa&&ui.qaSrc!=="wh"?qaForm(ui.cd||ui.whSel||t):`<button class="addbig" data-a="qaOpen">＋ Lägg till läxa, prov, simning eller träning</button>`}
     ${(()=>{const t4=new Date(base);t4.setDate(t4.getDate()+27);const e4=dkey(t4),TR=S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=dkey(base)&&r.from<=e4).sort((a,b)=>a.from.localeCompare(b.from));return TR.length?`<div class="whtrips">${TR.map(r=>`<span>✈ <b>${esc(aname(r.adult))}</b> ${r.place?"i "+esc(r.place)+" ":"bortrest "}${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}</span>`).join("")}</div>`:""})()}
     <p class="small muted" style="margin:0">Tryck på en dag för att se allt den dagen, byta förälder eller lägga in hjälp. 🏃 träning, 📚 läxa, 📝 prov, 🏫 skolhändelse. Rosa streck = lov. ⇄ = ändrad dag, rosa ring = hjälp (t.ex. mormor). Väljer du "bara jag" ser bara du och hjälparen ringen. Gul ring ✈ = en förälder är utomlands eller bortrest.</p>
