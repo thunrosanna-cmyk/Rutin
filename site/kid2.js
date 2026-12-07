@@ -306,7 +306,7 @@ window.__K2 = function (A) {
     const t = S.tasks.find(x => x.id === id); if (!t) { ui.k2lx = null; return viewLaxor(c); }
     return `<div class="k2"><div class="k2top"><button class="k2back" data-a="k2lx" data-v="" aria-label="Tillbaka">${li("back")}</button><h1 style="flex:1;font-size:22px">${esc((t.subject ? t.subject + " – " : "") + t.title)}</h1></div>
       <p class="k2sd">${t.kind === "prov" ? "Prov" : "Läxa"} · ${esc(whenTxt(t))}</p>
-      ${t.photo ? `<img class="k2tph" src="${t.photo}" alt="Fotot på läxan">` : ""}
+      ${(A.matView && A.matView(t)) || (t.photo ? `<img class="k2tph" src="${t.photo}" alt="Fotot på läxan">` : "")}
       <b class="k2lab">${li("trophy")} Vad är ditt mål?</b>
       <div class="k2gl3">${GOALS.map(g => `<button data-a="k2tg" data-v="${g[0]}" data-id="${esc(t.id)}" aria-pressed="${t.goal === g[0]}">${stars(g[2])}<span><b>${g[1]}</b><small>${g[3]}</small></span><span class="k2c">${t.goal === g[0] ? li("check") : ""}</span></button>`).join("")}</div>
       <b class="k2lab">Hur vill du träna?</b>
