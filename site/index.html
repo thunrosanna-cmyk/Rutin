@@ -1638,7 +1638,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 10.8 · 8 dec";
+const APPVER="App 10.9 · 8 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -3701,7 +3701,7 @@ document.addEventListener("click",e=>{
     case"del":{const key=b.dataset.c+id;if(ui.confirmDel!==key){ui.confirmDel=key;b.textContent="Ta bort?";b.style.width="auto";b.style.fontSize="14px";setTimeout(()=>{if(ui.confirmDel===key){ui.confirmDel=null;render()}},3000);return}
       ui.confirmDel=null;safe(Store.remove(b.dataset.c,id));break}
     case"studyFor":{const t=S.tasks.find(t=>t.id===id);ui.prefill={title:t.title,subject:t.subject,taskId:t.id};{const L=matPics(t);if(L.length||t.info){try{ui.up={text:t.info||"",imgs:L.map(u=>({url:u,blob:durlBlob(u)})),status:L.length?L.length+" bild"+(L.length>1?"er":"")+" från mamma/pappa":""}}catch(e){}}}ui.tab="plugga";ui.study=null;
-      const ex=myStudies().find(s=>s.taskId===t.id);if(ex)ui.study={id:ex.id,phase:"read",i:0};render();window.scrollTo({top:0});break}
+      const ex=myStudies().find(s=>s.taskId===t.id);if(ex)ui.study={id:ex.id,phase:"read",i:0};render();window.scrollTo({top:0});if(!ex)setTimeout(()=>{const f=$("#sTitle");const cd=f&&f.closest(".card");if(cd)cd.scrollIntoView({behavior:"smooth",block:"start"})},60);break}
     case"makeStudy":makeStudy();break;
     case"openStudy":ui.study={id,phase:"read",i:0};render();window.scrollTo({top:0});break;
     case"closeStudy":ui.study=null;render();break;
