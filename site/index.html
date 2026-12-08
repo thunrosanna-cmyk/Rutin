@@ -1591,7 +1591,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .matview p{margin:0;max-height:260px;overflow:auto;font-size:15px;white-space:pre-wrap}
 .matpics{display:flex;flex-wrap:wrap;gap:6px}.matpics img,.matold{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}.matpic{position:relative}.matpic .x{position:absolute;top:-6px;right:-6px;background:#fff;border-radius:50%;width:22px;height:22px;padding:0;color:#1F3A52}
 .matadd{display:flex;align-items:center;justify-content:center;min-height:72px;padding:0 12px;border:2px dashed #D9CFC2;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;color:#1F3A52;background:#fff}
-</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style>
+</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style><style>.aist{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EEF4FF;color:#1F3A52;border-radius:12px;padding:8px 10px;font-size:14px}.aist span{flex:1;min-width:140px}</style>
 
 
 
@@ -1638,7 +1638,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 10.9 · 8 dec";
+const APPVER="App 11.0 · 8 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2084,10 +2084,11 @@ function provPlan(c){const t=dkey(),P=ui.role==="parent",L=S.tasks.filter(x=>x.c
       <div class="pps">${pd.map((k,i)=>{const ok=done.includes(k);return `<button class="ppstep ${ok?"ok":""} ${k===t?"now":""} ${k<t&&!ok?"late":""}" ${P?"disabled":`data-a="ppDone" data-id="${esc(x.id)}" data-v="${k}"`}><i>${ok?"✓":i+1}</i><span><b>Pluggpass ${i+1}${k===t&&!ok?" · idag!":""}</b><small>${esc(fm(k))}</small></span></button>`}).join("")}
       <div class="ppstep send ${x.sentOk?"ok":""}">${x.sentOk?`<i>✓</i><span><b>Skickat: jag klarar det!</b><small>Mamma och pappa har fått det</small></span>`:P?`<i>📨</i><span><b>Ska skicka "jag klarar det"</b><small>senast ${esc(fm(sb))}</small></span>`:`<i>📨</i><span><button class="btn small good" data-a="ppSend" data-id="${esc(x.id)}">Skicka: jag klarar det!</button><small>senast ${esc(fm(sb))}</small></span>`}</div></div>
       ${x.title&&x.title.toLowerCase()!==subj.toLowerCase()&&x.title.toLowerCase()!==nm.toLowerCase()?`<p class="small muted" style="margin:0">${esc(x.title)}</p>`:""}
-      ${matView(x)}${!P?`<button class="btn small ghost" data-a="studyFor" data-id="${esc(x.id)}" style="align-self:flex-start">Träna nu</button>`:""}</div>`}).join("")}
+      ${matView(x)}${aiBtn(x)}${!P?`<button class="btn small ghost" data-a="studyFor" data-id="${esc(x.id)}" style="align-self:flex-start">Träna nu</button>`:""}</div>`}).join("")}
 const MATMAX=20;const matPics=x=>[...(x.photo?[x.photo]:[]),...(Array.isArray(x.pics)?x.pics:[])];
 function matPicsRow(L,id){return `<div class="matpics">${L.map((u,i)=>`<span class="matpic"><img src="${u}" alt="Bild ${i+1}" data-a="matBig" data-v="${esc(id)}:${i}"><button class="x" data-a="matDel" data-id="${esc(id)}" data-v="${i}" aria-label="Ta bort bild">×</button></span>`).join("")}${L.length<MATMAX?`<label class="matadd">📷 ${L.length?"Lägg till fler bilder":"Fota eller välj bilder"}<input type="file" accept="image/*" multiple data-matph="${esc(id)}" hidden></label>`:`<span class="small">Max ${MATMAX} bilder</span>`}</div>`}
-function matEd(x){return `<div class="matbox"><b>📎 Material till ${x.kind==="prov"?"provet":"läxan"}</b><textarea id="matInfo-${esc(x.id)}" rows="6" placeholder="Vad ska pluggas? Klistra in text från boken, begrepp, vad läraren sa… Du kan fylla på när som helst.">${esc(x.info||"")}</textarea>${matPicsRow(Array.isArray(x.pics)?x.pics:[],x.id)}${x.photo?`<img class="matold" src="${x.photo}" alt="Barnets foto">`:""}<div class="row"><button class="btn small primary" data-a="matSave" data-id="${esc(x.id)}">Spara</button><button class="btn small" data-a="lxMat" data-id="">Stäng</button></div><span class="small muted">Barnet ser materialet och coachen använder det när hen tränar.</span></div>`}
+function matEd(x){return `<div class="matbox"><b>📎 Material till ${x.kind==="prov"?"provet":"läxan"}</b><textarea id="matInfo-${esc(x.id)}" rows="6" placeholder="Vad ska pluggas? Klistra in text från boken, begrepp, vad läraren sa… Du kan fylla på när som helst.">${esc(x.info||"")}</textarea>${matPicsRow(Array.isArray(x.pics)?x.pics:[],x.id)}${x.photo?`<img class="matold" src="${x.photo}" alt="Barnets foto">`:""}<div class="row"><button class="btn small primary" data-a="matSave" data-id="${esc(x.id)}">Spara</button><button class="btn small" data-a="lxMat" data-id="">Stäng</button></div><span class="small muted">Barnet ser materialet. Coachen gör ett pluggupplägg av det automatiskt när du sparar.</span></div>`}
+function aiBtn(x){if(ui.role!=="parent")return "";const st=S.study.find(y=>y.taskId===x.id),has=matPics(x).length||(x.info||"").length>=40;if(!has)return "";return `<div class="aist">${st?`✨ <span>Pluggupplägg klart: <b>${esc(st.title)}</b></span>`:`<span>Inget pluggupplägg än</span>`}<button class="btn small" data-a="aiGen" data-id="${esc(x.id)}">${st?"Gör om":"✨ Gör upplägg nu"}</button></div>`}
 function matView(x){const L=matPics(x);if(!L.length&&!x.info)return "";return `<div class="matview">${x.info?`<p>${esc(x.info)}</p>`:""}${L.length?`<div class="matpics">${L.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Material ${i+1}"></a>`).join("")}</div>`:""}</div>`}
 function durlBlob(u){const [h,b]=u.split(","),m=(h.match(/:(.*?);/)||[])[1]||"image/jpeg",bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})}
 const lateTasks=c=>{const t=dkey();return S.tasks.filter(x=>x.child===c&&!x.done&&x.due&&x.due<t)};
@@ -2684,7 +2685,7 @@ document.addEventListener("change",async e=>{const el=e.target;if(!el.dataset||!
   if(!todo.length){toast(`Max ${MATMAX} bilder`);return}
   const out=[];for(let i=0;i<todo.length;i++){matBusy(`Läser in bild ${i+1} av ${todo.length}…`);try{out.push(await matShrink(todo[i]))}catch(err){}await new Promise(r=>setTimeout(r,0))}
   matBusy("");if(!out.length){toast("Kunde inte läsa bilderna. Prova färre åt gången.");return}
-  if(id==="new"){ui.lxPics=[...(ui.lxPics||[]),...out].slice(0,MATMAX);render();const i2=$("#lxaInfo");if(i2&&keepInfo)i2.value=keepInfo}else{const x=S.tasks.find(y=>y.id===id);if(x){const all=[...(x.pics||[]),...out].slice(0,MATMAX);safe(Store.update("tasks",id,{pics:all,...(inf!=null?{info:inf.trim().slice(0,20000)}:{})}));render()}}
+  if(id==="new"){ui.lxPics=[...(ui.lxPics||[]),...out].slice(0,MATMAX);render();const i2=$("#lxaInfo");if(i2&&keepInfo)i2.value=keepInfo}else{const x=S.tasks.find(y=>y.id===id);if(x){const all=[...(x.pics||[]),...out].slice(0,MATMAX);safe(Store.update("tasks",id,{pics:all,...(inf!=null?{info:inf.trim().slice(0,20000)}:{})}));render();autoStudy(id,20000)}}
   toast((out.length>1?out.length+" bilder sparade 📷":"Bilden är sparad 📷")+(files.length>room?` (max ${MATMAX})`:""))});
 function shrink(file){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=1600,sc=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>{URL.revokeObjectURL(u);ok({blob:b,url:cv.toDataURL("image/jpeg",.5)})},"image/jpeg",.85)};img.onerror=no;img.src=u})}
 document.addEventListener("change",e=>{const el=e.target;if(!el.dataset||!el.dataset.din)return;const k=el.dataset.din,f=el.dataset.f||"dish",m=dinnerOn(k)||{};let v=el.value.trim().slice(0,60);if(f==="time"&&v===(S.settings.dinnerTime||"17:30"))v="";if((m[f]||"")===v)return;safe(Store.put("middag",k,{...m,date:k,[f]:v,cook:m.cook||[],by:ui.adult||ui.child}));toast(f==="time"?"Middag "+tdot(v||dinnerTime())+" den dagen":v?v+" är sparat":"Borttaget");if(f==="time")render()});
@@ -2715,12 +2716,18 @@ document.addEventListener("change",async e=>{
   render();
 });
 function keepForm(){const g=id=>($("#"+id)||{}).value;ui.prefill={...(ui.prefill||{}),title:g("sTitle")??ui.prefill?.title,subject:g("sSub")??ui.prefill?.subject,goal:g("sGoal")}}
-async function makeStudy(){
-  const title=$("#sTitle").value.trim(), subject=$("#sSub").value.trim(), goal=$("#sGoal").value.trim(), text=$("#sText").value.trim(), imgs=(ui.up&&ui.up.imgs)||[];
-  if(text.length<40&&!imgs.length){ui.aiErr="Ladda upp en fil eller ett foto, eller klistra in lite mer text.";render();return}
-  const taskId=ui.prefill?.taskId||null, c=ui.child, k=kid(c), math=isMath(subject+" "+title)?(ui.sMath||"bok"):"", style=math?"matte-"+math:(ui.sStyle||(isSO(subject)?"rolig":"spel"));
-  let imax=20;if(imgs.length){try{const lim=await sample.limits();if(!lim||!lim.images){ui.aiErr="Foton kan inte skickas här. Klistra in texten i stället.";render();return}if(typeof lim.images==="number")imax=lim.images}catch(e){}}
-  ui.aiBusy=true;ui.aiErr="";ui.prefill={title,subject,taskId};if(ui.up)ui.up.text=text;render();
+const autoQ={};
+function autoStudy(taskId,delay){if(!sample||ui.role!=="parent")return;clearTimeout(autoQ[taskId]);autoQ[taskId]=setTimeout(()=>runAuto(taskId),delay||4000)}
+async function runAuto(taskId){const t=S.tasks.find(x=>x.id===taskId);if(!t)return;const pics=matPics(t),text=(t.info||"").trim();if(text.length<40&&!pics.length)return;
+  const subject=t.subject||"",title=(t.subject&&t.kind==="prov"?t.subject+"prov":t.title)||"Pluggpass",style=isMath(subject+" "+t.title)?"matte-bok":isSO(subject)?"rolig":"spel";
+  let imax=20;if(pics.length){try{const lim=await sample.limits();if(!lim||!lim.images)return;if(typeof lim.images==="number")imax=lim.images}catch(e){}}
+  toast("Coachen gör ett pluggupplägg åt "+kname(t.child)+"… ✨");
+  try{const doc=await genStudyDoc({title,subject,goal:t.title&&t.title!==subject?t.title:"",text,imgs:pics.map(u=>({url:u,blob:durlBlob(u)})),taskId,c:t.child,style,target:0,imax});doc.auto=1;
+    S.study.filter(x=>x.taskId===taskId&&x.auto&&!x.attempts).forEach(x=>safe(Store.remove("study",x.id)));
+    const ref=await Store.add("study",doc);const id=ref&&ref.id;if(id&&!S.study.find(x=>x.id===id))S.study.push({id,...doc,ts:Date.now()});
+    notify(t.child,"plugg",`Nytt pluggupplägg: ${doc.title}. Tryck på provet och träna!`);toast("Klart! "+kname(t.child)+" har ett nytt pluggupplägg 🎉");render()}
+  catch(e){toast("Coachen kunde inte göra upplägget just nu")}}
+async function genStudyDoc({title,subject,goal,text,imgs,taskId,c,style,target,imax}){const k=kid(c);
   const learnRule={visuell:'Barnet lär sig bäst visuellt: ge varje del "bild" (en tydlig bild att föreställa sig eller rita, med färger) och "film" (ett kort sökord för en bra film på YouTube om just detta).',
     praktisk:'Barnet lär sig bäst genom att göra: ge varje del "gor" (en enkel gör-själv-uppgift eller ett experiment hemma).',
     lyssna:'Barnet lär sig bäst genom att lyssna: skriv "berattelse" för varje del (3–5 meningar, skön att läsa högt).',
@@ -2743,14 +2750,22 @@ Svara ENDAST med JSON i exakt detta format (lämna bort fält som inte behövs):
 Ämne: ${subject||"okänt"}
 Rubrik: ${title||"(ingen)"}
 ${text?`TEXT:\n"""\n${text.slice(0,60000)}\n"""`:"Materialet finns på de bifogade fotona."}`;
-  try{
     const r=await sample.json(prompt,{modelTier:"default",...(imgs.length?{images:imgs.slice(0,imax).map(x=>x.blob)}:{})});
     const S_=v=>v==null?"":String(v);
     const parts=(r&&Array.isArray(r.delar)?r.delar:[]).map(p=>({rubrik:S_(p.rubrik),punkter:(Array.isArray(p.punkter)?p.punkter:[]).map(String).slice(0,6),berattelse:S_(p.berattelse),bild:S_(p.bild),film:S_(p.film).slice(0,80),gor:S_(p.gor),minnesknep:S_(p.minnesknep),fraga:S_(p.fraga),svar:S_(p.svar)}));
     const quiz=(r&&Array.isArray(r.quiz)?r.quiz:[]).filter(q=>Array.isArray(q.alternativ)&&q.alternativ.length>=2&&Number.isInteger(q.ratt)&&q.ratt>=0&&q.ratt<q.alternativ.length)
       .map(q=>({fraga:S_(q.fraga),alternativ:q.alternativ.map(String),ratt:q.ratt,forklaring:S_(q.forklaring)}));
     if(!parts.length||quiz.length<3)throw{code:"shape"};
-    const doc={child:c,title:title||S_(r.rubrik)||"Pluggpass",subject,goal,style,target:Number(ui.sTarget??0),summary:S_(r.sammanfattning),parts,quiz,best:0,attempts:0,passed:false,weak:[],by:ui.role,taskId};
+    const doc={child:c,title:title||S_(r.rubrik)||"Pluggpass",subject,goal,style,target:Number(target||0),summary:S_(r.sammanfattning),parts,quiz,best:0,attempts:0,passed:false,weak:[],by:ui.role,taskId};
+    return doc}
+async function makeStudy(){
+  const title=$("#sTitle").value.trim(), subject=$("#sSub").value.trim(), goal=$("#sGoal").value.trim(), text=$("#sText").value.trim(), imgs=(ui.up&&ui.up.imgs)||[];
+  if(text.length<40&&!imgs.length){ui.aiErr="Ladda upp en fil eller ett foto, eller klistra in lite mer text.";render();return}
+  const taskId=ui.prefill?.taskId||null, c=ui.child, k=kid(c), math=isMath(subject+" "+title)?(ui.sMath||"bok"):"", style=math?"matte-"+math:(ui.sStyle||(isSO(subject)?"rolig":"spel"));
+  let imax=20;if(imgs.length){try{const lim=await sample.limits();if(!lim||!lim.images){ui.aiErr="Foton kan inte skickas här. Klistra in texten i stället.";render();return}if(typeof lim.images==="number")imax=lim.images}catch(e){}}
+  ui.aiBusy=true;ui.aiErr="";ui.prefill={title,subject,taskId};if(ui.up)ui.up.text=text;render();
+  try{
+    const doc=await genStudyDoc({title,subject,goal,text,imgs,taskId,c,style,target:ui.sTarget??0,imax});
     const ref=await Store.add("study",doc);
     const id=ref&&ref.id;
     if(id&&!S.study.find(s=>s.id===id))S.study.push({id,...doc,ts:Date.now()});
@@ -3459,7 +3474,7 @@ document.addEventListener("click",e=>{
     case"lxAdd":ui.lxAdd=v||null;ui.lxPics=null;ui.lxAddKind="läxa";render();setTimeout(()=>{const el=$("#lxaSub");if(el)el.focus()},50);break;
     case"lxAddKind":{const a=$("#lxaSub"),t2=$("#lxaTitle"),sv=[a&&a.value,t2&&t2.value];ui.lxAddKind=v;render();const a2=$("#lxaSub"),b2=$("#lxaTitle");if(a2)a2.value=sv[0]||"";if(b2)b2.value=sv[1]||"";break}
     case"lxAddSave":{const c2=ui.child,sub=($("#lxaSub").value||"").trim(),ti=($("#lxaTitle").value||"").trim()||sub;if(!ti){toast("Skriv vad det är först");break}const kind=ui.lxAddKind||"läxa";
-      const info=(($("#lxaInfo")||{}).value||"").trim().slice(0,20000),pics=(ui.lxPics||[]).slice(0,MATMAX);safe(Store.add("tasks",{child:c2,kind,title:ti.slice(0,120),subject:sub.slice(0,40),due:v,done:false,...(kind==="prov"?{prep:2}:{}),...(info?{info}:{}),...(pics.length?{pics}:{}),by:ui.adult||c2}));ui.lxAdd=null;ui.lxPics=null;toast(kind==="prov"?"Provet är inlagt":"Läxan är inlagd");render();break}
+      const info=(($("#lxaInfo")||{}).value||"").trim().slice(0,20000),pics=(ui.lxPics||[]).slice(0,MATMAX);{const pr=Store.add("tasks",{child:c2,kind,title:ti.slice(0,120),subject:sub.slice(0,40),due:v,done:false,...(kind==="prov"?{prep:2}:{}),...(info?{info}:{}),...(pics.length?{pics}:{}),by:ui.adult||c2});safe(pr);if(info.length>=40||pics.length)Promise.resolve(pr).then(r=>{const nid=r&&r.id;if(nid)autoStudy(nid,1500)}).catch(()=>{})}ui.lxAdd=null;ui.lxPics=null;toast(kind==="prov"?"Provet är inlagt":"Läxan är inlagd");render();break}
     case"calKid":ui.calKid=v||null;render();break;
     case"qaOpen":ui.qaSrc="";ui.qa={kind:"läxa",child:ui.calKid||null};render();setTimeout(()=>{const el=$("#qaTitle");if(el)el.focus()},50);break;
     case"qaGo":ui.tab="plan";ui.pseg="kalender";ui.cv="dag";ui.cd=b.dataset.k||dkey();ui.whSel=ui.cd;ui.qaSrc="";ui.qa={kind:"plan",child:v,time:"15:00",end:""};render();window.scrollTo({top:0});break;
@@ -3660,8 +3675,9 @@ document.addEventListener("click",e=>{
     case"ppAdd":{const q=ui.pp||{wd:1},y=Number($("#ppY").value),f=Number($("#ppF").value),t2=Number($("#ppT").value);if(!f){$("#ppF").focus();return}if(!t2||t2<f){$("#ppT").focus();return}if(!q.wd&&!q.wk){toast("Välj vad som ska bytas");return}
       const per={id:"pp"+Date.now().toString(36),from:weekRange(y,f)[0],to:weekRange(y,t2)[1],wd:q.wd?1:0,wk:q.wk?1:0};safe(Store.settings({patPer:[...(S.settings.patPer||[]),per]}));ui.pp=null;try{document.activeElement.blur()}catch(e){}S.settings={...S.settings,patPer:[...(S.settings.patPer||[]).filter(x=>x.id!==per.id),per]};render();toast(`Klart! Vecka ${f}–${t2} är ändrad`);break}
     case"ppDel":safe(Store.settings({patPer:(S.settings.patPer||[]).filter(x=>x.id!==v)}));break;
+    case"aiGen":if(!sample){toast("Coachen är inte påslagen");break}runAuto(id);break;
     case"lxMat":ui.lxMat=ui.lxMat===id||!id?null:id;render();break;
-    case"matSave":{const el=$("#matInfo-"+id);safe(Store.update("tasks",id,{info:(el?el.value:"").trim().slice(0,20000)}));ui.lxMat=null;toast("Materialet är sparat 📎");render();break}
+    case"matSave":{const el=$("#matInfo-"+id);safe(Store.update("tasks",id,{info:(el?el.value:"").trim().slice(0,20000)}));ui.lxMat=null;autoStudy(id,2500);toast("Materialet är sparat 📎");render();break}
     case"matDel":{if(id==="new"){ui.lxPics=(ui.lxPics||[]).filter((_,i)=>i!==Number(v));render();break}const x=S.tasks.find(y=>y.id===id);if(!x)break;safe(Store.update("tasks",id,{pics:(x.pics||[]).filter((_,i)=>i!==Number(v))}));render();break}
     case"matBig":break;
     case"whTap":ui.whSel=v;ui.helpFor=null;render();setTimeout(()=>{const el=$(".whpan");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})},30);break;
