@@ -1638,7 +1638,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 10.7 · 8 dec";
+const APPVER="App 10.8 · 8 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1949,7 +1949,8 @@ function bavCard(c,done,all){const H=document.documentElement;if(H.classList.con
 function autoKid(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.role||H.role()!=="child")return;const lb=(H.label?H.label():"").trim().toLowerCase(),ks=kids(),k=ks.find(x=>(x.name||"").trim().toLowerCase()===lb)||ks.find(x=>lb&&(x.name||"").toLowerCase().startsWith(lb))||(ks.length===1?ks[0]:null);if(!k)return;ui.role="child";ui.child=k.id;ui.adult=null;localStorage.setItem("rutin-role",JSON.stringify({role:"child",child:k.id,adult:null}))}catch(e){}}
 function isAdmin(){try{const H=HOST();if(!H||!H.role||!H.role())return true;return H.isAdmin?!!H.isAdmin():true}catch(e){return true}}
 function autoAdult(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.role||H.role()!=="adult")return;const lb=(H.label?H.label():"").trim().toLowerCase();if(!lb)return;const as=allAdults(),m=x=>[(x.name||""),(x.label||"")].map(y=>y.trim().toLowerCase()),a=as.find(x=>m(x).includes(lb))||as.find(x=>m(x).some(y=>y&&(y.startsWith(lb)||lb.startsWith(y))));if(!a)return;ui.role="parent";ui.adult=a.id;ui.child=null;localStorage.setItem("rutin-role",JSON.stringify({role:"parent",child:null,adult:a.id}))}catch(e){}}
-function render(){autoKid();autoAdult();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
+function kidDevice(){try{const H=HOST();return !!(H&&H.role&&H.role()==="child")}catch(e){return false}}
+function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null;ui.tab=null;try{localStorage.removeItem("rutin-role")}catch(e){}}autoKid();autoAdult();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
@@ -2170,7 +2171,7 @@ function viewLogin(){
   const w0=whoOn(dkey());
   return `<div class="login"><div class="lhero"><div class="lcap"><div class="lbrand"><img src="img/baver-huvud.png" alt="">RUTIN</div><p>Din vardag – på ditt sätt</p></div><img class="lbav" src="img/baver-hero.jpg" alt=""></div><div class="lwho"><h1>Vem är du?</h1><span class="homepill ${pcls(w0.a)}">${ic(hico(w0.a))}${esc(hosTxt(w0.a))} idag</span></div>
     <h2 class="lsec">Barn</h2><div class="wholist">${kids().map(k=>`<button class="wrow" data-a="login" data-v="${esc(k.id)}">${ava(k.id)}<span class="wt"><b>${esc(k.name)}</b><small>${esc(hosTxt(w0.a))} idag</small></span><span class="chev">›</span></button>`).join("")}</div>
-    <h2 class="lsec">Vuxna</h2><div class="wholist">${allAdults().map(a=>`<button class="wrow" data-a="login" data-v="__adult" data-id="${esc(a.id)}">${ava(a.id)}<span class="wt"><b>${esc(a.name)}</b><small>${esc(a.label||"Vuxen")} · PIN-kod</small></span><span class="chev">›</span></button>`).join("")}</div><button class="linkbtn" data-a="obRestart" style="align-self:center;margin-top:6px">Ny här? Starta kom igång-guiden</button></div>`;
+    ${kidDevice()?"":`<h2 class="lsec">Vuxna</h2>`}<div class="wholist">${(kidDevice()?[]:allAdults()).map(a=>`<button class="wrow" data-a="login" data-v="__adult" data-id="${esc(a.id)}">${ava(a.id)}<span class="wt"><b>${esc(a.name)}</b><small>${esc(a.label||"Vuxen")} · PIN-kod</small></span><span class="chev">›</span></button>`).join("")}</div><button class="linkbtn" data-a="obRestart" style="align-self:center;margin-top:6px">Ny här? Starta kom igång-guiden</button></div>`;
 }
 
 /* ---------- parent home: every child at a glance ---------- */
@@ -3402,7 +3403,7 @@ document.addEventListener("click",e=>{
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id, c=ui.child;
   if(a.startsWith("k2")&&(ui.role==="child"||kidLook())&&k2().onAct(a,v,b,c))return;
   switch(a){
-    case"login":if(v==="__adult"){ui.pinMode=true;ui.pinFor=id;ui.pin="";ui.pinErr=false;render()}else setRole("child",v);break;
+    case"login":if(v==="__adult"&&kidDevice())break;if(v==="__adult"){ui.pinMode=true;ui.pinFor=id;ui.pin="";ui.pinErr=false;render()}else setRole("child",v);break;
     case"pin":if(ui.pin.length<4){ui.pin+=v;ui.pinErr=false}if(ui.pin.length===4){if(ui.pin===((adult(ui.pinFor)||{}).pin||S.settings.parentPin||"1234")){ui.pinMode=false;setRole("parent",null,ui.pinFor);return}ui.pinErr=true;ui.pin=""}render();break;
     case"pinback":ui.pin=ui.pin.slice(0,-1);render();break;
     case"pinclear":ui.pin="";render();break;
