@@ -1591,7 +1591,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .matview p{margin:0;max-height:260px;overflow:auto;font-size:15px;white-space:pre-wrap}
 .matpics{display:flex;flex-wrap:wrap;gap:6px}.matpics img,.matold{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}.matpic{position:relative}.matpic .x{position:absolute;top:-6px;right:-6px;background:#fff;border-radius:50%;width:22px;height:22px;padding:0;color:#1F3A52}
 .matadd{display:flex;align-items:center;justify-content:center;min-height:72px;padding:0 12px;border:2px dashed #D9CFC2;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;color:#1F3A52;background:#fff}
-</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style>
+</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style>
 
 
 
@@ -1638,7 +1638,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 10.6 · 8 dec";
+const APPVER="App 10.7 · 8 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2575,7 +2575,8 @@ function viewSchool(){
 /* ---------- study coach ---------- */
 const myStudies=()=>S.study.filter(s=>s.child===ui.child).sort((a,b)=>b.ts-a.ts);
 const curStudy=()=>S.study.find(s=>s.id===ui.study?.id);
-const STYLES={spel:"Träningsspel",glosor:"Glosor",berattelse:"Berättelse",vanlig:"Vanlig"};
+const STYLES={rolig:"Roliga upplägg",spel:"Träningsspel",glosor:"Glosor",berattelse:"Berättelse",vanlig:"Vanlig"};
+const isMath=t=>/matte|matem|bråk|algebra|ekvation|geometri/i.test(t||"");const isSO=t=>/\bso\b|geografi|historia|samhäll|religion|biologi|fysik|kemi|\bno\b|naturkunskap/i.test(t||"");
 function viewStudy(){
   if(!ui.child)return `<div class="mvh inpar"><h1>Läxhjälpen${ic("book")}</h1></div><div class="card plan"><h2>Vems läxa?</h2><div class="okids">${kids().map(kd=>{const n=S.study.filter(x=>x.child===kd.id&&!x.done).length,ta=taskAlerts(kd.id).length;return `<button class="okid" data-a="lxPick" data-v="${esc(kd.id)}"><div class="top">${ava(kd.id)}<b>${esc(kd.name)}</b></div><span class="small" style="font-weight:800">${ta?ta+" påminnelse"+(ta>1?"r":"")+" · ":""}${n} att plugga</span></button>`}).join("")}</div></div>`;
   const st=ui.study;
@@ -2596,8 +2597,10 @@ function viewStudy(){
       ${up.status?`<span class="small" style="font-weight:800">${esc(up.status)}</span>`:""}
       ${(up.imgs||[]).length?`<div class="thumbs">${up.imgs.map(u=>`<img src="${u.url}" alt="Uppladdat foto">`).join("")}</div>`:""}</label>
     <label for="sText">Text (fylls i från PDF:en, eller klistra in)<textarea id="sText" style="min-height:140px" placeholder="Klistra in texten här…">${esc(up.text||"")}</textarea></label>
-    <p style="font-weight:800">Hur vill ${P?esc(k.name):"du"} plugga?</p>
-    <div class="chips">${Object.entries(STYLES).map(([v,t])=>`<button class="chip" data-a="sStyle" data-v="${v}" aria-pressed="${(ui.sStyle||"spel")===v}">${t}</button>`).join("")}</div>
+    ${isMath((pf.subject||"")+" "+(pf.title||""))?`<p style="font-weight:800">Hur vill ${P?esc(k.name):"du"} öva matten?</p>
+    <div class="mathch">${[["bok","📖","Öva i boken","Gör uppgifterna i boken, sen ett litet test här i appen"],["app","📱","Öva allt i appen","Steg för steg med exempel, övningar och test"]].map(([v,e,t,d])=>`<button data-a="sMath" data-v="${v}" aria-pressed="${(ui.sMath||"bok")===v}"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div>`
+    :`<p style="font-weight:800">Hur vill ${P?esc(k.name):"du"} plugga?</p>
+    <div class="chips">${Object.entries(STYLES).map(([v,t])=>`<button class="chip" data-a="sStyle" data-v="${v}" aria-pressed="${(ui.sStyle||(isSO(pf.subject)?"rolig":"spel"))===v}">${t}</button>`).join("")}</div>`}
     <p style="font-weight:800">Vad siktar ${P?esc(k.name):"du"} på?</p>
     <div class="seg">${TIERS.map((x,i)=>`<button data-a="sTarget" data-v="${i}" aria-pressed="${String(ui.sTarget??0)===String(i)}">${x[1]}</button>`).join("")}</div>
     <p class="small muted">Allt från godkänt och uppåt är grymt. Godkänt ger brons, Bra ger silver och Toppen ger guld.</p>
@@ -2623,7 +2626,7 @@ function viewRead(st){
   return `<div class="card chunk"><div class="row between"><button class="btn small ghost" data-a="closeStudy">← Tillbaka</button><div class="row" id="timerBox">${timerHtml()}</div></div>
     <div class="dots">${parts.map((_,i)=>`<i class="${i<=st.i?"on":""}"></i>`).join("")}</div>
     <p class="small muted">${esc(s.title)} · Del ${st.i+1} av ${parts.length}</p>
-    ${st.i===0&&s.summary?`<p style="font-size:18px">${esc(s.summary)}</p>`:""}
+    ${st.i===0&&s.style==="matte-bok"?`<div class="lbox pic"><b>📖 Öva i boken först!</b> Läs igenom delarna här, gör uppgifterna i boken och kom tillbaka och gör det lilla testet.</div>`:""}${st.i===0&&s.summary?`<p style="font-size:18px">${esc(s.summary)}</p>`:""}
     <div class="row between"><h2>${esc(p.rubrik)}</h2>${tts?`<button class="btn small" data-a="speak">Läs upp</button>`:""}</div>
     ${p.berattelse?`<div class="lbox story">${esc(p.berattelse)}</div>`:""}
     <ul>${(p.punkter||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
@@ -2714,14 +2717,17 @@ function keepForm(){const g=id=>($("#"+id)||{}).value;ui.prefill={...(ui.prefill
 async function makeStudy(){
   const title=$("#sTitle").value.trim(), subject=$("#sSub").value.trim(), goal=$("#sGoal").value.trim(), text=$("#sText").value.trim(), imgs=(ui.up&&ui.up.imgs)||[];
   if(text.length<40&&!imgs.length){ui.aiErr="Ladda upp en fil eller ett foto, eller klistra in lite mer text.";render();return}
-  const taskId=ui.prefill?.taskId||null, c=ui.child, k=kid(c), style=ui.sStyle||"vanlig";
+  const taskId=ui.prefill?.taskId||null, c=ui.child, k=kid(c), math=isMath(subject+" "+title)?(ui.sMath||"bok"):"", style=math?"matte-"+math:(ui.sStyle||(isSO(subject)?"rolig":"spel"));
   let imax=20;if(imgs.length){try{const lim=await sample.limits();if(!lim||!lim.images){ui.aiErr="Foton kan inte skickas här. Klistra in texten i stället.";render();return}if(typeof lim.images==="number")imax=lim.images}catch(e){}}
   ui.aiBusy=true;ui.aiErr="";ui.prefill={title,subject,taskId};if(ui.up)ui.up.text=text;render();
   const learnRule={visuell:'Barnet lär sig bäst visuellt: ge varje del "bild" (en tydlig bild att föreställa sig eller rita, med färger) och "film" (ett kort sökord för en bra film på YouTube om just detta).',
     praktisk:'Barnet lär sig bäst genom att göra: ge varje del "gor" (en enkel gör-själv-uppgift eller ett experiment hemma).',
     lyssna:'Barnet lär sig bäst genom att lyssna: skriv "berattelse" för varje del (3–5 meningar, skön att läsa högt).',
     kort:'Barnet har kort koncentration: gör fler och mindre delar, max 3 punkter per del.'}[k.learn]||"";
-  const styleRule=style==="glosor"?"Materialet är glosor/ord att lära sig. Gör varje del till en liten grupp på 4–6 ord med ett roligt minnesknep per ord (i punkterna: ord = översättning). Gör quizet som ett glosspel med 12 frågor åt båda hållen.":style==="berattelse"?`Skriv varje del som en del i en spännande berättelse där ${k.name} är huvudperson (fältet "berattelse"), och få med fakta i berättelsen.`:style==="spel"?"Gör quizet som ett spel med 10 frågor som blir lite svårare mot slutet.":"";
+  const styleRule=style==="matte-bok"?`Det här är matte. ${k.name} övar själv i boken först. Gör 2–3 korta delar: vad hen ska kunna (en kort förklaring med ett löst exempel steg för steg i punkterna), vilka typer av uppgifter i boken som är viktigast, och ett tips när det känns svårt. Gör sedan ett litet test med 6 räkneuppgifter som liknar bokens (alternativen är svar, ett rätt, felalternativen är vanliga misstag). Förklaringen visar uträkningen kort.`
+    :style==="matte-app"?`Det här är matte och ${k.name} övar allt i appen. Gör 4–6 delar som bygger på varandra: varje del förklarar en sak enkelt med ett löst exempel steg för steg i punkterna, ett roligt minnesknep och en egen övningsuppgift i "fraga" med svaret i "svar". Gör ett test med 10 räkneuppgifter som blir svårare mot slutet (alternativen är svar, felalternativen är vanliga misstag). Förklaringen visar uträkningen kort.`
+    :style==="rolig"?`Gör om texten till roliga och varierade upplägg så att det känns som ett äventyr, inte en lärobok. Använd OLIKA format i delarna, t.ex. en kort berättelse där ${k.name} är med (fältet "berattelse"), en tydlig bild att föreställa sig (fältet "bild"), en gör-själv-grej (fältet "gor"), en tävling eller "visste du?". Varje del ska ändå ha punkterna med fakta som behövs till provet. Gör quizet med 10 frågor som blir lite svårare mot slutet.`
+    :style==="glosor"?"Materialet är glosor/ord att lära sig. Gör varje del till en liten grupp på 4–6 ord med ett roligt minnesknep per ord (i punkterna: ord = översättning). Gör quizet som ett glosspel med 12 frågor åt båda hållen.":style==="berattelse"?`Skriv varje del som en del i en spännande berättelse där ${k.name} är huvudperson (fältet "berattelse"), och få med fakta i berättelsen.`:style==="spel"?"Gör quizet som ett spel med 10 frågor som blir lite svårare mot slutet.":"";
   const prompt=`Du är en pluggcoach för ${k.name}, ett skolbarn${k.adhd?" med ADHD":""}. Gör om materialet${imgs.length?" (texten och/eller fotona på sidorna)":""} så att det blir lätt att plugga inför ett prov.
 Regler:
 - Enkel svenska, korta meningar, aktiva verb, konkreta exempel. Gör svåra ord enkla och förklara dem.
@@ -2729,7 +2735,7 @@ Regler:
 - ${learnRule}
 - ${styleRule}
 - Fokusera på det som ska tränas: ${goal||"det viktigaste i materialet"}.
-- Gör ett övningsprov med ${style==="glosor"?12:style==="spel"?10:8} flervalsfrågor (4 alternativ, exakt ett rätt) på rätt nivå för barnet, bara från materialet. Variera vilket alternativ som är rätt. Kort, uppmuntrande förklaring till varje svar.
+- Gör ett övningsprov med ${style==="matte-bok"?6:style==="glosor"?12:["spel","rolig","matte-app"].includes(style)?10:8} flervalsfrågor (4 alternativ, exakt ett rätt) på rätt nivå för barnet, bara från materialet. Variera vilket alternativ som är rätt. Kort, uppmuntrande förklaring till varje svar.
 Svara ENDAST med JSON i exakt detta format (lämna bort fält som inte behövs):
 {"rubrik":"...","sammanfattning":"1–2 meningar","delar":[{"rubrik":"...","punkter":["..."],"berattelse":"...","bild":"...","film":"...","gor":"...","minnesknep":"...","fraga":"...","svar":"..."}],"quiz":[{"fraga":"...","alternativ":["...","...","...","..."],"ratt":0,"forklaring":"..."}]}
 
@@ -3705,6 +3711,7 @@ document.addEventListener("click",e=>{
     case"startQuiz":startQuiz(false);break;
     case"practice":startQuiz(true);break;
     case"sTarget":document.querySelectorAll('[data-a="sTarget"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));ui.sTarget=Number(v);break;
+    case"sMath":keepForm();if(ui.up)ui.up.text=($("#sText")||{}).value||"";else ui.up={text:($("#sText")||{}).value||"",imgs:[]};ui.sMath=v;render();break;
     case"sStyle":keepForm();if(ui.up)ui.up.text=($("#sText")||{}).value||"";else ui.up={text:($("#sText")||{}).value||"",imgs:[]};ui.sStyle=v;render();break;
     case"speak":{const p=(curStudy().parts||[])[ui.study.i]||{};const t=[p.rubrik,p.berattelse,...(p.punkter||[]),p.minnesknep&&("Minnesknep: "+p.minnesknep)].filter(Boolean).join(". ");tts.speak(t.slice(0,1990),{language:"sv-SE"}).catch(()=>toast("Kunde inte läsa upp just nu."));break}
     case"coach":runCoach(c);break;
