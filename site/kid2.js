@@ -151,6 +151,8 @@ window.__K2 = function (A) {
     // Dagens mål
     const gs = goalsToday(c, k), md = l.mal || [];
     h += `<div class="k2goal"><div class="k2gs">${li("sun", "sun")}</div><div class="k2gl"><b>Dagens mål</b>${gs.map(([id, t]) => `<button class="k2gc" data-a="k2mal" data-v="${esc(id)}" aria-pressed="${md.includes(id)}"><span>${md.includes(id) ? li("check") : ""}</span>${esc(t)}</button>`).join("")}</div></div>`;
+    // klart idag
+    { const td = S.tasks.filter(x => x.child === c && x.doneTs && dkey(new Date(x.doneTs)) === dkey(d) && (x.done || x.quizOk)); td.forEach(x => { h += `<div class="k2alert ok">✅<span><b>${esc(A.klarTxt ? A.klarTxt(x) : "Klar")}!</b> 🎉${x.quizOk ? ` Testet: ${x.quizOk.r} av ${x.quizOk.n} rätt` : ""}</span></div>`; }); }
     // larm: sena läxor och prov
     const lt = lateTasks(c);
     if (lt.length) h += `<button class="k2alert" data-a="tab" data-v="skola">${li("alarm")}<span>${lt.length > 1 ? lt.length + " läxor är sena" : "En läxa är sen"}: ${esc(lt.map(x => x.subject || x.title).join(", "))}</span>${li("chev", "ch")}</button>`;
@@ -352,7 +354,7 @@ window.__K2 = function (A) {
         ui.k2draft = null; ui.k2lx = null; render(); window.scrollTo({ top: 0 }); toast(d.kind === "prov" ? "Provet är inlagt" : "Läxan är inlagd"); return true; }
       case "k2tg": safe(Store.update("tasks", b.dataset.id, { goal: v })); return true;
       case "k2klar": { const t = S.tasks.find(x => x.id === b.dataset.id); if (!t) return true; safe(Store.update("tasks", t.id, { done: true, doneTs: Date.now() }));
-        const g = GOALS.find(x => x[0] === t.goal); notify(c, "klar", `${kname(c)} har klarat ${(t.subject ? t.subject + " – " : "") + t.title}${g ? " (mål: " + g[1] + ")" : ""}!`);
+        const g = GOALS.find(x => x[0] === t.goal); notify(c, "klar", `${kname(c)}: ${A.klarTxt ? A.klarTxt(t) : "klar med " + (t.subject || t.title)}! ✓${g ? " (mål: " + g[1] + ")" : ""}`);
         ui.k2lxDone = t.id; plusOne(3); render(); window.scrollTo({ top: 0 }); return true; }
       case "k2lxOk": ui.k2lxDone = null; ui.k2lx = null; render(); return true;
       case "k2rut": ui.k2rut = v || null; render(); window.scrollTo({ top: 0 }); return true;
