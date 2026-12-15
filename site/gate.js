@@ -49,7 +49,13 @@
       if (r.error) { var e = new Error("AI svarade inte"); e.code = "ai"; e.cause = r.error; throw e; }
       return (r.data && r.data.text) || "";
     },
-    json: async function (prompt, opts) { return grabJson(await sample.text(prompt, opts)); }
+    json: async function (prompt, opts) { return grabJson(await sample.text(prompt, opts)); },
+    ical: async function (url) {
+      var r = await sb.functions.invoke("ai", { body: { ical: url } });
+      if (r.error) { var e = new Error("Kalendern svarade inte"); e.code = "ical"; e.cause = r.error; throw e; }
+      if (!r.data || !r.data.ics) { var e2 = new Error("Ingen kalender"); e2.code = "ical"; throw e2; }
+      return r.data.ics;
+    }
   };
   window.claude = {
     use: function (name) { return name === "db" ? dbReady : name === "sample" ? Promise.resolve(sample) : Promise.resolve(null); }

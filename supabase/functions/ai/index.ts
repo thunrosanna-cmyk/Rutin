@@ -1,4 +1,4 @@
-// RUTIN AI: läser foton (skolschema, veckobrev) och svarar med JSON.
+// RUTIN AI: läser foton (skolschema, veckobrev) och svarar med JSON. Hämtar också din iCal-kalender (bara läsning).
 // Klistras in i Supabase → Edge Functions → "ai". Kräver hemligheten ANTHROPIC_API_KEY.
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -27,10 +27,23 @@ Deno.serve(async (req) => {
   const { data: mem } = await sb.from("members").select("family_id").eq("user_id", u.user.id).limit(1);
   if (!mem?.length) return out({ error: "family" }, 403);
 
-  let body: { prompt?: string; images?: { media_type: string; data: string }[] };
+  let body: { prompt?: string; images?: { media_type: string; data: string }[]; ical?: string };
   try { body = await req.json(); } catch { return out({ error: "json" }, 400); }
-  const prompt = String(body.prompt || "").slice(0, 20000);
-  const imgs = (body.images || []).slice(0, 4).filter((i) => /^image\/(jpeg|png|webp|gif)$/.test(i.media_type) && i.data);
+
+  // iCal: hämta en publik kalenderlänk (webcal/https) och skicka tillbaka texten
+  if (body.ical) {
+    let url = String(body.ical).trim().replace(/^webcal:\/\//i, "https://");
+    if (!/^https:\/\/[^\s]+$/i.test(url)) return out({ error: "url" }, 400);
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": "RUTIN-calendar" } });
+      if (!r.ok) return out({ error: "fetch", status: r.status }, 502);
+      const ics = (await r.text()).slice(0, 3_000_000);
+      if (!/BEGIN:VCALENDAR/i.test(ics)) return out({ error: "notcal" }, 422);
+      return out({ ics });
+    } catch (e) { console.error(e); return out({ error: "fetch" }, 502); }
+  }
+  const prompt = String(body.prompt || "").slice(0, 90000);
+  const imgs = (body.images || []).slice(0, 20).filter((i) => /^image\/(jpeg|png|webp|gif)$/.test(i.media_type) && i.data);
   if (!prompt) return out({ error: "prompt" }, 400);
 
   try {

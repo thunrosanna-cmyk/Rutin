@@ -1591,7 +1591,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .matview p{margin:0;max-height:260px;overflow:auto;font-size:15px;white-space:pre-wrap}
 .matpics{display:flex;flex-wrap:wrap;gap:6px}.matpics img,.matold{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}.matpic{position:relative}.matpic .x{position:absolute;top:-6px;right:-6px;background:#fff;border-radius:50%;width:22px;height:22px;padding:0;color:#1F3A52}
 .matadd{display:flex;align-items:center;justify-content:center;min-height:72px;padding:0 12px;border:2px dashed #D9CFC2;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;color:#1F3A52;background:#fff}
-</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style><style>.aist{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EEF4FF;color:#1F3A52;border-radius:12px;padding:8px 10px;font-size:14px}.aist span{flex:1;min-width:140px}</style><style>.lxok{display:inline-block;background:#D9F4DF;color:#2F6B3A;border-radius:8px;padding:1px 7px;font-size:12px;margin-left:4px}.k2alert.ok{background:#DDF3E1!important;color:#1F3A52!important;border-color:#9ED6AA!important}</style>
+</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style><style>.aist{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EEF4FF;color:#1F3A52;border-radius:12px;padding:8px 10px;font-size:14px}.aist span{flex:1;min-width:140px}</style><style>.lxok{display:inline-block;background:#D9F4DF;color:#2F6B3A;border-radius:8px;padding:1px 7px;font-size:12px;margin-left:4px}.k2alert.ok{background:#DDF3E1!important;color:#1F3A52!important;border-color:#9ED6AA!important}</style><style>.whi.cal{background:#E8EEFF!important;color:#1F3A52}.mycal{display:flex;flex-direction:column;gap:4px}html .mycal,html.dk body .mycal{background:#F5F8FF!important;color:#1F3A52!important}html.dk body .mycal h2{color:#1F3A52!important}</style>
 
 
 
@@ -1638,7 +1638,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 11.1 · 9 dec";
+const APPVER="App 11.2 · 15 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1879,6 +1879,7 @@ const safe=p=>Promise.resolve(p).catch(e=>{toast("Kunde inte spara. Försök ige
 async function init(){
   render();
   try{ if(window.claude&&window.claude.use){ db=await window.claude.use("db"); sample=await window.claude.use("sample"); window.claude.use("tts").then(t=>{tts=t;if(t)render()}).catch(()=>{}); } }catch(e){db=null}
+  setTimeout(()=>{try{icalSync()}catch(e){}},2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{icalSync()}catch(e){}});
   if(db){
     mode="db";
     let n=0;const t=setTimeout(()=>{loaded=true;changed()},10000);
@@ -2175,6 +2176,40 @@ function viewLogin(){
     ${kidDevice()?"":`<h2 class="lsec">Vuxna</h2>`}<div class="wholist">${(kidDevice()?[]:allAdults()).map(a=>`<button class="wrow" data-a="login" data-v="__adult" data-id="${esc(a.id)}">${ava(a.id)}<span class="wt"><b>${esc(a.name)}</b><small>${esc(a.label||"Vuxen")} · PIN-kod</small></span><span class="chev">›</span></button>`).join("")}</div><button class="linkbtn" data-a="obRestart" style="align-self:center;margin-top:6px">Ny här? Starta kom igång-guiden</button></div>`;
 }
 
+/* ---------- iCal: förälderns egen kalender (bara läsning, sparas bara på den här telefonen) ---------- */
+const ICK=()=>"rutin-ical-"+(ui.adult||"");
+function icalGet(){try{return JSON.parse(localStorage.getItem(ICK())||"null")}catch(e){return null}}
+function icalSet(v){try{v?localStorage.setItem(ICK(),JSON.stringify(v)):localStorage.removeItem(ICK())}catch(e){toast("Kalendern är för stor för telefonen")}}
+function icsParse(txt){const L=txt.replace(/\r?\n[ \t]/g,"").split(/\r?\n/),evs=[];let cur=null;
+  const dt=(v,p)=>{const m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/);if(!m)return null;if(!m[4])return{d:`${m[1]}-${m[2]}-${m[3]}`,all:1};
+    let D=m[7]?new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])):new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);return{dt:D}};
+  for(const l of L){if(l==="BEGIN:VEVENT"){cur={ex:[]};continue}if(l==="END:VEVENT"){if(cur&&cur.s)evs.push(cur);cur=null;continue}if(!cur)continue;
+    const i=l.indexOf(":");if(i<0)continue;const k=l.slice(0,i),v=l.slice(i+1),key=k.split(";")[0];
+    if(key==="SUMMARY")cur.t=v.replace(/\\,/g,",").replace(/\\n/g," ").replace(/\;/g,";").replace(/\\\\/g,"\\");
+    else if(key==="DTSTART")cur.s=dt(v);else if(key==="DTEND")cur.e=dt(v);else if(key==="RRULE")cur.r=v;else if(key==="EXDATE")v.split(",").forEach(x=>{const q=dt(x);if(q)cur.ex.push(q.d||dkey(q.dt))});
+    else if(key==="STATUS"&&/CANCELLED/i.test(v))cur.cx=1;else if(key==="RECURRENCE-ID")cur.rid=1}
+  const from=new Date();from.setDate(from.getDate()-30);const to=new Date();to.setDate(to.getDate()+400);const out=[];
+  const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  evs.forEach(ev=>{if(ev.cx)return;const st=ev.s.all?parseK(ev.s.d):ev.s.dt,en=ev.e?(ev.e.all?parseK(ev.e.d):ev.e.dt):null,dur=en?en-st:0;
+    const push=d0=>{const k=dkey(d0);if(ev.ex.includes(k)||d0<from||d0>to)return;if(ev.s.all){const n=Math.max(1,Math.round(dur/864e5));for(let i=0;i<n&&i<60;i++){const x=new Date(d0);x.setDate(x.getDate()+i);out.push({d:dkey(x),s:ev.t||"",all:1})}}else{const e=new Date(d0.getTime()+dur);out.push({d:k,t:hm(d0),e:dur?hm(e):"",s:ev.t||""})}};
+    if(!ev.r){push(st);return}
+    const R={};ev.r.split(";").forEach(x=>{const [a,b]=x.split("=");R[a]=b});const iv=Number(R.INTERVAL)||1,cnt=Number(R.COUNT)||0,un=R.UNTIL?dt(R.UNTIL):null,until=un?(un.dt||parseK(un.d)):to;
+    const BD={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6},byd=R.BYDAY?R.BYDAY.split(",").map(x=>BD[x.slice(-2)]).filter(x=>x!=null):null;let n=0;
+    for(let i=0;i<3000;i++){let d0;if(R.FREQ==="DAILY"){d0=new Date(st);d0.setDate(st.getDate()+i*iv)}
+      else if(R.FREQ==="WEEKLY"){const wk=Math.floor(i/7),dd=i%7;if(wk%iv)continue;d0=new Date(st);d0.setDate(st.getDate()+i);if(byd?!byd.includes(d0.getDay()):dd!==0)continue}
+      else if(R.FREQ==="MONTHLY"){d0=new Date(st);d0.setMonth(st.getMonth()+i*iv);if(d0.getDate()!==st.getDate())continue}
+      else if(R.FREQ==="YEARLY"){d0=new Date(st);d0.setFullYear(st.getFullYear()+i*iv)}else{push(st);break}
+      if(d0>until||d0>to)break;n++;if(cnt&&n>cnt)break;push(d0)}});
+  return out.sort((a,b)=>a.d.localeCompare(b.d)||(a.t||"").localeCompare(b.t||""))}
+async function icalSync(force){const c=icalGet();if(!c||!c.url||!sample||!sample.ical)return;if(!force&&c.at&&Date.now()-c.at<30*60e3)return;if(ui.icBusy)return;ui.icBusy=true;
+  try{const ics=await sample.ical(c.url);const ev=icsParse(ics);icalSet({...c,at:Date.now(),ev,err:""});if(force)toast(`Kalendern är synkad 📅 (${ev.length} händelser)`)}
+  catch(e){icalSet({...c,err:"Kunde inte hämta kalendern"});if(force)toast("Kunde inte hämta kalendern. Kolla länken.")}ui.icBusy=false;render()}
+const myCal=k=>{if(ui.role!=="parent")return [];const c=icalGet();return c&&c.ev?c.ev.filter(x=>x.d===k):[]};
+function icalCard(){if(!sample||!sample.ical)return `<div class="card"><h2>📅 Min kalender (iCal)</h2><p class="muted small">Kommer när appen är kopplad till kontot.</p></div>`;const c=icalGet()||{};
+  return `<div class="card"><h2>📅 Min kalender (iCal)</h2><p class="muted small">Visa din egen kalender, t.ex. jobb, i RUTIN. Bara du ser den, och bara på den här telefonen. Appen läser kalendern men ändrar aldrig i den.</p>
+  ${c.url?`<p class="small" style="margin:0">${c.err?`⚠️ ${esc(c.err)}`:`✓ Kopplad${c.at?` · synkad ${esc(new Date(c.at).toLocaleString("sv-SE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))} · ${(c.ev||[]).length} händelser`:""}`}</p><div class="row"><button class="btn small primary" data-a="icSync">Synka nu</button><button class="btn small ghost" data-a="icDel">Koppla bort</button></div>`
+  :`<label for="icUrl">Kalenderlänk (börjar med webcal://)<input id="icUrl" type="url" placeholder="webcal://p01-caldav.icloud.com/published/…"></label><button class="btn primary" data-a="icSave">Koppla kalendern</button>
+  <details class="small"><summary><b>Så hittar du länken på iPhone</b></summary><ol style="margin:6px 0 0;padding-left:18px"><li>Öppna appen <b>Kalender</b> och tryck <b>Kalendrar</b> längst ned.</li><li>Tryck på <b>ⓘ</b> bredvid din kalender (t.ex. Hem eller Jobb). Den måste ligga under iCloud.</li><li>Slå på <b>Offentlig kalender</b> längst ned och tryck <b>Dela länk…</b> → <b>Kopiera</b>.</li><li>Kom tillbaka hit, håll fingret i rutan ovan och välj <b>Klistra in</b>.</li></ol></details>`}</div>`}
 /* ---------- parent home: every child at a glance ---------- */
 function pathSched(list,nowm){
   const H=29,n=list.length,xs=list.map(()=>9);
@@ -2225,6 +2260,7 @@ function viewHome(){
   const multi=kids().length>1&&!ui.child;
   const seg=`<div class="seg2">${multi?`<button data-a="hvMode" data-v="dag" aria-pressed="${!ui.hview||ui.hview==="dag"}">Barnen</button><button data-a="hvMode" data-v="lista" aria-pressed="${ui.hview==="lista"}">Lista</button>`:`<button data-a="hvMode" data-v="dag" aria-pressed="${ui.hview!=="vecka"}">Dag</button>`}<button data-a="hvMode" data-v="vecka" aria-pressed="${ui.hview==="vecka"}">Vecka</button></div>`;
   s+=startWelcome();
+  {const ce=ui.child?[]:myCal(dkey());if(ce.length)s+=`<div class="card mycal"><h2>📅 Din dag</h2>${ce.map(x=>`<div class="whi cal">${x.all?"<b>Heldag</b>":`<b>${esc(tdot(x.t))}${x.e?"–"+esc(tdot(x.e)):""}</b>`} <span>${esc(x.s)}</span></div>`).join("")}</div>`}
   s+=weekendCard();
   if(ui.hview==="vecka"){const wk=weekDays(ui.hwOff||0);s+=`<div class="schedcard"><div class="sch-h"><h2><button class="wnav" data-a="hwOff" data-v="-1" aria-label="Förra veckan">‹</button>Vecka ${isoWeek(wk[0].k)}<button class="wnav" data-a="hwOff" data-v="1" aria-label="Nästa vecka">›</button></h2>${seg}</div>${weekGrid(wk)}<p class="small muted" style="margin:0">Tryck på en dag för att se den i detalj.</p></div>`}
   else{const isT=hk===k;s+=`<div class="schedcard"><div class="sch-h"><h2>${isT?(multi?"Idag":"Dagens schema"):esc(fmtDay(hk).replace(/\.$/,""))}</h2><div class="row" style="gap:6px">${isT?`<span class="tpill">${esc(tdot(toHM(nowm)))}</span>`:`<button class="tpill" data-a="hwDay" data-v="${k}">Idag</button>`}${seg}</div></div>${multi&&ui.hview!=="lista"?kidCols(hk,isT,nowm):hItems.length?pathSched(hItems.map(x=>{const t=toMin(x.t),past=isT&&(x.e?toMin(x.e):t+1)<=nowm;return{t:x.t,title:x.title,icon:x.icon,state:isT&&nowAll.includes(x)?"now":past?"past":"",extra:x.e?` <span class="muted small">–${esc(tdot(x.e))}</span>`:"",side:`<span class="kavs">${x.who.map(kav).join("")}</span>`}}),nowm):`<p class="muted small" style="margin:0">Inget inlagt den här dagen.</p>`}</div>`}
@@ -3279,8 +3315,8 @@ function actCard(){const t=dkey();const acts=[...S.aktiviteter].filter(a=>a.date
     <div class="list">${acts.map(a=>`<div class="item">${ic(aicon(a))}<div class="grow"><div class="t">${esc(a.title)}</div><div class="small muted">${esc(actWho(a))} · ${a.date?esc(fmtDay(a.date)):Array.isArray(a.weekdays)?a.weekdays.map(d=>WD[d].slice(0,3)).join(", "):"Alla "+WD[Number(a.weekday)]}${a.time?" "+esc(atime(a)):""}${a.home?" · "+esc(hosTxt(a.home).toLowerCase()):""}${a.to?" t.o.m. "+esc(fmtDay(a.to)):""}</div></div><button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div></div>`;
 }
 function photosCard(){return `<div class="card"><h2>Profilbilder</h2><p class="muted small">Ladda upp ett foto på varje person. Det syns på inloggningen och i appen.</p><div class="list">${[...kids().map(k=>[k.id,k.name,"Barn"]),...allAdults().map(a=>[a.id,a.name,a.label||"Vuxen"])].map(([id,n,l])=>`<div class="item phrow">${ava(id)}<div class="grow"><div class="t">${esc(n)}</div><div class="small muted">${esc(l)}</div></div>${photoBtn(id,photos()[id]?"Byt":"Ladda upp")}${photos()[id]?`<button class="btn small ghost" data-a="phDel" data-v="${esc(id)}">Ta bort</button>`:""}</div>`).join("")}</div></div>`;}
-function whMini(k){const o=[];if(tasksOn(k).some(x=>x.kind==="prov"))o.push("📝");if(tasksOn(k).some(x=>x.kind!=="prov"))o.push("📚");const A=actsOn(k);if(A.some(a=>atype(a)==="skola"))o.push("🏫");if(A.some(a=>atype(a)==="traning"))o.push("🏃");if(A.some(a=>["aktivitet","plan"].includes(atype(a))))o.push("⭐");return o.slice(0,3)}
-function whInfo(k){const r=[],L=isLov(k);if(L)r.push(`<div class="whi lv">🌸 <span>${esc(L.name)} · ingen skola</span></div>`);
+function whMini(k){const o=[];if(myCal(k).length)o.push("📅");if(tasksOn(k).some(x=>x.kind==="prov"))o.push("📝");if(tasksOn(k).some(x=>x.kind!=="prov"))o.push("📚");const A=actsOn(k);if(A.some(a=>atype(a)==="skola"))o.push("🏫");if(A.some(a=>atype(a)==="traning"))o.push("🏃");if(A.some(a=>["aktivitet","plan"].includes(atype(a))))o.push("⭐");return o.slice(0,3)}
+function whInfo(k){const r=[],L=isLov(k);myCal(k).forEach(x=>r.push(`<div class="whi cal">📅 <span>${x.all?"Heldag":`<b>${esc(tdot(x.t))}${x.e?"–"+esc(tdot(x.e)):""}</b>`} ${esc(x.s)}</span></div>`));if(L)r.push(`<div class="whi lv">🌸 <span>${esc(L.name)} · ingen skola</span></div>`);
   kids().forEach(kd=>{const se=schoolEnd(kd.id,k);if(se!=null)r.push(`<div class="whi">🏫 <span><b style="color:${kidc(kd.id)}">${esc(kd.name)}</b> slutar skolan ${esc(tdot(toHM(se)))}</span></div>`)});
   tasksOn(k).forEach(x=>r.push(`<div class="whi">${x.kind==="prov"?"📝":"📚"} <span><b style="color:${kidc(x.child)}">${esc(kname(x.child))}</b> ${x.kind==="prov"?"Prov":"Läxa"}${x.subject?" "+esc(x.subject):""}: ${esc(x.title)}${x.done?" ✓":""}</span><button class="x" data-a="del" data-c="tasks" data-id="${esc(x.id)}" aria-label="Ta bort">×</button></div>`));
   actsOn(k).filter(a=>atype(a)!=="plan").sort((a,b)=>(toMin(a.time)||0)-(toMin(b.time)||0)).forEach(a=>r.push(`<div class="whi">${atype(a)==="skola"?"🏫":atype(a)==="traning"?"🏃":"⭐"} <span>${a.time?`<b>${esc(tdot(a.time))}${a.end?"–"+esc(tdot(a.end)):""}</b> `:""}${esc(a.title)} · ${esc(actWho(a))}</span>${a.auto||String(a.id||"").startsWith("idh-")?"":`<button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button>`}</div>`));
@@ -3378,7 +3414,7 @@ function viewSettings(){
   const famCard=HOST()?`<div class="card"><h2>Familj och inbjudningar</h2><p class="muted small">Bjud in vuxna med en kod och koppla barnens telefoner. Här loggar du också ut.</p><button class="btn primary" data-a="hostFam">Öppna ${esc(HOST().familyName()||"familjen")}</button></div>`:"";
   const tm=(window.RUTIN_THEME&&RUTIN_THEME.get())||"auto";
   const themeCard=`<div class="card"><h2>Utseende</h2><p class="muted small">Gäller den här telefonen.</p><div class="chips">${[["light","Ljust"],["dark","Mörkt"],["auto","Följ telefonen"]].map(([v,t])=>`<button class="chip" data-a="theme" data-v="${v}" aria-pressed="${tm===v}">${t}</button>`).join("")}</div></div>`;
-  return famCard+themeCard+phCard+`<div class="card"><h2>Barn</h2><div class="list">${kids().map((k,i)=>`<div class="item" style="flex-wrap:wrap">
+  return famCard+icalCard()+themeCard+phCard+`<div class="card"><h2>Barn</h2><div class="list">${kids().map((k,i)=>`<div class="item" style="flex-wrap:wrap">
       <label for="kn${i}" style="flex:2;min-width:150px">Namn<input type="text" id="kn${i}" data-kid="${esc(k.id)}" class="kn" value="${esc(k.name)}"></label>
       <label for="kp${i}" style="flex:1;min-width:120px">Max speltid (min)<input type="number" id="kp${i}" class="kp" min="0" step="15" value="${Number(k.playLimit)||60}"></label>
       <label style="flex-direction:row;align-items:center;gap:10px;flex-basis:100%"><input type="checkbox" class="kadhd" ${k.adhd?"checked":""} style="width:24px;height:24px"> Extra stöd (ADHD): medicin, korta pluggpass, lugn dag efter dålig sömn</label>
@@ -3685,6 +3721,9 @@ document.addEventListener("click",e=>{
     case"matSave":{const el=$("#matInfo-"+id);safe(Store.update("tasks",id,{info:(el?el.value:"").trim().slice(0,20000)}));ui.lxMat=null;autoStudy(id,2500);toast("Materialet är sparat 📎");render();break}
     case"matDel":{if(id==="new"){ui.lxPics=(ui.lxPics||[]).filter((_,i)=>i!==Number(v));render();break}const x=S.tasks.find(y=>y.id===id);if(!x)break;safe(Store.update("tasks",id,{pics:(x.pics||[]).filter((_,i)=>i!==Number(v))}));render();break}
     case"matBig":break;
+    case"icSave":{const v2=($("#icUrl")||{}).value||"";const u=v2.trim();if(!/^(webcal|https):\/\//i.test(u)){toast("Klistra in länken som börjar med webcal://");break}icalSet({url:u});toast("Hämtar kalendern…");icalSync(true);break}
+    case"icSync":icalSync(true);break;
+    case"icDel":icalSet(null);toast("Kalendern är bortkopplad");render();break;
     case"whTap":ui.whSel=v;ui.helpFor=null;render();setTimeout(()=>{const el=$(".whpan");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})},30);break;
     case"whSwap":{const k=v,ad=adults().map(a=>a.id);if(ad.length<2)break;const ex=S.perioder.filter(p=>p.from===k&&p.to===k);const cur=whoOn(k).a,nxt=ad[(ad.indexOf(cur)+1)%ad.length];
       ex.forEach(p=>safe(Store.remove("perioder",p.id)));S.perioder=S.perioder.filter(p=>!(p.from===k&&p.to===k));
