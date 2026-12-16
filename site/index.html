@@ -1591,7 +1591,15 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .matview p{margin:0;max-height:260px;overflow:auto;font-size:15px;white-space:pre-wrap}
 .matpics{display:flex;flex-wrap:wrap;gap:6px}.matpics img,.matold{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}.matpic{position:relative}.matpic .x{position:absolute;top:-6px;right:-6px;background:#fff;border-radius:50%;width:22px;height:22px;padding:0;color:#1F3A52}
 .matadd{display:flex;align-items:center;justify-content:center;min-height:72px;padding:0 12px;border:2px dashed #D9CFC2;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;color:#1F3A52;background:#fff}
-</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style><style>.aist{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EEF4FF;color:#1F3A52;border-radius:12px;padding:8px 10px;font-size:14px}.aist span{flex:1;min-width:140px}</style><style>.lxok{display:inline-block;background:#D9F4DF;color:#2F6B3A;border-radius:8px;padding:1px 7px;font-size:12px;margin-left:4px}.k2alert.ok{background:#DDF3E1!important;color:#1F3A52!important;border-color:#9ED6AA!important}</style><style>.whi.cal{background:#E8EEFF!important;color:#1F3A52}.mycal{display:flex;flex-direction:column;gap:4px}html .mycal,html.dk body .mycal{background:#F5F8FF!important;color:#1F3A52!important}html.dk body .mycal h2{color:#1F3A52!important}</style>
+</style><style>#matbusy{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#1F3A52;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:18px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style><style>.mathch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mathch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#E2D9CC);background:var(--surface);color:var(--text);border-radius:16px;padding:12px;font:inherit}.mathch button span{font-size:26px}.mathch button b{font-size:16px}.mathch button small{font-size:13px;opacity:.75}.mathch button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}</style><style>.aist{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EEF4FF;color:#1F3A52;border-radius:12px;padding:8px 10px;font-size:14px}.aist span{flex:1;min-width:140px}</style><style>.lxok{display:inline-block;background:#D9F4DF;color:#2F6B3A;border-radius:8px;padding:1px 7px;font-size:12px;margin-left:4px}.k2alert.ok{background:#DDF3E1!important;color:#1F3A52!important;border-color:#9ED6AA!important}</style><style>.whi.cal{background:#E8EEFF!important;color:#1F3A52}.mycal{display:flex;flex-direction:column;gap:4px}html .mycal,html.dk body .mycal{background:#F5F8FF!important;color:#1F3A52!important}html.dk body .mycal h2{color:#1F3A52!important}</style><style>
+.ovcard{display:flex;flex-direction:column;gap:10px}
+.ovtot{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.ovbig{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;background:#F3F5F9;color:#18212F}.ovbig small{font-size:13px;font-weight:800;opacity:.75}.ovbig b{font-size:18px;white-space:nowrap}
+.ovbig.p0{background:#FBE3D7}.ovbig.p1{background:#E3F1DC}.ovbig.oth{background:#EDE7FF}html .ovbig.all,html.dk body .ovbig.all{background:#1F3A52!important}html .ovbig.all *,html.dk body .ovbig.all *{color:#fff!important}html .inkcat[aria-pressed=true]{color:#fff}html.dk .inkcat[aria-pressed=true]{color:inherit}
+.ovhead,.ovrow{display:grid;grid-template-columns:1.6fr repeat(var(--oc,3),1fr) 1fr;gap:4px;align-items:center;font-size:13px}
+.ovhead{font-weight:800;color:#6B7686}.ovrow{border:0;background:#F6F7FA;border-radius:10px;padding:9px 8px;font:inherit;font-size:14px;color:#18212F;text-align:left;cursor:pointer}
+.ovv,.ovt{text-align:right;white-space:nowrap}.ovc{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 
 
 
@@ -1638,7 +1646,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 11.2 · 15 dec";
+const APPVER="App 11.3 · 16 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2126,12 +2134,27 @@ function inkSum(cat){const all=S.inkop.filter(x=>x.status==="done"&&(!cat||(x.ca
 const INKCATS=[["jul","🎄 Jul"],["fodd","🎂 Födelsedagar"],["klader","👕 Kläder"],["fotboll","⚽ Fotboll och avgifter"],["ovrigt","🛒 Övrigt"]];
 const inkCats=()=>[...INKCATS.slice(0,4),...(S.settings.inkCats||[]).map(c=>[c.id,"🏷️ "+c.name]),INKCATS[4]];
 const inkCatName=id=>(inkCats().find(x=>x[0]===id)||[id,id])[1];
-function viewInkop(){const cats=inkCats(),cat=cats.some(x=>x[0]===ui.inkCat)?ui.inkCat:"jul";
-  let h=`<h1>Inköp</h1><div class="inkcats">${cats.map(([id,l])=>`<button class="inkcat" data-a="inkCat" data-v="${esc(id)}" aria-pressed="${cat===id}">${esc(l)}</button>`).join("")}<button class="inkcat add" data-a="inkCatNew">＋ Egen</button></div>`;
+function viewInkop(){const cats=inkCats(),cat=ui.inkCat==="sum"||!ui.inkCat?"sum":cats.some(x=>x[0]===ui.inkCat)?ui.inkCat:"sum";
+  let h=`<h1>Inköp</h1><div class="inkcats"><button class="inkcat" data-a="inkCat" data-v="sum" aria-pressed="${cat==="sum"}">📊 Översikt</button>${cats.map(([id,l])=>`<button class="inkcat" data-a="inkCat" data-v="${esc(id)}" aria-pressed="${cat===id}">${esc(l)}</button>`).join("")}<button class="inkcat add" data-a="inkCatNew">＋ Egen</button></div>`;
   if(ui.inkCatNew)h+=`<div class="card"><div class="row"><input type="text" id="inkCatName" placeholder="T.ex. Skolresa, Sommarläger" style="flex:1;min-width:150px"><button class="btn small primary" data-a="inkCatSave">Spara</button></div></div>`;
+  if(cat==="sum")return h+inkOverview();
   if(cat==="jul"||cat==="fodd")return h+giftView(cat);
   const own=(S.settings.inkCats||[]).some(c=>c.id===cat);
   return h+inkCard(cat)+(own?`<button class="btn small ghost" data-a="inkCatDel" data-v="${esc(cat)}" style="align-self:center">Ta bort kategorin</button>`:"")}
+function inkOverview(){const kr=n=>Math.round(n).toLocaleString("sv-SE")+" kr",A=adults(),per=ui.inkOvPer||"allt",n=new Date(),ym=dkey(n).slice(0,7),y=String(n.getFullYear());
+  const inP=ts=>{if(per==="allt")return true;const k=ts?dkey(new Date(ts)):"";return per==="man"?k.startsWith(ym):k.startsWith(y)};
+  const rows=[];
+  S.inkop.filter(x=>x.status==="done"&&inP(x.doneTs||x.ts)).forEach(x=>rows.push({cat:x.cat||"ovrigt",who:x.who||"annan",amt:inkAmt(x),kid:x.child}));
+  S.onskelista.filter(x=>x.boughtBy&&inP(x.boughtTs||x.ts)).forEach(x=>rows.push({cat:(x.occ||"").startsWith("jul")?"jul":"fodd",who:x.boughtBy,amt:Number(x.paid||x.price)||0,kid:x.child}));
+  const cols=[...A.map(a=>[a.id,a.label||a.name,"p"+aidx(a.id)]),["annan","Annan","oth"]],sum=(f)=>rows.filter(f).reduce((t,r)=>t+r.amt,0);
+  const catRows=inkCats().map(([id,l])=>{const tot=sum(r=>r.cat===id);if(!tot)return "";return `<button class="ovrow" data-a="inkCat" data-v="${esc(id)}"><span class="ovc">${esc(l)}</span>${cols.map(([w,,cl])=>{const v=sum(r=>r.cat===id&&r.who===w);return `<span class="ovv ${cl}">${v?kr(v):"–"}</span>`}).join("")}<b class="ovt">${kr(tot)}</b></button>`}).join("");
+  const tots=cols.map(([w])=>sum(r=>r.who===w)),all=tots.reduce((a,b)=>a+b,0);
+  let diff="";if(A.length===2&&(tots[0]||tots[1])){const d=Math.abs(tots[0]-tots[1]),hi=tots[0]>tots[1]?0:1;diff=d<1?`<p class="inkdiff">Ni har köpt för lika mycket 👌</p>`:`<p class="inkdiff"><b>${esc(aname(A[hi].id))}</b> har köpt för <b>${kr(d)}</b> mer. Jämnt blir det om ${esc(aname(A[1-hi].id))} betalar <b>${kr(d/2)}</b>.</p>`}
+  const kidsum=kids().map(k=>[k,sum(r=>r.kid===k.id)]).filter(x=>x[1]);
+  return `<div class="card lightc ovcard"><div class="row between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">📊 Alla inköp</h2><div class="seg small">${[["man","Månad"],["ar","År"],["allt","Totalt"]].map(([v,l])=>`<button data-a="inkOvPer" data-v="${v}" aria-pressed="${per===v}">${l}</button>`).join("")}</div></div>
+    <div class="ovtot">${cols.map(([w,l,cl],i)=>tots[i]||w!=="annan"?`<div class="ovbig ${cl}"><small>${esc(l)}</small><b>${kr(tots[i])}</b></div>`:"").join("")}<div class="ovbig all"><small>Totalt</small><b>${kr(all)}</b></div></div>${diff}
+    ${catRows?`<div class="ovhead"><span class="ovc">Kategori</span>${cols.map(([,l,cl])=>`<span class="ovv ${cl}">${esc(l)}</span>`).join("")}<b class="ovt">Summa</b></div>${catRows}`:`<div class="empty">Inget köpt ${per==="man"?"den här månaden":per==="ar"?"i år":"än"}. Tryck M, P eller A på en sak när den är köpt.</div>`}
+    ${kidsum.length?`<p class="small muted" style="margin:0">Per barn: ${kidsum.map(([k,v])=>esc(k.name)+" "+kr(v)).join(" · ")}</p>`:""}</div>`}
 function giftOccs(){const n=new Date(),y=n.getMonth()===11&&n.getDate()>25?n.getFullYear()+1:n.getFullYear(),out=[["jul-"+y,"🎄 Jul "+y]];
   kids().forEach(k=>{let by=n.getFullYear();if(k.born){const m=Number(k.born.slice(5,7))-1;if(m<n.getMonth())by++}out.push(["fodd-"+k.id+"-"+by,"🎂 "+k.name+" "+by,k.id])});
   const extra=[...new Set(S.onskelista.map(x=>x.occ))].filter(o=>!out.some(x=>x[0]===o));return out}
@@ -3724,6 +3747,7 @@ document.addEventListener("click",e=>{
     case"icSave":{const v2=($("#icUrl")||{}).value||"";const u=v2.trim();if(!/^(webcal|https):\/\//i.test(u)){toast("Klistra in länken som börjar med webcal://");break}icalSet({url:u});toast("Hämtar kalendern…");icalSync(true);break}
     case"icSync":icalSync(true);break;
     case"icDel":icalSet(null);toast("Kalendern är bortkopplad");render();break;
+    case"inkOvPer":ui.inkOvPer=v;render();break;
     case"whTap":ui.whSel=v;ui.helpFor=null;render();setTimeout(()=>{const el=$(".whpan");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})},30);break;
     case"whSwap":{const k=v,ad=adults().map(a=>a.id);if(ad.length<2)break;const ex=S.perioder.filter(p=>p.from===k&&p.to===k);const cur=whoOn(k).a,nxt=ad[(ad.indexOf(cur)+1)%ad.length];
       ex.forEach(p=>safe(Store.remove("perioder",p.id)));S.perioder=S.perioder.filter(p=>!(p.from===k&&p.to===k));
