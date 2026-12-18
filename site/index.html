@@ -1599,6 +1599,21 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .ovhead,.ovrow{display:grid;grid-template-columns:1.6fr repeat(var(--oc,3),1fr) 1fr;gap:4px;align-items:center;font-size:13px}
 .ovhead{font-weight:800;color:#6B7686}.ovrow{border:0;background:#F6F7FA;border-radius:10px;padding:9px 8px;font:inherit;font-size:14px;color:#18212F;text-align:left;cursor:pointer}
 .ovv,.ovt{text-align:right;white-space:nowrap}.ovc{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style><style>
+.trnq{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;background:#E9F6EC;color:#1F3A52;font:inherit;margin:8px 0;cursor:pointer}
+.trnqr{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;font-size:15px}
+.trndots{display:flex;gap:4px}.trndots i{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #9ED6AA}.trndots i.on{background:#3FA35A;border-color:#3FA35A}
+.trng{background:#fff;border-radius:18px;padding:12px;margin:10px 0;color:#1F3A52;box-shadow:0 2px 8px rgba(31,58,82,.06)}.trng.ok{background:#E9F6EC}
+.trngh{display:flex;align-items:center;gap:8px;font-size:18px}.trnge{font-size:24px}.trngh b{flex:1}.trngn{font-weight:800;font-size:15px}
+.trnwk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.trnwk button{border:2px solid #E2D9CC;background:#FBF8F4;border-radius:12px;min-height:50px;font:inherit;font-weight:800;font-size:16px;color:#1F3A52;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.trnwk button small{font-size:11px;opacity:.6}.trnwk button.td{border-color:#1F3A52}.trnwk button[aria-pressed=true]{background:#3FA35A;border-color:#3FA35A;color:#fff}.trnwk button:disabled{opacity:.4}
+.trnok{margin:8px 0 0;font-weight:800;color:#2F6B3A}
+.trnps{display:flex;flex-direction:column;gap:8px}.trnp{display:flex;align-items:center;gap:12px;border:0;background:#fff;border-radius:16px;padding:12px;font:inherit;color:#1F3A52;text-align:left;box-shadow:0 2px 8px rgba(31,58,82,.06)}.trnp>span:nth-child(2){flex:1;display:flex;flex-direction:column}.trnp small{opacity:.7}
+.trnpm{width:52px;height:52px;border-radius:14px;background:#FFE7DC;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:20px;line-height:1}.trnpm small{font-size:11px}
+.trnex{display:flex;flex-direction:column;gap:8px;margin:10px 0}.trnexr{display:flex;align-items:center;gap:12px;border:2px solid #E2D9CC;background:#fff;border-radius:14px;padding:12px;font:inherit;font-size:17px;color:#1F3A52;text-align:left}.trnexr.ok{background:#E9F6EC;border-color:#9ED6AA}
+.trnck{width:32px;height:32px;border-radius:50%;background:#F1EAE1;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.trnexr.ok .trnck{background:#3FA35A;color:#fff}
+.trnpe{border:1.5px solid var(--line,#E2D9CC);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.k2nav button{min-width:0}.trnpe .seg button{white-space:nowrap;padding:6px 10px}.trnpe input,.card .trnG{min-width:0;width:100%}
 </style>
 
 
@@ -1646,7 +1661,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 11.3 · 16 dec";
+const APPVER="App 11.4 · 18 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1967,7 +1982,7 @@ function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null
   let tabs;
   if(P){if(ui.tab==="idag")ui.tab="hem";if(ui.tab==="vecka")ui.tab="plan"}
   if(P)tabs=[["hem","Start"],["plan","Schema"],["plugga","Läxa"],["mat","Mat"],["inkop","Inköp"],["schema","Familjen AB"]];
-  else tabs=[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mat","Mat"],["mal","Mål"],["mer","Mer"]];
+  else tabs=trnOf(ui.child)?[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["trn","Träning"],["mat","Mat"],["mal","Mål"],["mer","Mer"]]:[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mat","Mat"],["mal","Mål"],["mer","Mer"]];
   const hiddenOk=(!P&&ui.child&&["skola","guider","plugga","mat","schema","onska"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
   if(!hiddenOk&&!tabs.some(t=>t[0]===ui.tab))ui.tab=tabs[0][0];
   if(ui.tab!=="plugga"&&ui.study)ui.study=null;
@@ -1979,13 +1994,13 @@ function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null
     ${P&&["hem","plugga","skola","guider"].includes(ui.tab)?`<div class="kidswitch"><button data-a="pick" data-v="" aria-pressed="${!ui.child}">${ic("schema")}Alla</button>${kids().map(k=>`<button data-a="pick" data-v="${esc(k.id)}" aria-pressed="${ui.child===k.id}">${ava(k.id)}${esc(k.name)}</button>`).join("")}</div>`:""}</header>`;
   if(mode==="local")h+=`<div class="banner">Delad lagring är inte tillgänglig här, så allt sparas bara i den här webbläsaren. Koppla appen till familjens konto för att föräldrar och barn ska se samma saker.</div>`;
   if(storeError)h+=`<div class="banner">${esc(storeError)}</div>`;
-  const NI={plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',plugga:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 7v13"/>',mat:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',idag:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',hem:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',vecka:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',schema:'<path d="M2 12l6-5 6 5v8H2zM10 9l6-5 6 5v11h-6"/>',skola:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/>',plugga:'<path d="M12 3a6 6 0 0 0-3.5 11c.8.6 1.5 1.6 1.5 3h4c0-1.4.7-2.4 1.5-3A6 6 0 0 0 12 3zM10 20h4"/>',prata:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',installningar:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+  const NI={trn:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>',plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',plugga:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 7v13"/>',mat:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',idag:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',hem:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',vecka:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',schema:'<path d="M2 12l6-5 6 5v8H2zM10 9l6-5 6 5v11h-6"/>',skola:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/>',plugga:'<path d="M12 3a6 6 0 0 0-3.5 11c.8.6 1.5 1.6 1.5 3h4c0-1.4.7-2.4 1.5-3A6 6 0 0 0 12 3zM10 20h4"/>',prata:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',installningar:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
   NI.inkop='<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>';NI.ny='<path d="M12 6v12M6 12h12"/>';NI.mal='<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>';NI.mer='<path d="M5 7h14M5 12h14M5 17h14"/>';
   const navHtml=`<nav class="bnav ${P?"":"k2nav"}" aria-label="Meny">${tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" ${t[0]==="ny"?'class="k2plus" aria-label="Lägg till"':""} ${ui.tab===t[0]||(hiddenOk&&ui.child&&!P&&t[0]==="idag"&&ui.tab!=="mat")?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[t[0]]||NI.idag}</svg>${t[1]}</button>`).join("")}</nav>`;
   if(!loaded)h+=`<p class="muted">Hämtar…</p>`;
   h+=navHtml;
   if(hiddenOk&&ui.tab!=="guider"&&!ui.study&&!["prata","installningar"].includes(ui.tab)&&!(!P&&(ui.tab==="skola"||ui.tab==="mat")))h+=`<button class="backbtn" data-a="tab" data-v="${P?"idag":"mer"}">‹ ${P?"Idag":"Tillbaka"}</button>`;
-  const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child),onska:()=>`<div class="k2">${giftView()}</div>`}:{};
+  const KV=!P?{idag:()=>ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):k2().viewHome(ui.child),vecka:()=>k2().viewWeek(ui.child),mal:()=>k2().viewGoals(ui.child),trn:()=>viewTrn(ui.child),mer:()=>k2().viewMore(ui.child),skola:()=>k2().viewLaxor(ui.child),onska:()=>`<div class="k2">${giftView()}</div>`}:{};
   const BAV=!P&&ui.child&&((ui.tab==="mer"&&ui.k2bavOpen)||(ui.tab==="idag"&&!ui.sub&&!ui.k2rut&&k2().needBav(ui.child)));
   h+=(P&&ui.guide)?viewGuide():BAV?k2().viewBav(ui.child):(KV[ui.tab]||({plan:viewPlan,mat:viewMat,hem:()=>ui.child?(ui.sub?viewToday():ui.k2rut?k2().viewRutin(ui.child,ui.k2rut):`<div class="k2p">${k2().viewHome(ui.child)}</div>`):viewHome(),schema:viewSchedule,guider:viewGuides,prata:viewTalk,installningar:viewSettings,idag:viewToday,vecka:viewWeek,skola:viewSchool,plugga:viewStudy,inkop:viewInkop})[ui.tab])();
   if(!P)h+=k2().sheet();
@@ -1995,7 +2010,7 @@ function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null
   gamCheck();
   setTimeout(lateCheck,0);
 }
-let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,matView,klarTxt,markTaskDone,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,schoolEvs,helloFor,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
+let K2=null;const k2=()=>K2||(K2=window.__K2({S,ui,esc,matView,trnQuick,klarTxt,markTaskDone,kid,kname,getLog,setLog,dkey,parseK,actsOn,atype,aicon,lessonsFor,schoolOn,dinnerOn,dinnerTime,schoolEvs,helloFor,jobTxt,dayAnchors,toMin,toHM,tdot,guides,nowGuide,whoOn,hosTxt,weekDays,isoWeek,ava,render,routsFor,status,lateTasks,openTasks,daysUntil,gamCard,celebrate,toast,cheer,plusOne,notify,Store,safe,kidLessons}));
 const APPLINK=location.origin+location.pathname.replace(/index\.html$/,"");const HOST=()=>window.RUTIN_HOST||null;
 const slug=(n,taken)=>{const b=(n||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")||"person";let id=b,i=2;while(taken.includes(id))id=b+i++;return id};
 function obInit(){if(!ui.ob)ui.ob={step:0,fam:S.settings.familyName||(HOST()&&HOST().familyName&&HOST().familyName())||"",adults:allAdults().map(a=>({...a})),kids:kids().map(k=>({...k})),pattern:{...pat()}};return ui.ob}
@@ -3238,15 +3253,45 @@ function summerCard(){const y=summerYear();
 function viewSchedule(){
   if(ui.role==="child")return `<div class="row between"><h1>Mina hem</h1>${isAdmin()?`<button class="avatarbtn" data-a="logout">${ava(ui.child)}Byt användare</button>`:""}</div><div class="item phrow" style="margin-bottom:8px">${ava(ui.child)}<div class="grow"><div class="t">Din bild</div><div class="small muted">Välj ett foto på dig själv</div></div>${photoBtn(ui.child,photos()[ui.child]?"Byt":"Ladda upp")}</div>`+packCard()+viewScheduleInner()+contactsCard(true);
   let seg=ui.mh||(isExtra()?"packa":"familj");if(seg==="schema")seg=isExtra()?"packa":"familj";
-  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
+  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["trn","Träning","traning"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
   let h=`<h1>Familjen AB</h1><div class="segnav">${segs.map(x=>`<button data-a="mh" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`;
   if(seg==="familj"&&!isExtra())return h+famPage();
   if(seg==="pengar"&&!isExtra())return h+vpCard()+expCard();
+  if(seg==="trn")return h+trnEditor();
   if(seg==="packa")return h+packCard();
   if(seg==="kontakter")return h+contactsCard(false);
   if(seg==="onska")return h+giftView();
   return h+viewScheduleInner();
 }
+/* ---------- Träning (per barn): veckomål + egna pass ---------- */
+const GYMEX={15:["Knäböj 3×12","Armhävningar 3×10","Utfall 2×10 per ben","Planka 3×30 sek","Mountain climbers 2×30 sek"],30:["Uppvärmning 5 min (hopprep eller jogg)","Knäböj 4×12","Armhävningar 4×10","Utfall 3×10 per ben","Rygglyft 3×12","Planka 3×40 sek","Burpees 3×8","Stretch 5 min"]};
+const trnOf=c=>((S.settings.trn||{})[c])||null;
+function trnSave(c,t){const all={...(S.settings.trn||{})};if(t)all[c]=t;else delete all[c];S.settings={...S.settings,trn:all};safe(Store.settings({trn:all}))}
+function trnWeek(c,off){const wk=weekDays(off||0);return wk.map(d=>d.k)}
+function trnDone(c,gid,k){const l=getLog(c,k)||{};return !!((l.trn||{})[gid])}
+function trnCount(c,gid){return trnWeek(c).filter(k=>trnDone(c,gid,k)).length}
+function trnQuick(c){const T=trnOf(c);if(!T||!(T.goals||[]).length)return "";
+  return `<button class="trnq" data-a="tab" data-v="trn"><b>💪 Träning den här veckan</b>${T.goals.map(g=>{const n=trnCount(c,g.id);return `<span class="trnqr"><span>${esc(g.e||"🏃")} ${esc(g.name)}</span><span class="trndots">${Array.from({length:g.per},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span><b>${Math.min(n,g.per)}/${g.per}</b>${n>=g.per?"✅":""}</span>`}).join("")}</button>`}
+function viewTrn(c){const T=trnOf(c);const k=dkey();
+  if(!T)return `<div class="k2"><div class="k2top"><h1>Träning</h1></div><p class="k2sd">Mamma eller pappa lägger in din träning.</p></div>`;
+  if(ui.trnPass){const p=(T.pass||[]).find(x=>x.id===ui.trnPass);if(p){const dn=ui.trnEx||[];const all=(p.ex||[]).length;
+    return `<div class="k2"><div class="k2top"><button class="k2back" data-a="trnPass" data-v="" aria-label="Tillbaka">‹</button><h1 style="flex:1;font-size:24px">${esc(p.name)}</h1></div><p class="k2sd">⏱️ ${p.min} min · ${dn.length} av ${all} klara</p>
+      <div class="trnex">${(p.ex||[]).map((x,i)=>`<button class="trnexr ${dn.includes(i)?"ok":""}" data-a="trnEx" data-v="${i}"><span class="trnck">${dn.includes(i)?"✓":i+1}</span><span>${esc(x)}</span></button>`).join("")}</div>
+      <button class="k2main" data-a="trnPassDone" data-v="${esc(p.id)}">${dn.length>=all?"Klart! Bocka av passet 🎉":"Jag har kört passet ✓"}</button></div>`}}
+  const wk=trnWeek(c),WD=["M","T","O","T","F","L","S"];
+  return `<div class="k2"><div class="k2top"><h1>Träning 💪</h1></div><p class="k2sd">Vecka ${isoWeek(k)} · tryck på en dag när du har tränat</p>
+    ${(T.goals||[]).map(g=>{const n=trnCount(c,g.id);return `<div class="trng ${n>=g.per?"ok":""}"><div class="trngh"><span class="trnge">${esc(g.e||"🏃")}</span><b>${esc(g.name)}</b><span class="trngn">${Math.min(n,g.per)} av ${g.per}</span></div>
+      <div class="trnwk">${wk.map((d,i)=>`<button data-a="trnTog" data-v="${esc(g.id)}" data-k="${d}" aria-pressed="${trnDone(c,g.id,d)}" class="${d===k?"td":""}" ${d>k?"disabled":""}><small>${WD[i]}</small>${trnDone(c,g.id,d)?"✓":parseK(d).getDate()}</button>`).join("")}</div>${n>=g.per?`<p class="trnok">Veckans ${esc(g.name.toLowerCase())} klar! Grymt 🎉</p>`:""}</div>`}).join("")}
+    ${(T.pass||[]).length?`<h2 class="k2h2">Mina pass</h2><div class="trnps">${T.pass.map(p=>`<button class="trnp" data-a="trnPass" data-v="${esc(p.id)}"><span class="trnpm">${p.min}<small>min</small></span><span><b>${esc(p.name)}</b><small>${(p.ex||[]).length} övningar</small></span><span>›</span></button>`).join("")}</div>`:""}</div>`}
+function trnEditor(){const ks=kids(),c=ui.trnKid&&ks.some(k=>k.id===ui.trnKid)?ui.trnKid:(ks.find(k=>trnOf(k.id))||ks[0]||{}).id;if(!c)return "";const T=trnOf(c);
+  let h=`<div class="card"><h2>💪 Träning</h2><div class="chips">${ks.map(k=>`<button class="chip" data-a="trnKid" data-v="${esc(k.id)}" aria-pressed="${k.id===c}">${esc(k.name)}</button>`).join("")}</div>`;
+  if(!T)return h+`<p class="muted">${esc(kname(c))} har ingen träning inlagd än. Då syns ingen träningsflik.</p><button class="btn primary" data-a="trnStart" data-v="${esc(c)}">Lägg in träning för ${esc(kname(c))}</button></div>`;
+  h+=`<p class="muted small" style="margin:0">${esc(kname(c))} ser en flik Träning och en snabbvy på hemskärmen.</p><div class="grp">Varje vecka</div>${(T.goals||[]).map((g,i)=>`<div class="row" style="align-items:flex-end;flex-wrap:nowrap"><label style="width:58px">Ikon<input class="trnG" data-i="${i}" data-f="e" value="${esc(g.e||"")}" maxlength="4"></label><label style="flex:2">Vad<input class="trnG" data-i="${i}" data-f="name" value="${esc(g.name)}"></label><label style="width:80px">Ggr/v<input class="trnG" data-i="${i}" data-f="per" type="number" min="1" max="7" value="${g.per}"></label><button class="x" data-a="trnGDel" data-v="${i}" aria-label="Ta bort">×</button></div>`).join("")}<button class="btn small ghost" data-a="trnGAdd">＋ Nytt veckomål</button>
+  <div class="grp">Pass (t.ex. gym)</div>${(T.pass||[]).map((p,i)=>`<div class="trnpe"><div class="row" style="flex-wrap:nowrap;align-items:flex-end"><label style="flex:2">Namn<input class="trnP" data-i="${i}" data-f="name" value="${esc(p.name)}"></label><div class="seg small" style="flex:none">${[15,30].map(m=>`<button data-a="trnMin" data-v="${i}" data-k="${m}" aria-pressed="${p.min===m}">${m} min</button>`).join("")}</div><button class="x" data-a="trnPDel" data-v="${i}" aria-label="Ta bort">×</button></div><label>Övningar (en per rad)<textarea class="trnP" data-i="${i}" data-f="ex" rows="5">${esc((p.ex||[]).join("\n"))}</textarea></label></div>`).join("")}
+  <div class="row"><button class="btn small ghost" data-a="trnPAdd" data-v="15">＋ Pass 15 min</button><button class="btn small ghost" data-a="trnPAdd" data-v="30">＋ Pass 30 min</button></div>
+  <button class="btn primary" data-a="trnSaveAll" data-v="${esc(c)}">Spara</button><button class="btn small ghost" data-a="trnOff" data-v="${esc(c)}" style="align-self:center">Ta bort träningen för ${esc(kname(c))}</button></div>`;return h}
+function trnCollect(c){const T=JSON.parse(JSON.stringify(trnOf(c)||{goals:[],pass:[]}));document.querySelectorAll(".trnG").forEach(el=>{const g=T.goals[+el.dataset.i];if(!g)return;const f=el.dataset.f;g[f]=f==="per"?Math.max(1,Math.min(7,Number(el.value)||1)):el.value.trim()});
+  document.querySelectorAll(".trnP").forEach(el=>{const p=T.pass[+el.dataset.i];if(!p)return;if(el.dataset.f==="ex")p.ex=el.value.split("\n").map(x=>x.trim()).filter(Boolean);else p.name=el.value.trim()||p.name});return T}
 /* ---------- screen-free days ---------- */
 function sfCard(){const d=SF();
   return `<div class="card plan"><h2>${ic("noscreen")}Skärmfria dagar</h2><p class="muted">Dagar utan speltid för alla barn. Barnen ser det på startsidan och speltiden byts mot tips på annat kul.</p>
@@ -3748,6 +3793,19 @@ document.addEventListener("click",e=>{
     case"icSync":icalSync(true);break;
     case"icDel":icalSet(null);toast("Kalendern är bortkopplad");render();break;
     case"inkOvPer":ui.inkOvPer=v;render();break;
+    case"trnKid":ui.trnKid=v;render();break;
+    case"trnStart":{trnSave(v,{goals:[{id:"g"+uid(),name:"Fotboll",e:"⚽",per:3},{id:"gym",name:"Gym",e:"🏋️",per:2}],pass:[{id:"p"+uid(),name:"Gympass A",min:15,ex:GYMEX[15].slice()},{id:"p"+uid(),name:"Gympass B",min:30,ex:GYMEX[30].slice()},{id:"p"+uid(),name:"Gympass C",min:30,ex:GYMEX[30].slice()}]});ui.trnKid=v;toast("Träningen är inlagd. Ändra som du vill och tryck Spara.");render();break}
+    case"trnGAdd":case"trnPAdd":case"trnGDel":case"trnPDel":case"trnMin":{const ks=kids(),c=ui.trnKid&&ks.some(k=>k.id===ui.trnKid)?ui.trnKid:(ks.find(k=>trnOf(k.id))||ks[0]).id,T=trnCollect(c);
+      if(a==="trnGAdd")T.goals.push({id:"g"+uid(),name:"",e:"🏃",per:2});if(a==="trnGDel")T.goals.splice(+v,1);
+      if(a==="trnPAdd")T.pass.push({id:"p"+uid(),name:"Gympass "+String.fromCharCode(65+T.pass.length),min:+v,ex:GYMEX[+v].slice()});if(a==="trnPDel")T.pass.splice(+v,1);
+      if(a==="trnMin"){const p=T.pass[+v];if(p)p.min=+b.dataset.k}trnSave(c,T);render();break}
+    case"trnSaveAll":{const T=trnCollect(v);T.goals=T.goals.filter(g=>g.name);trnSave(v,T);toast("Träningen är sparad 💪");render();break}
+    case"trnOff":{if(ui.confirmDel!=="trn"+v){ui.confirmDel="trn"+v;b.textContent="Säker? Tryck igen";return}ui.confirmDel=null;trnSave(v,null);render();break}
+    case"trnTog":{const c=ui.child,k=b.dataset.k,l=getLog(c,k)||{},tr={...(l.trn||{})},on=!tr[v];tr[v]=on?1:0;setLog(c,{trn:tr},k);if(on){const T=trnOf(c),g=(T.goals||[]).find(x=>x.id===v),n=trnCount(c,v);if(g&&n===g.per){celebrate("Veckans "+g.name.toLowerCase()+" klar!",`${n} av ${g.per} – grymt jobbat! 💪`,3);if(ui.role==="child")notify(c,"trn",`${kname(c)} har klarat veckans ${g.name.toLowerCase()} (${n} av ${g.per})! 💪`)}else toast(cheer())}break}
+    case"trnPass":ui.trnPass=v||null;ui.trnEx=[];render();window.scrollTo({top:0});break;
+    case"trnEx":{const i=+v,d=ui.trnEx||[];ui.trnEx=d.includes(i)?d.filter(x=>x!==i):[...d,i];render();break}
+    case"trnPassDone":{const c=ui.child,T=trnOf(c),p=(T.pass||[]).find(x=>x.id===v),g=(T.goals||[]).find(x=>x.id==="gym")||(T.goals||[]).find(x=>/gym/i.test(x.name)),k=dkey();if(g){const l=getLog(c,k)||{},tr={...(l.trn||{})};tr[g.id]=1;setLog(c,{trn:tr},k)}
+      ui.trnPass=null;ui.trnEx=[];celebrate("Passet är klart!",`${p?p.name:"Pass"} · ${p?p.min:""} min 💪`,3);if(ui.role==="child")notify(c,"trn",`${kname(c)} har kört ${p?p.name:"ett pass"} (${p?p.min:""} min) 💪`);render();break}
     case"whTap":ui.whSel=v;ui.helpFor=null;render();setTimeout(()=>{const el=$(".whpan");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})},30);break;
     case"whSwap":{const k=v,ad=adults().map(a=>a.id);if(ad.length<2)break;const ex=S.perioder.filter(p=>p.from===k&&p.to===k);const cur=whoOn(k).a,nxt=ad[(ad.indexOf(cur)+1)%ad.length];
       ex.forEach(p=>safe(Store.remove("perioder",p.id)));S.perioder=S.perioder.filter(p=>!(p.from===k&&p.to===k));

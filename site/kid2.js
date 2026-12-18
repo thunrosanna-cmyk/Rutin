@@ -151,6 +151,7 @@ window.__K2 = function (A) {
     // Dagens mål
     const gs = goalsToday(c, k), md = l.mal || [];
     h += `<div class="k2goal"><div class="k2gs">${li("sun", "sun")}</div><div class="k2gl"><b>Dagens mål</b>${gs.map(([id, t]) => `<button class="k2gc" data-a="k2mal" data-v="${esc(id)}" aria-pressed="${md.includes(id)}"><span>${md.includes(id) ? li("check") : ""}</span>${esc(t)}</button>`).join("")}</div></div>`;
+    if (A.trnQuick) h += A.trnQuick(c);
     // klart idag
     { const td = S.tasks.filter(x => x.child === c && x.doneTs && dkey(new Date(x.doneTs)) === dkey(d) && (x.done || x.quizOk)); td.forEach(x => { h += `<div class="k2alert ok">✅<span><b>${esc(A.klarTxt ? A.klarTxt(x) : "Klar")}!</b> 🎉${x.quizOk ? ` Testet: ${x.quizOk.r} av ${x.quizOk.n} rätt` : ""}</span></div>`; }); }
     // larm: sena läxor och prov
