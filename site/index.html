@@ -1614,6 +1614,16 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 .trnck{width:32px;height:32px;border-radius:50%;background:#F1EAE1;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.trnexr.ok .trnck{background:#3FA35A;color:#fff}
 .trnpe{border:1.5px solid var(--line,#E2D9CC);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .k2nav button{min-width:0}.trnpe .seg button{white-space:nowrap;padding:6px 10px}.trnpe input,.card .trnG{min-width:0;width:100%}
+</style><style>
+html .tripcard .triph{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b7a8c;margin:10px 0 6px}
+html .tripr{display:flex;gap:10px;align-items:flex-start;background:#FFF8E6;border-radius:14px;padding:10px 12px;margin-bottom:8px;color:#1F3A52}
+html .tripr.now{background:#FFE9B0;box-shadow:inset 0 0 0 2px #F5B82E}
+html .tripr.past{opacity:.6;background:#F3F1EE}
+html .tripr .tripi{font-size:24px;line-height:1}
+html .tripr .small,html .tripr .t{color:#1F3A52}
+html .trtypes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+html .trtypes button{border:0;border-radius:999px;padding:8px 12px;background:#EEF2F6;color:#1F3A52;font:inherit;font-size:14px}
+html .trtypes button[aria-pressed=true]{background:#1F3A52;color:#fff}
 </style>
 
 
@@ -1661,7 +1671,7 @@ html .wherec .whd.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 11.4 · 18 dec";
+const APPVER="App 11.5 · 21 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2530,6 +2540,27 @@ function tally(y){
     if(a==="both"){both++;if(past)bothDone++}else if(a==="split"){adults().forEach(x=>{out[x.id]+=.5;if(past)done[x.id]+=.5})}else if(out[a]!=null){out[a]++;if(past)done[a]++}}
   return{out,done,both,bothDone};
 }
+const TRTYPES=[["utomlands","✈","Utomlands"],["resa","🧳","Resa i Sverige"],["jobb","💼","Jobbresa"],["annat","📍","Borta annat"]];
+function trType(r){return TRTYPES.find(x=>x[0]===(r.typ||"utomlands"))||TRTYPES[0]}
+function tripsCard(){
+  const me=ui.adult,oth=otherAdult(me),t=dkey(),nx=new Date();nx.setDate(nx.getDate()+1);
+  const vis=S.resor.filter(r=>r.shared||r.adult===me).sort((a,b)=>a.from.localeCompare(b.from));
+  const now=vis.filter(r=>r.from<=t&&t<=r.to),up=vis.filter(r=>r.from>t),past=vis.filter(r=>r.to<t).reverse().slice(0,ui.trPast?20:0);
+  const days=r=>Math.round((new Date(r.to)-new Date(r.from))/864e5)+1;
+  const row=(r,cls)=>{const T=trType(r);return `<div class="tripr ${cls||""}"><div class="tripi">${T[1]}</div><div class="grow"><div class="t"><b>${esc(aname(r.adult))}</b> · ${esc(r.place||T[2])}</div><div class="small">${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""} · ${days(r)} ${days(r)===1?"dag":"dagar"}${r.typ&&r.place?" · "+esc(T[2]):""}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}${r.adult===me?`<span class="pill ${r.shared?"accent":"neutral"}">${r.shared?"Syns för "+esc(aname(oth.id)):"Bara du ser"}</span>`:""}</div>${r.adult===me?`<button class="x" data-a="del" data-c="resor" data-id="${esc(r.id)}" aria-label="Ta bort">×</button>`:""}</div>`};
+  let s=`<div class="card plan tripcard"><h2>✈ Borta och utomlands</h2><p class="muted">Lägg in när du är utomlands eller borta en längre tid, så vet ${esc(aname(oth.id))} var du är.</p>`;
+  if(now.length)s+=`<div class="triph">Borta just nu</div>${now.map(r=>row(r,"now")).join("")}`;
+  s+=`<div class="triph">Kommande</div>${up.length?up.map(r=>row(r)).join(""):`<div class="empty">Inget inlagt framåt.</div>`}`;
+  s+=`<button class="btn small ghost" data-a="trPast">${ui.trPast?"Dölj tidigare":"Visa tidigare"}</button>${past.map(r=>row(r,"past")).join("")}</div>`;
+  const ty=ui.trTyp||"utomlands";
+  s+=`<div class="card plan"><h2>Lägg in borta-period</h2>
+    <div class="trtypes">${TRTYPES.map(x=>`<button data-a="trTyp" data-v="${x[0]}" aria-pressed="${ty===x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div>
+    <div class="row"><label for="trFrom" style="flex:1;min-width:140px">Från<input type="date" id="trFrom" value="${dkey(nx)}"></label><label for="trTo" style="flex:1;min-width:140px">Till och med<input type="date" id="trTo" value="${dkey(nx)}"></label></div>
+    <label for="trPlace">Vart?<input type="text" id="trPlace" placeholder="T.ex. Spanien, Thailand, Göteborg"></label>
+    <label for="trNote">Bra att veta (frivilligt)<input type="text" id="trNote" maxlength="200" placeholder="T.ex. hotell, nås på mobilen, tidsskillnad"></label>
+    <div class="seg"><button data-a="trShare" data-v="1" aria-pressed="${ui.trShare!=="0"}">Visa för ${esc(aname(oth.id))}</button><button data-a="trShare" data-v="0" aria-pressed="${ui.trShare==="0"}">Bara för mig</button></div>
+    <button class="btn primary" data-a="trAdd">Lägg in</button></div>`;
+  return s}
 function planCards(){
   const me=ui.adult,oth=otherAdult(me),t=dkey(),y=new Date().getFullYear(),nx=new Date();nx.setDate(nx.getDate()+1);
   // swap requests
@@ -2563,15 +2594,7 @@ function planCards(){
     <label for="lvNote">Anteckning (frivilligt)<input type="text" id="lvNote" placeholder="T.ex. vecka 27–29, resa till Gotland"></label>
     <div class="seg"><button data-a="lvStat" data-v="forslag" aria-pressed="${(ui.lvStat||"forslag")==="forslag"}">Förslag</button><button data-a="lvStat" data-v="spikat" aria-pressed="${ui.lvStat==="spikat"}">Spikat</button></div>
     <button class="btn primary" data-a="lvAdd">Lägg in</button></div>`;
-  // trips
   s+="@@CUT@@";
-  const trips=S.resor.filter(r=>r.to>=t&&(r.shared||r.adult===me)).sort((a,b)=>a.from.localeCompare(b.from));
-  s+=`<div class="card plan"><h2>${ic("car")}Resor och utomlands</h2><p class="muted">Bra om ${esc(aname(oth.id))} vet om du är bortrest. Du väljer själv om resan ska synas.</p>
-    <div class="list">${trips.length?trips.map(r=>`<div class="item"><div class="grow"><div class="t">✈ ${esc(aname(r.adult))}${r.place?" · "+esc(r.place):""}</div><div class="small muted">${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}${r.note?" · "+esc(r.note):""}</div><span class="pill ${r.shared?"accent":"neutral"}">${r.shared?"Syns för båda":"Bara du ser"}</span></div>${r.adult===me?`<button class="x" data-a="del" data-c="resor" data-id="${esc(r.id)}" aria-label="Ta bort">×</button>`:""}</div>`).join(""):`<div class="empty">Inga resor inlagda.</div>`}</div>
-    <div class="row"><label for="trFrom" style="flex:1;min-width:140px">Från<input type="date" id="trFrom" value="${dkey(nx)}"></label><label for="trTo" style="flex:1;min-width:140px">Till och med<input type="date" id="trTo" value="${dkey(nx)}"></label></div>
-    <label for="trPlace">Vart? (frivilligt)<input type="text" id="trPlace" placeholder="T.ex. Spanien"></label>
-    <div class="seg"><button data-a="trShare" data-v="1" aria-pressed="${ui.trShare!=="0"}">Visa för ${esc(aname(oth.id))}</button><button data-a="trShare" data-v="0" aria-pressed="${ui.trShare==="0"}">Bara för mig</button></div>
-    <button class="btn primary" data-a="trAdd">Lägg in resa</button></div>`;
   // fairness
   if(S.settings.hideTally)return s+`<div class="card plan"><div class="row between"><h2>${ic("vecka")}Dagar per förälder</h2><button class="btn small ghost" data-a="tally">Visa</button></div></div>`;
   const T=tally(y),A=adults(),tot=A.reduce((a,x)=>a+T.out[x.id],0)+T.both||1,pc=n=>Math.round(n/tot*100);
@@ -3205,10 +3228,11 @@ function kommunCard(){const k=S.settings.kommun||"",row=LASAR()[k.toLowerCase()]
       ${l.to<t?"":l.id==="sommarlov"?`<span class="small muted">Planeras dag för dag i Sommaren här nedanför.</span>`:`<button class="btn small ghost" data-a="lvPaint" data-v="${l.id}" style="margin-top:6px">${ui.lvPaint===l.id?"Stäng":"Planera dag för dag"}</button>${ui.lvPaint===l.id?paintCal(l.from,l.to,l.id,l.name.toLowerCase()):""}`}</div></div>`).join("")}</div>
       <p class="small muted" style="margin:0">Läsåret 2026/27 för ${esc(row[0])}, enligt Skolporten (kommunernas egna uppgifter, mars 2026). Studiedagar finns inte med och kommunen kan ha ändrat något, så kolla gärna mot skolans kalender. På lovdagar visas inget skolschema.</p>`:""}</div>`}
 function viewPlan(){const ex=isExtra();let seg=ui.pseg||"kalender";if(ex)seg="kalender";
-  const segs=[["kalender","Kalender","vecka"],["lov","Lov och sommar","morgon"],["byten","Byten","schema"]].filter(x=>!(ex&&x[0]!=="kalender"));
+  const segs=[["kalender","Kalender","vecka"],["lov","Lov och sommar","morgon"],["resor","Borta","car"],["byten","Byten","schema"]].filter(x=>!(ex&&x[0]!=="kalender"));
   const part=i=>planCards().split("@@CUT@@")[i]||"";
   let h=`<h1>Schema</h1><p class="muted small" style="margin:0 0 6px">Här ser du båda barnen.</p>${segs.length>1?`<div class="segnav">${segs.map(x=>`<button data-a="pseg" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`:""}`;
   if(seg==="lov")return h+kommunCard()+part(1);
+  if(seg==="resor")return h+tripsCard();
   if(seg==="byten")return h+part(0)+changeStats()+part(2);
   return h+viewScheduleInner()}
 
@@ -3428,9 +3452,9 @@ function whereCard(){
       ${H.map(h=>`<div class="note" style="background:#FCE7F3;color:#5b1739">${esc(helpTxt(h))}${h.shared===false?" · 🔒 bara du":""}<button class="x" data-a="del" data-c="hjalp" data-id="${esc(h.id)}" aria-label="Ta bort">×</button></div>`).join("")}
       ${ui.helpFor===k&&ui.helpSrc==="wh"?helpForm(k):`<div class="row">${ch?`<button class="btn small" data-a="whSwap" data-v="${k}">↩ Tillbaka till vanligt</button>`:whReqBtn(k,v.a)}<button class="btn small" data-a="helpFor" data-src="wh" data-v="${k}">＋ Hjälp / barnvakt</button><button class="btn small" data-a="whPlan" data-v="${k}">＋ Ny händelse (t.ex. med pappa)</button></div>`}${ui.qa&&ui.qaSrc==="wh"&&ui.qa.date===k?qaForm(k):""}${actsOn(k).filter(a=>atype(a)==="plan").map(a=>`<div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:8px">👋 ${esc(a.child==="alla"?"Alla barn":kname(a.child))}: ${esc(a.title)}${a.time?" "+esc(tdot(a.time))+(a.end?"–"+esc(tdot(a.end)):""):""}<button class="x" data-a="del" data-c="aktiviteter" data-id="${esc(a.id)}" aria-label="Ta bort">×</button></div>`).join("")}</div>`})()}${lovs.length?`<div class="whlov">${lovs.map(l=>`<span>🌸 <b>${esc(l.name)}</b> ${esc(fmtDay(l.from))} – ${esc(fmtDay(l.to))}</span>`).join("")}</div>`:""}
     ${ui.qa&&ui.qaSrc!=="wh"?qaForm(ui.cd||ui.whSel||t):`<button class="addbig" data-a="qaOpen">＋ Lägg till läxa, prov, simning eller träning</button>`}
-    ${(()=>{const t4=new Date(base);t4.setDate(t4.getDate()+27);const e4=dkey(t4),TR=S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=dkey(base)&&r.from<=e4).sort((a,b)=>a.from.localeCompare(b.from));return TR.length?`<div class="whtrips">${TR.map(r=>`<span>✈ <b>${esc(aname(r.adult))}</b> ${r.place?"i "+esc(r.place)+" ":"bortrest "}${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}</span>`).join("")}</div>`:""})()}
+    ${(()=>{const t4=new Date(base);t4.setDate(t4.getDate()+27);const e4=dkey(t4),TR=S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=dkey(base)&&r.from<=e4).sort((a,b)=>a.from.localeCompare(b.from));return TR.length?`<div class="whtrips">${TR.map(r=>`<span>${trType(r)[1]} <b>${esc(aname(r.adult))}</b> ${r.place?"i "+esc(r.place)+" ":"bortrest "}${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}</span>`).join("")}</div>`:""})()}
     <p class="small muted" style="margin:0">Tryck på en dag för att se allt den dagen, byta förälder eller lägga in hjälp. 🏃 träning, 📚 läxa, 📝 prov, 🏫 skolhändelse. Rosa streck = lov. ⇄ = ändrad dag, rosa ring = hjälp (t.ex. mormor). Väljer du "bara jag" ser bara du och hjälparen ringen. Gul ring ✈ = en förälder är utomlands eller bortrest.</p>
-    <div class="row"><button class="btn small ghost" data-a="pseg" data-v="byten">✈ Lägg in resa</button></div><button class="btn small ${ed?"primary":""}" data-a="whEdit">${ed?"Klar med upplägget":"Ändra vanliga upplägget"}</button>${editor}</div>`}
+    <div class="row"><button class="btn small ghost" data-a="pseg" data-v="resor">✈ Borta/utomlands</button></div><button class="btn small ${ed?"primary":""}" data-a="whEdit">${ed?"Klar med upplägget":"Ändra vanliga upplägget"}</button>${editor}</div>`}
 function viewScheduleInner(){
   const P=ui.role==="parent", t=dkey(), base=new Date();base.setHours(0,0,0,0);const dow=(base.getDay()+6)%7;base.setDate(base.getDate()-dow+ui.schOff*7);
   const days=Array.from({length:14},(_,i)=>{const x=new Date(base);x.setDate(base.getDate()+i);return dkey(x)});
@@ -3742,7 +3766,7 @@ document.addEventListener("click",e=>{
     case"pkAdd":{const t=$("#pkNew").value.trim();if(!t){$("#pkNew").focus();return}safe(Store.settings({pack:[...packItems(),t]}));break}
     case"pkDel":{const it=packItems().filter((_,i)=>i!==Number(v));safe(Store.settings({pack:it,packDone:{}}));break}
     case"ktAdd":{const name=$("#ktName").value.trim();if(!name){$("#ktName").focus();return}safe(Store.add("kontakter",{name,role:$("#ktRole").value,phone:$("#ktPhone").value.trim(),note:$("#ktNote").value.trim()}));toast("Kontakten är sparad");break}
-    case"rqKind":case"lvStat":case"trShare":case"lvKind":document.querySelectorAll(`[data-a="${a}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));ui[a]=v;break;
+    case"rqKind":case"lvStat":case"trShare":case"trTyp":case"lvKind":document.querySelectorAll(`[data-a="${a}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));ui[a]=v;break;
     case"rqSend":{const date=$("#rqDate").value;if(!date){$("#rqDate").focus();return}const back=$("#rqBack").value,note=$("#rqNote").value.trim(),kind=ui.rqKind||"vill";
       safe(Store.add("byten",{by:ui.adult,date,back,note,kind,status:"vantar"}));safe(Store.add("notiser",{child:"",kind:"byte",read:false,text:`${aname(ui.adult)} ${kind==="ta"?"frågar om du kan ta barnen":"vill ha barnen"} ${fmtDay(date)}${back?", i utbyte mot "+fmtDay(back):""}. Svara under Schema.`}));toast("Förfrågan är skickad");break}
     case"rqYes":{const r=S.byten.find(x=>x.id===id);if(!r)return;const gets=r.kind==="ta"?ui.adult:r.by,gives=r.kind==="ta"?r.by:ui.adult;
@@ -3755,8 +3779,9 @@ document.addEventListener("click",e=>{
       if(status==="forslag")safe(Store.add("notiser",{child:"",kind:"lov",read:false,text:`${aname(ui.adult)} har lagt ett förslag för ${kind.toLowerCase()} (${fmtDay(from)} – ${fmtDay(to)}). Spika det under Veckan.`}));toast(status==="forslag"?"Förslaget är skickat":"Spikat och inlagt");break}
     case"lvOk":{const p=S.perioder.find(x=>x.id===id);if(!p)return;safe(Store.update("perioder",id,{status:"spikat",okBy:ui.adult,ts:Date.now()}));safe(Store.add("notiser",{child:"",kind:"lov",read:false,text:`${aname(ui.adult)} spikade ${(p.title||p.kind||"perioden").toLowerCase()} ${fmtDay(p.from)} – ${fmtDay(p.to)}.`}));toast("Spikat!");break}
     case"trAdd":{const from=$("#trFrom").value,to=$("#trTo").value||from;if(!from){$("#trFrom").focus();return}if(to<from){toast("Slutdatum måste vara efter startdatum.");return}
-      const shared=ui.trShare!=="0",place=$("#trPlace").value.trim();safe(Store.add("resor",{adult:ui.adult,from,to,place,shared}));
-      if(shared)safe(Store.add("notiser",{child:"",kind:"resa",read:false,text:`${aname(ui.adult)} är bortrest ${fmtDay(from)} – ${fmtDay(to)}${place?" ("+place+")":""}.`}));toast("Resan är inlagd");break}
+      const shared=ui.trShare!=="0",place=$("#trPlace").value.trim(),note=$("#trNote").value.trim(),typ=ui.trTyp||"utomlands";safe(Store.add("resor",{adult:ui.adult,from,to,place,note,typ,shared}));
+      if(shared)safe(Store.add("notiser",{child:"",kind:"resa",read:false,text:`${aname(ui.adult)} är ${typ==="utomlands"?"utomlands":"borta"} ${fmtDay(from)} – ${fmtDay(to)}${place?" ("+place+")":""}.`}));toast("Inlagt! "+(shared?aname(otherAdult(ui.adult).id)+" ser det nu.":""));break}
+    case"trPast":ui.trPast=!ui.trPast;render();break;
     case"tally":safe(Store.settings({hideTally:!S.settings.hideTally}));break;
     case"nowDone":{ui.justDone=b.dataset.g+":"+v;setTimeout(()=>{ui.justDone=null},1200);const g=guides().find(x=>x.id===b.dataset.g),i=Number(v),l=getLog(c)||{},pr={...(l.guides||{})},d=[...(pr[g.id]||[])];if(!d.includes(i))d.push(i);pr[g.id]=d;setLog(c,{guides:pr});
       if(d.length>=g.steps.length){celebrate(`${g.title} klar!`,cheer()+" Du fixade alla steg!",3);if(ui.role==="child")notify(c,"guide",`${kname(c)} klarade "${g.title}"!`)}else{toast(cheer());plusOne(1)}break}
