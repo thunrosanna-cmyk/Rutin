@@ -1624,6 +1624,11 @@ html .tripr .small,html .tripr .t{color:#1F3A52}
 html .trtypes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 html .trtypes button{border:0;border-radius:999px;padding:8px 12px;background:#EEF2F6;color:#1F3A52;font:inherit;font-size:14px}
 html .trtypes button[aria-pressed=true]{background:#1F3A52;color:#fff}
+</style><style>
+html .julcard .julk{display:flex;gap:10px;align-items:center;background:#FFF3F0;border-radius:14px;padding:10px 12px;margin-top:8px;color:#1F3A52}
+html .julcard .julav{width:38px;height:38px;flex:none;display:block}html .julcard .julav>*{width:100%!important;height:100%!important}
+html .julcard .julsp{font-size:13px;color:#5b6b7c}html .julcard .julsp span+span:before{content:" · "}
+html .julcard .jult{font-size:18px;color:#1F3A52;white-space:nowrap}html .julcard .julg{font-size:26px}
 </style>
 
 
@@ -1671,7 +1676,7 @@ html .trtypes button[aria-pressed=true]{background:#1F3A52;color:#fff}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 11.5 · 21 dec";
+const APPVER="App 11.6 · 25 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2179,7 +2184,16 @@ function inkOverview(){const kr=n=>Math.round(n).toLocaleString("sv-SE")+" kr",A
   return `<div class="card lightc ovcard"><div class="row between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">📊 Alla inköp</h2><div class="seg small">${[["man","Månad"],["ar","År"],["allt","Totalt"]].map(([v,l])=>`<button data-a="inkOvPer" data-v="${v}" aria-pressed="${per===v}">${l}</button>`).join("")}</div></div>
     <div class="ovtot">${cols.map(([w,l,cl],i)=>tots[i]||w!=="annan"?`<div class="ovbig ${cl}"><small>${esc(l)}</small><b>${kr(tots[i])}</b></div>`:"").join("")}<div class="ovbig all"><small>Totalt</small><b>${kr(all)}</b></div></div>${diff}
     ${catRows?`<div class="ovhead"><span class="ovc">Kategori</span>${cols.map(([,l,cl])=>`<span class="ovv ${cl}">${esc(l)}</span>`).join("")}<b class="ovt">Summa</b></div>${catRows}`:`<div class="empty">Inget köpt ${per==="man"?"den här månaden":per==="ar"?"i år":"än"}. Tryck M, P eller A på en sak när den är köpt.</div>`}
-    ${kidsum.length?`<p class="small muted" style="margin:0">Per barn: ${kidsum.map(([k,v])=>esc(k.name)+" "+kr(v)).join(" · ")}</p>`:""}</div>`}
+    ${kidsum.length?`<p class="small muted" style="margin:0">Per barn: ${kidsum.map(([k,v])=>esc(k.name)+" "+kr(v)).join(" · ")}</p>`:""}</div>`+julKids()}
+function julKids(){const kr=n=>Math.round(n).toLocaleString("sv-SE")+" kr",n=new Date(),jy=String(n.getMonth()<6?n.getFullYear()-1:n.getFullYear()),A=adults();
+  const rows=[];S.onskelista.filter(x=>x.occ==="jul-"+jy&&x.boughtBy).forEach(x=>rows.push({kid:x.child,who:x.boughtBy,amt:Number(x.paid||x.price)||0}));
+  S.inkop.filter(x=>x.status==="done"&&(x.cat||"")==="jul"&&dkey(new Date(x.doneTs||x.ts||0)).startsWith(jy)).forEach(x=>rows.push({kid:x.child||"",who:x.who||"annan",amt:inkAmt(x)}));
+  if(!rows.length)return "";const ks=[...kids().map(k=>[k.id,k.name]),["","Gemensamt"]];
+  const cards=ks.map(([id,nm])=>{const R=rows.filter(r=>(r.kid||"")===id);if(!R.length)return "";const tot=R.reduce((t,r)=>t+r.amt,0);
+    const split=[...A.map(a=>[a.id,a.label||a.name]),["annan","Annan"]].map(([w,l])=>{const v=R.filter(r=>r.who===w).reduce((t,r)=>t+r.amt,0);return v?`<span>${esc(l)} ${kr(v)}</span>`:""}).join("");
+    return `<div class="julk">${id?`<span class="julav">${ava(id)}</span>`:"<span class='julg'>🎁</span>"}<div class="grow"><b>${esc(nm)}</b><div class="julsp">${split} · ${R.length} ${R.length===1?"sak":"saker"}</div></div><b class="jult">${kr(tot)}</b></div>`}).join("");
+  const all=rows.reduce((t,r)=>t+r.amt,0);
+  return `<div class="card lightc julcard"><div class="row between"><h2 style="margin:0">🎄 Jul ${jy} per barn</h2><b class="jult">Totalt ${kr(all)}</b></div>${cards}</div>`}
 function giftOccs(){const n=new Date(),y=n.getMonth()===11&&n.getDate()>25?n.getFullYear()+1:n.getFullYear(),out=[["jul-"+y,"🎄 Jul "+y]];
   kids().forEach(k=>{let by=n.getFullYear();if(k.born){const m=Number(k.born.slice(5,7))-1;if(m<n.getMonth())by++}out.push(["fodd-"+k.id+"-"+by,"🎂 "+k.name+" "+by,k.id])});
   const extra=[...new Set(S.onskelista.map(x=>x.occ))].filter(o=>!out.some(x=>x[0]===o));return out}
@@ -2189,7 +2203,7 @@ function giftView(only){const P=ui.role==="parent",occs=giftOccs().filter(x=>P||
   let h=`<div class="card plan gift ${P?"lightc":""}"><h2>🎁 ${P?"Önskelistor":"Min önskelista"}</h2><div class="chips">${occs.map(([o,l])=>`<button class="chip" data-a="gOcc" data-v="${esc(o)}" aria-pressed="${o===occ}">${esc(l)}</button>`).join("")}</div>
     ${P?`<p class="small muted" style="margin:0">Barnen ser bara sina önskningar, inte vad som är köpt eller vad det kostar.</p>`:`<p class="small muted" style="margin:0">Skriv vad du önskar dig. Mamma och pappa ser listan.</p>`}</div>`;
   ks.forEach(k=>{const mine=L.filter(x=>x.child===k.id);
-    h+=`<div class="card ${P?"lightc":""}"><div class="row giftkh" style="gap:10px;align-items:center">${P?ava(k.id):""}<h2 style="margin:0">${esc(P?k.name:"Mina önskningar")}</h2>${P?`<span class="pill">${mine.filter(x=>x.boughtBy).length} av ${mine.length} köpta</span>`:""}</div><div class="list">${mine.length?mine.map(x=>{const b=P&&x.boughtBy;
+    h+=`<div class="card ${P?"lightc":""}"><div class="row giftkh" style="gap:10px;align-items:center">${P?ava(k.id):""}<h2 style="margin:0">${esc(P?k.name:"Mina önskningar")}</h2>${P?`<span class="pill">${mine.filter(x=>x.boughtBy).length} av ${mine.length} köpta</span>${(()=>{const t=mine.filter(x=>x.boughtBy).reduce((a,x)=>a+(Number(x.paid||x.price)||0),0);return t?`<span class="pill accent">${Math.round(t).toLocaleString("sv-SE")} kr</span>`:""})()}`:""}</div><div class="list">${mine.length?mine.map(x=>{const b=P&&x.boughtBy;
       const lk=x.link?(/^https?:\/\//.test(x.link)?x.link:"https://"+x.link):"",dom=lk?lk.replace(/^https?:\/\/(www\.)?/,"").split("/")[0]:"";
       const th=x.img?`<button class="gimg ${ui.gBig===x.id?"big":""}" data-a="gBig" data-v="${esc(x.id)}" aria-label="Visa bilden större"><img src="${esc(x.img)}" alt="${esc(x.text)}"></button>`:`<label class="gimg add" aria-label="Lägg till bild">📷<input type="file" accept="image/*" data-giftimg="${esc(x.id)}" hidden></label>`;
       if(P)return `<div class="g1 ${b?"bought":""}">${th}<div class="g1m"><div class="g1t">${esc(x.text)}${lk?` <a class="g1l" href="${esc(lk)}" target="_blank" rel="noopener" aria-label="Öppna länk">🔗</a>`:""}</div>
