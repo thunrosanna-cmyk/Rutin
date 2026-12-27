@@ -153,10 +153,11 @@ window.__K2 = function (A) {
     h += `<div class="k2goal"><div class="k2gs">${li("sun", "sun")}</div><div class="k2gl"><b>Dagens mål</b>${gs.map(([id, t]) => `<button class="k2gc" data-a="k2mal" data-v="${esc(id)}" aria-pressed="${md.includes(id)}"><span>${md.includes(id) ? li("check") : ""}</span>${esc(t)}</button>`).join("")}</div></div>`;
     if (A.trnQuick) h += A.trnQuick(c);
     // klart idag
-    { const td = S.tasks.filter(x => x.child === c && x.doneTs && dkey(new Date(x.doneTs)) === dkey(d) && (x.done || x.quizOk)); td.forEach(x => { h += `<div class="k2alert ok">✅<span><b>${esc(A.klarTxt ? A.klarTxt(x) : "Klar")}!</b> 🎉${x.quizOk ? ` Testet: ${x.quizOk.r} av ${x.quizOk.n} rätt` : ""}</span></div>`; }); }
+    { const td = S.tasks.filter(x => x.child === c && !x.okLate && x.doneTs && dkey(new Date(x.doneTs)) === dkey(d) && (x.done || x.quizOk)); td.forEach(x => { h += `<div class="k2alert ok">✅<span><b>${esc(A.klarTxt ? A.klarTxt(x) : "Klar")}!</b> 🎉${x.quizOk ? ` Testet: ${x.quizOk.r} av ${x.quizOk.n} rätt` : ""}</span></div>`; }); }
     // larm: sena läxor och prov
     const lt = lateTasks(c);
     if (lt.length) h += `<button class="k2alert" data-a="tab" data-v="skola">${li("alarm")}<span>${lt.length > 1 ? lt.length + " läxor är sena" : "En läxa är sen"}: ${esc(lt.map(x => x.subject || x.title).join(", "))}</span>${li("chev", "ch")}</button>`;
+    openTasks(c).filter(t => t.kind !== "prov" && t.due && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 2).forEach(t => { const n = daysUntil(t.due); h += `<button class="k2alert rem" data-a="tab" data-v="skola">${li("alarm")}<span><b>Kom ihåg: ${esc(t.subject || t.title)}</b> ska vara klar ${n === 0 ? "idag" : n === 1 ? "imorgon" : "om 2 dagar"}. ${n === 0 ? "Gör den nu!" : "Gör den i tid 💪"}</span>${li("chev", "ch")}</button>`; });
     const prov = openTasks(c).filter(t => t.kind === "prov" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7)[0];
     if (prov) { const n = daysUntil(prov.due); h += `<button class="k2alert pv" data-a="studyFor" data-id="${esc(prov.id)}">${li("book")}<span><b>${esc(prov.subject || prov.title)}prov</b> ${n === 0 ? "idag" : n === 1 ? "imorgon" : "om " + n + " dagar"}${prov.prep ? ` · plugga ${prov.prep} gånger innan` : ""}</span>${li("chev", "ch")}</button>`; }
     // skolhändelser: simning, skridskor …
