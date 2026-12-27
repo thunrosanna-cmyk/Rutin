@@ -1629,7 +1629,7 @@ html .julcard .julk{display:flex;gap:10px;align-items:center;background:#FFF3F0;
 html .julcard .julav{width:38px;height:38px;flex:none;display:block}html .julcard .julav>*{width:100%!important;height:100%!important}
 html .julcard .julsp{font-size:13px;color:#5b6b7c}html .julcard .julsp span+span:before{content:" · "}
 html .julcard .jult{font-size:18px;color:#1F3A52;white-space:nowrap}html .julcard .julg{font-size:26px}
-</style>
+</style><style>html .tripclash{margin:6px 0 4px;background:#FFE1DC;color:#8A2C1C;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}</style>
 
 
 
@@ -1676,7 +1676,7 @@ html .julcard .jult{font-size:18px;color:#1F3A52;white-space:nowrap}html .julcar
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 11.6 · 25 dec";
+const APPVER="App 11.7 · 27 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -1883,7 +1883,7 @@ function patOn(k){
   const P=pat();
   if(P.type==="egen")return{a:null};
   if(P.type==="vv"){const sh=parseK(k);sh.setDate(sh.getDate()-(((Number(P.vvDay)||5)+6)%7));const ev=isoWeek(dkey(sh))%2===0,A2=adults().slice(0,2).map(x=>x.id),o=A2.find(x=>x!==P.vvEven)||P.vvEven;return{a:ev?P.vvEven||A2[0]:o}}
-  const pp=(S.settings.patPer||[]).find(x=>x.from<=k&&k<=x.to);
+  const PL=(S.settings.patPer||[]).filter(x=>x.from<=k&&k<=x.to),pp=PL.length?{wd:PL.some(x=>x.wd),wk:PL.some(x=>x.wk)}:null;
   const d=parseK(k).getDay(),m=pp&&pp.wd?{1:"wed",2:"thu",3:"mon",4:"tue"}:{1:"mon",2:"tue",3:"wed",4:"thu"};
   if(m[d])return{a:P[m[d]]};
   const ev=isoWeek(k)%2===0;return{a:(pp&&pp.wk?!ev:ev)?P.wkEven:P.wkOdd};
@@ -1989,7 +1989,7 @@ function autoKid(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.
 function isAdmin(){try{const H=HOST();if(!H||!H.role||!H.role())return true;return H.isAdmin?!!H.isAdmin():true}catch(e){return true}}
 function autoAdult(){try{const H=HOST();if(ui.role||!loaded||!gotSettings||!H||!H.role||H.role()!=="adult")return;const lb=(H.label?H.label():"").trim().toLowerCase();if(!lb)return;const as=allAdults(),m=x=>[(x.name||""),(x.label||"")].map(y=>y.trim().toLowerCase()),a=as.find(x=>m(x).includes(lb))||as.find(x=>m(x).some(y=>y&&(y.startsWith(lb)||lb.startsWith(y))));if(!a)return;ui.role="parent";ui.adult=a.id;ui.child=null;localStorage.setItem("rutin-role",JSON.stringify({role:"parent",child:null,adult:a.id}))}catch(e){}}
 function kidDevice(){try{const H=HOST();return !!(H&&H.role&&H.role()==="child")}catch(e){return false}}
-function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null;ui.tab=null;try{localStorage.removeItem("rutin-role")}catch(e){}}autoKid();autoAdult();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();
+function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null;ui.tab=null;try{localStorage.removeItem("rutin-role")}catch(e){}}autoKid();autoAdult();if(loaded&&gotSettings&&!storeError&&ui.role&&((ui.role==="parent"&&ui.adult&&!allAdults().some(a=>a.id===ui.adult))||(ui.role==="child"&&!kids().some(k=>k.id===ui.child)))){ui.role=null;ui.adult=null;ui.child=null;try{localStorage.removeItem("rutin-role")}catch(e){}}applyLook();try{if(loaded&&gotSettings&&!storeError&&ui.role==="parent"&&isAdmin()&&!S.settings.mig27wk){const P=pat(),R=adults().find(a=>/rosanna/i.test(a.name||"")||/mamma/i.test(a.label||""));if(P&&P.type==="2255"&&R&&P.wkOdd===R.id&&!(S.settings.patPer||[]).some(x=>x.wk&&x.from<="2027-01-09"&&"2027-01-09"<=x.to)){const per={id:"pp27wk",from:"2027-01-04",to:"2028-01-02",wd:0,wk:1};S.settings={...S.settings,patPer:[...(S.settings.patPer||[]),per],mig27wk:1};safe(Store.settings({patPer:S.settings.patPer,mig27wk:1}))}else if(P&&P.type==="2255"){S.settings={...S.settings,mig27wk:1};safe(Store.settings({mig27wk:1}))}}}catch(e){}
   const app=$("#app");
   if(!ui.role){app.innerHTML=(loaded&&!ui.obSkip&&(ui.obForce||!S.settings.setupDone&&!S.settings.adults&&!Array.isArray(S.settings.children))?viewSetup():viewLogin())+`<p class="ver">RUTIN ${APPVER}</p>`;return}
   if(ui.role==="child"&&!kids().some(k=>k.id===ui.child))ui.child=kids()[0].id;
@@ -2561,7 +2561,8 @@ function tripsCard(){
   const vis=S.resor.filter(r=>r.shared||r.adult===me).sort((a,b)=>a.from.localeCompare(b.from));
   const now=vis.filter(r=>r.from<=t&&t<=r.to),up=vis.filter(r=>r.from>t),past=vis.filter(r=>r.to<t).reverse().slice(0,ui.trPast?20:0);
   const days=r=>Math.round((new Date(r.to)-new Date(r.from))/864e5)+1;
-  const row=(r,cls)=>{const T=trType(r);return `<div class="tripr ${cls||""}"><div class="tripi">${T[1]}</div><div class="grow"><div class="t"><b>${esc(aname(r.adult))}</b> · ${esc(r.place||T[2])}</div><div class="small">${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""} · ${days(r)} ${days(r)===1?"dag":"dagar"}${r.typ&&r.place?" · "+esc(T[2]):""}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}${r.adult===me?`<span class="pill ${r.shared?"accent":"neutral"}">${r.shared?"Syns för "+esc(aname(oth.id)):"Bara du ser"}</span>`:""}</div>${r.adult===me?`<button class="x" data-a="del" data-c="resor" data-id="${esc(r.id)}" aria-label="Ta bort">×</button>`:""}</div>`};
+  const clash=r=>{const o=[],d=parseK(r.from<t?t:r.from),e=parseK(r.to);for(;d<=e&&o.length<40;d.setDate(d.getDate()+1)){const k=dkey(d),w=whoOn(k).a;if(w===r.adult)o.push(k)}return o};
+  const row=(r,cls)=>{const T=trType(r),cl=cls==="past"?[]:clash(r);return `<div class="tripr ${cls||""}"><div class="tripi">${T[1]}</div><div class="grow"><div class="t"><b>${esc(aname(r.adult))}</b> · ${esc(r.place||T[2])}</div><div class="small">${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""} · ${days(r)} ${days(r)===1?"dag":"dagar"}${r.typ&&r.place?" · "+esc(T[2]):""}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}${cl.length?`<div class="tripclash">⚠ Barnen är hos ${esc(aname(r.adult))} enligt schemat: ${cl.slice(0,6).map(k=>esc(fmtDay(k))).join(", ")}${cl.length>6?` +${cl.length-6} till`:""} · Byt dagarna i kalendern eller be om byte.</div>`:""}${r.adult===me?`<span class="pill ${r.shared?"accent":"neutral"}">${r.shared?"Syns för "+esc(aname(oth.id)):"Bara du ser"}</span>`:""}</div>${r.adult===me?`<button class="x" data-a="del" data-c="resor" data-id="${esc(r.id)}" aria-label="Ta bort">×</button>`:""}</div>`};
   let s=`<div class="card plan tripcard"><h2>✈ Borta och utomlands</h2><p class="muted">Lägg in när du är utomlands eller borta en längre tid, så vet ${esc(aname(oth.id))} var du är.</p>`;
   if(now.length)s+=`<div class="triph">Borta just nu</div>${now.map(r=>row(r,"now")).join("")}`;
   s+=`<div class="triph">Kommande</div>${up.length?up.map(r=>row(r)).join(""):`<div class="empty">Inget inlagt framåt.</div>`}`;
