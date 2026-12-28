@@ -3500,7 +3500,7 @@ const isBigEv=a=>atype(a)==="handelse"||/match|cup|turnering|tävling|läger|rom
 function bigEv(k){return actsOn(k).filter(isBigEv)}
 const evIcon=a=>{const h=HEV.find(([n])=>new RegExp(n.split("/")[0],"i").test(a.title||""));return h?h[1]:atype(a)==="traning"?"⚽":"📌"};
 const evSpan=(a,k)=>{const f=a.date||a.from||k,t=a.to&&a.to!==f?a.to:"",D=x=>fmtDay(x).replace(/\.$/,"");return t?`${D(f)}${a.time?" "+tdot(a.time):""} – ${D(t)}${a.end?" "+tdot(a.end):""}`:`${D(f)}${a.time?" "+tdot(a.time)+(a.end?"–"+tdot(a.end):""):""}`};
-const evShort=a=>{const t=String(a.title||"").split(" · ")[0];return (a.child&&a.child!=="alla"?kname(a.child):"Båda")+" · "+t};
+const evShort=a=>{const t=String(a.title||"").split(" · ")[0];return t+" · "+(a.child&&a.child!=="alla"?kname(a.child):"båda")};
 function whereCard(){
   const t=dkey(),w=whoOn(t),ho=nextHand(),base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-((base.getDay()+6)%7)+(ui.whOff||0)*7);const P=pat(),ty=P.type||"2255",ed=ui.whEdit;
   const col=a=>a==="both"?"linear-gradient(135deg,var(--pa) 50%,var(--pb) 50%)":a==="split"?"linear-gradient(90deg,var(--pa) 50%,var(--pb) 50%)":aidx(a)?"var(--pb)":"var(--pa)";
