@@ -1635,7 +1635,7 @@ html .tripbox.now{background:#FFEDB8}
 html .tripbox .tbh{display:flex;gap:10px;align-items:center}html .tripbox .tbi{font-size:28px}
 html .tripbox .tbh b{display:block;font-size:17px;color:#1F3A52}html .tripbox .tbh small{color:#5b6b7c}
 html .tripbox .tbl{font-size:13px;font-weight:700;margin:10px 0 6px;color:#5b6b7c}
-html .tripbox .tbdays{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+html .tripbox .tbdays{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px}
 html .tripbox .tbd{flex:none;border:0;border-radius:12px;padding:6px 8px;min-width:64px;text-align:center;background:#fff;color:#1F3A52;font:inherit}
 html .tripbox .tbd small{display:block;font-size:11px;color:#5b6b7c}html .tripbox .tbd b{font-size:13px;white-space:nowrap}
 html .tripbox .tbd.ok.p0{background:var(--pa-soft)}html .tripbox .tbd.ok.p1{background:var(--pb-soft)}
@@ -1695,7 +1695,7 @@ html .wherec .whd.trip.help{box-shadow:0 0 0 3px #EC4899 inset!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 12.0 · 28 dec";
+const APPVER="App 12.1 · 28 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2582,8 +2582,9 @@ function tripsCard(){
   const now=vis.filter(r=>r.from<=t&&t<=r.to),up=vis.filter(r=>r.from>t),past=vis.filter(r=>r.to<t).reverse().slice(0,ui.trPast?20:0);
   const days=r=>Math.round((new Date(r.to)-new Date(r.from))/864e5)+1;
   const clash=r=>{const o=[],d=parseK(r.from<t?t:r.from),e=parseK(r.to);for(;d<=e&&o.length<40;d.setDate(d.getDate()+1)){const k=dkey(d),w=whoOn(k).a;if(w===r.adult)o.push(k)}return o};
-  const row=(r,cls)=>{const T=trType(r),cl=cls==="past"?[]:clash(r);return `<div class="tripr ${cls||""}"><div class="tripi">${T[1]}</div><div class="grow"><div class="t"><b>${esc(aname(r.adult))}</b> · ${esc(r.place||T[2])}</div><div class="small">${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""} · ${days(r)} ${days(r)===1?"dag":"dagar"}${r.typ&&r.place?" · "+esc(T[2]):""}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}${cl.length?`<div class="tripclash">⚠ Barnen är hos ${esc(aname(r.adult))} enligt schemat: ${cl.slice(0,6).map(k=>esc(fmtDay(k))).join(", ")}${cl.length>6?` +${cl.length-6} till`:""} · Byt dagarna i kalendern eller be om byte.</div>`:""}${r.adult===me?`<span class="pill ${r.shared?"accent":"neutral"}">${r.shared?"Syns för "+esc(aname(oth.id)):"Bara du ser"}</span>`:""}</div>${r.adult===me?`<button class="x" data-a="del" data-c="resor" data-id="${esc(r.id)}" aria-label="Ta bort">×</button>`:""}</div>`};
+  const row=(r,cls)=>{const T=trType(r),cl=[];return `<div class="tripr ${cls||""}"><div class="tripi">${T[1]}</div><div class="grow"><div class="t"><b>${esc(aname(r.adult))}</b> · ${esc(r.place||T[2])}</div><div class="small">${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""} · ${days(r)} ${days(r)===1?"dag":"dagar"}${r.typ&&r.place?" · "+esc(T[2]):""}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}${cl.length?`<div class="tripclash">⚠ Barnen är hos ${esc(aname(r.adult))} enligt schemat: ${cl.slice(0,6).map(k=>esc(fmtDay(k))).join(", ")}${cl.length>6?` +${cl.length-6} till`:""} · Byt dagarna i kalendern eller be om byte.</div>`:""}${r.adult===me?`<span class="pill ${r.shared?"accent":"neutral"}">${r.shared?"Syns för "+esc(aname(oth.id)):"Bara du ser"}</span>`:""}</div>${r.adult===me?`<button class="x" data-a="del" data-c="resor" data-id="${esc(r.id)}" aria-label="Ta bort">×</button>`:""}</div>`};
   let s=`<div class="card plan tripcard"><h2>✈ Borta och utomlands</h2><p class="muted">Lägg in när du är utomlands eller borta en längre tid, så vet ${esc(aname(oth.id))} var du är.</p>`;
+  {const TB=[...now,...up].filter(r=>r.to>=t);if(TB.length)s+=`<div class="triph">Vem har barnen?</div>${TB.map(r=>tripBox(r)).join("")}`}
   if(now.length)s+=`<div class="triph">Borta just nu</div>${now.map(r=>row(r,"now")).join("")}`;
   s+=`<div class="triph">Kommande</div>${up.length?up.map(r=>row(r)).join(""):`<div class="empty">Inget inlagt framåt.</div>`}`;
   s+=`<button class="btn small ghost" data-a="trPast">${ui.trPast?"Dölj tidigare":"Visa tidigare"}</button>${past.map(r=>row(r,"past")).join("")}</div>`;
@@ -3467,9 +3468,9 @@ function patPerEd(){const L=(S.settings.patPer||[]).slice().sort((a,b)=>a.from.l
 function tripCover(r){const o=[],d=parseK(r.from),e=parseK(r.to);for(;d<=e&&o.length<60;d.setDate(d.getDate()+1)){const k=dkey(d),w=whoOn(k).a,H=helpOn(k);if(patOn(k).a!==r.adult&&w!==r.adult)continue;
   if(w&&w!==r.adult)o.push({k,st:"ok",who:w,txt:(adult(w)||{}).label||atitle(w)});else if(H.length)o.push({k,st:"help",txt:H[0].helper||"Hjälp"});else if(w===r.adult)o.push({k,st:"gap",txt:"Ingen"});else o.push({k,st:"gap",txt:"Ej bestämt"})}return o}
 function tripBox(r,big){const T=trType(r),C=tripCover(r),gaps=C.filter(x=>x.st==="gap"),t=dkey(),now=r.from<=t&&t<=r.to;
-  return `<div class="tripbox ${now?"now":""}"><div class="tbh"><span class="tbi">${T[1]}</span><div><b>${esc(aname(r.adult))} är ${r.place?"i "+esc(r.place):"borta"}</b><small>${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}${now?" · just nu":""}</small></div></div>
-  <div class="tbl">Vem har barnen ${esc(/[sxz]$/i.test(aname(r.adult))?aname(r.adult):aname(r.adult)+"s")} dagar?</div><div class="tbdays">${C.map(x=>{const d=parseK(x.k);return `<button class="tbd ${x.st} ${x.who?pcls(x.who):""}" data-a="whTapGo" data-v="${x.k}"><small>${WD[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}</small><b>${x.st==="gap"?"❓ ":""}${esc(x.txt)}</b></button>`}).join("")}</div>
-  ${gaps.length?`<div class="tbgap">⚠ ${gaps.length} ${gaps.length===1?"dag":"dagar"} har ingen som tar barnen. Tryck på dagen för att be om byte eller lägga in hjälp.</div>`:`<div class="tbok">✓ Alla dagar är täckta</div>`}</div>`}
+  return `<div class="tripbox ${now?"now":""}"><div class="tbh"><span class="tbi">${T[1]}</span><div><b>${esc(aname(r.adult))} · ${esc(r.place||T[2])}</b><small>${esc(fmtDay(r.from))}${r.to!==r.from?" – "+esc(fmtDay(r.to)):""}${now?" · just nu":""}</small></div></div>
+  ${!C.length?`<div class="tbok">✓ Barnen är inte hos ${esc(aname(r.adult))} under de här dagarna</div></div>`:""}${!C.length?"":`<div class="tbl">Vem har barnen ${esc(/[sxz]$/i.test(aname(r.adult))?aname(r.adult):aname(r.adult)+"s")} dagar?</div><div class="tbdays">${C.map(x=>{const d=parseK(x.k);return `<button class="tbd ${x.st} ${x.who?pcls(x.who):""}" data-a="whTapGo" data-v="${x.k}"><small>${WD[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}</small><b>${x.st==="gap"?"❓ ":""}${esc(x.txt)}</b></button>`}).join("")}</div>
+  ${gaps.length?`<div class="tbgap">⚠ ${gaps.length} ${gaps.length===1?"dag":"dagar"} har ingen som tar barnen. Tryck på dagen för att be om byte eller lägga in hjälp.</div>`:`<div class="tbok">✓ Alla dagar är täckta</div>`}</div>`}`}
 function tripsAhead(days){const t=dkey(),e=new Date();e.setDate(e.getDate()+days);const ek=dkey(e);return S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=t&&r.from<=ek).sort((a,b)=>a.from.localeCompare(b.from))}
 function whereCard(){
   const t=dkey(),w=whoOn(t),ho=nextHand(),base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-((base.getDay()+6)%7)+(ui.whOff||0)*7);const P=pat(),ty=P.type||"2255",ed=ui.whEdit;
@@ -3489,7 +3490,7 @@ function whereCard(){
   return `<div class="card plan wherec"><h2>${ic("home0")}Var är barnen?</h2>
     <p class="whnow">Idag hos <b>${esc(w.a?atitle(w.a):"inte bestämt")}</b>${ho?` · byte ${ho.days===0?"idag":ho.days===1?"imorgon":esc(fmtDay(ho.k))} till ${esc(((adult(ho.to)||{}).label||atitle(ho.to)).toLowerCase())}`:""}</p>
     <div class="wklegend">${adults().map(a=>`<span class="par ${pcls(a.id)}"><i></i>${esc(atitle(a.id))}</span>`).join("")}<span class="par lovlg"><i></i>Lov</span></div>
-${(()=>{const t4=new Date(base);t4.setDate(t4.getDate()+27);const e4=dkey(t4),TR=S.resor.filter(r=>(r.shared||r.adult===ui.adult)&&r.to>=dkey(base)&&r.from<=e4).sort((a,b)=>a.from.localeCompare(b.from));return TR.length?TR.map(r=>tripBox(r)).join(""):""})()}
+
     ${nav}<div class="whgrid">${weeks}</div>${(()=>{const k=ui.whSel||(ui.whOff?dkey(base):t);const v=whoOn(k),ad=adults(),oth=ad.find(a=>a.id!==v.a)||ad[0],ch=S.perioder.some(p=>p.from===k&&p.to===k),H=helpOn(k);
       return `<div class="whpan"><b>${esc(fmtDay(k).replace(/\.$/,"").replace(/^./,x=>x.toUpperCase()))} · hos ${esc(v.a?atitle(v.a):"inte bestämt")}</b>${whReqBox(k)}${whInfo(k)}
       ${H.map(h=>`<div class="note" style="background:#FCE7F3;color:#5b1739">${esc(helpTxt(h))}${h.shared===false?" · 🔒 bara du":""}<button class="x" data-a="del" data-c="hjalp" data-id="${esc(h.id)}" aria-label="Ta bort">×</button></div>`).join("")}
