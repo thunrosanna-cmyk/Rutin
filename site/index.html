@@ -1664,7 +1664,14 @@ html .wherec .whw.hasev{padding-bottom:16px}html .wherec .whw.has2{padding-botto
 html .wherec .whev{position:absolute;left:-4px;right:-4px;bottom:-17px;height:15px;background:#C9B8F5;font-size:10px;font-weight:800;line-height:15px;color:#2A1F52;white-space:nowrap;overflow:hidden;text-align:left;padding-left:4px;pointer-events:none}
 html .wherec .whev.lo{bottom:-34px}
 html .wherec .whev.st{left:2px;border-radius:8px 0 0 8px;overflow:visible}html .wherec .whev.en{right:2px;border-radius:0 8px 8px 0}html .wherec .whev.st.en{border-radius:8px}
-</style><style>html .evcard .evrow{display:flex;gap:10px;align-items:center;width:100%;border:0;background:#F1ECFF;border-radius:12px;padding:8px 10px;margin-top:6px;text-align:left;color:#1F3A52;font:inherit}html .evcard .evi{font-size:22px}html .evcard .evrow b{display:block;font-size:15px}html .evcard .evrow small{color:#5b6b7c;font-size:13px}</style><style>html .hevse{background:#F1ECFF;border-radius:12px;padding:8px 10px;margin:6px 0}html .hevse>b{font-size:14px;color:#2A1F52}</style>
+</style><style>html .evcard .evrow{display:flex;gap:10px;align-items:center;width:100%;border:0;background:#F1ECFF;border-radius:12px;padding:8px 10px;margin-top:6px;text-align:left;color:#1F3A52;font:inherit}html .evcard .evi{font-size:22px}html .evcard .evrow b{display:block;font-size:15px}html .evcard .evrow small{color:#5b6b7c;font-size:13px}</style><style>html .hevse{background:#F1ECFF;border-radius:12px;padding:8px 10px;margin:6px 0}html .hevse>b{font-size:14px;color:#2A1F52}</style><style>
+html .reqalert,html.dk body .reqalert{background:#FFF1C9!important;border:2px solid #F5B82E!important;color:#1F3A52!important}
+html .reqalert h2{margin:0 0 6px;color:#1F3A52!important}
+html .reqalert .reqa1{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:6px;color:#1F3A52}
+html .reqalert .reqa1 b{font-size:16px;color:#1F3A52}html .reqalert .reqa1 span{font-size:14px;color:#5b6b7c}
+html .reqalert .rqy{background:#2E9E6A!important;color:#fff!important;border:0}html .reqalert .rqn{background:#F1EAE1!important;color:#1F3A52!important;border:0}
+html .reqalert .btn.ghost{color:#1F3A52!important;background:transparent!important;border:1.5px solid #C9BFB2!important}
+</style>
 
 
 
@@ -1711,7 +1718,7 @@ html .wherec .whev.st{left:2px;border-radius:8px 0 0 8px;overflow:visible}html .
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 12.6 · 28 dec";
+const APPVER="App 12.7 · 29 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2389,6 +2396,7 @@ function viewHome(){
    const wd=parseK(k).getDay(),left=(wd===0?1:8-wd),miss=Array.from({length:left},(_,i)=>{const d=parseK(k);d.setDate(d.getDate()+i);return dkey(d)}).filter(d=>!(dinnerOn(d)||{}).dish).length;
    if(miss)T.push(["bowl","Glöm inte maten",`${miss} ${miss>1?"middagar":"middag"} saknas den här veckan`,"#FFE2C2","tab","mat"])}
   {const PR=["Prov","Läxa","Sen","Träning","Plan","Medicin","Middag","Glöm"],pr=t=>{const i=PR.findIndex(x=>t[1].startsWith(x));return i<0?99:i};T.sort((a,b)=>pr(a)-pr(b))}
+  s+=reqAlert();
   {const TA=tripsAhead(14);if(TA.length)s+=TA.map(r=>tripBox(r)).join("")}
   {const L=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const k=dkey(d);bigEv(k).forEach(a=>{if(!L.some(x=>x.a.id===a.id))L.push({a,k})})}
    if(L.length)s+=`<div class="card lightc evcard"><h2 style="margin:0 0 6px">📌 På gång</h2>${L.slice(0,8).map(({a,k})=>`<button class="evrow" data-a="whTapGo" data-v="${k}"><span class="evi">${evIcon(a)}</span><span class="grow"><b>${esc(String(a.title||"").split(" · ")[0])}</b><small>${esc(evSpan(a,k))} · ${esc(a.child==="alla"?"Båda barnen":kname(a.child))}${String(a.title||"").includes(" · ")?" · "+esc(String(a.title).split(" · ").slice(1).join(" · ")):""}</small></span></button>`).join("")}</div>`}
@@ -3291,6 +3299,7 @@ function viewPlan(){const ex=isExtra();let seg=ui.pseg||"kalender";if(ex)seg="ka
   const segs=[["kalender","Kalender","vecka"],["lov","Lov och sommar","morgon"],["resor","Borta","car"],["byten","Byten","schema"]].filter(x=>!(ex&&x[0]!=="kalender"));
   const part=i=>planCards().split("@@CUT@@")[i]||"";
   let h=`<h1>Schema</h1><p class="muted small" style="margin:0 0 6px">Här ser du båda barnen.</p>${segs.length>1?`<div class="segnav">${segs.map(x=>`<button data-a="pseg" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`:""}`;
+  if(seg!=="byten")h+=reqAlert();
   if(seg==="lov")return h+kommunCard()+part(1);
   if(seg==="resor")return h+tripsCard();
   if(seg==="byten")return h+part(0)+changeStats()+part(2);
@@ -3489,6 +3498,9 @@ function patPerEd(){const L=(S.settings.patPer||[]).slice().sort((a,b)=>a.from.l
   <div class="row"><label style="flex:1;min-width:80px">År<select id="ppY">${[y,y+1].map(v=>`<option ${v===(q.y||y+1)?"selected":""}>${v}</option>`).join("")}</select></label><label style="flex:1;min-width:80px">Från vecka<input id="ppF" type="number" min="1" max="53" inputmode="numeric" placeholder="16"></label><label style="flex:1;min-width:80px">Till vecka<input id="ppT" type="number" min="1" max="53" inputmode="numeric" placeholder="24"></label></div>
   <div class="chips"><button class="chip" data-a="ppTog" data-v="wd" aria-pressed="${!!q.wd}">⇄ Byt vardagar</button><button class="chip" data-a="ppTog" data-v="wk" aria-pressed="${!!q.wk}">⇄ Byt helger</button></div>
   <button class="btn small primary" data-a="ppAdd">Lägg till period</button></div>`}
+function reqAlert(){const me=ui.adult;if(ui.role!=="parent"||isExtra())return "";const L=S.byten.filter(r=>r.status==="vantar"&&r.by!==me).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!L.length)return "";
+  const tx=r=>`${r.kind==="ta"?`${aname(r.by)} frågar om du kan ta barnen`:`${aname(r.by)} vill ha barnen`} ${fmtDay(r.date).replace(/\.$/,"")}${r.back?`, i utbyte mot ${fmtDay(r.back).replace(/\.$/,"")}`:""}`;
+  return `<div class="card reqalert"><h2>🔔 ${L.length>1?L.length+" förfrågningar om byte":"Förfrågan om byte"}</h2>${L.map(r=>`<div class="reqa1"><b>${esc(tx(r))}</b>${r.note?`<span>“${esc(r.note)}”</span>`:""}<div class="row"><button class="btn small rqy" data-a="rqYes" data-id="${esc(r.id)}">Ja, byt</button><button class="btn small rqn" data-a="rqNo" data-id="${esc(r.id)}">Nej tack</button><button class="btn small ghost" data-a="whTapGo" data-v="${esc(r.date)}">Visa dagen</button></div></div>`).join("")}</div>`}
 function tripCover(r){const o=[],d=parseK(r.from),e=parseK(r.to);for(;d<=e&&o.length<60;d.setDate(d.getDate()+1)){const k=dkey(d),w=whoOn(k).a,H=helpOn(k);if(patOn(k).a!==r.adult&&w!==r.adult)continue;
   if(w&&w!==r.adult)o.push({k,st:"ok",who:w,txt:(adult(w)||{}).label||atitle(w)});else if(H.length)o.push({k,st:"help",txt:H[0].helper||"Hjälp"});else if(w===r.adult)o.push({k,st:"gap",txt:"Ingen"});else o.push({k,st:"gap",txt:"Ej bestämt"})}return o}
 function tripBox(r,big){const T=trType(r),C=tripCover(r),gaps=C.filter(x=>x.st==="gap"),t=dkey(),now=r.from<=t&&t<=r.to;
