@@ -1701,6 +1701,14 @@ html .sovcard .sovform,html.dk body .sovcard .sovform{background:#fff!important}
 html .sovcard .kvbox,html.dk body .sovcard .kvbox{background:#F7F5FF!important}
 html .sovcard .kvmat button,html .sovcard .kvt,html .sovcard .kvc button{border:1.5px solid #D6D3EA!important}
 html .sovcard .muted{color:#6b7a8c!important}
+</style><style>
+html .sovpick,html.dk body .sovpick{background:#EEF0FF!important;color:#1F3A52!important}html .sovpick h2{color:#1F3A52!important}
+html .sovpick .chip,html.dk body .sovpick .chip{background:#fff!important;color:#1F3A52!important;border:1.5px solid #D6D3EA!important}
+html .sovpick .chip[aria-pressed=true],html.dk body .sovpick .chip[aria-pressed=true]{background:#6C63D9!important;color:#fff!important;border-color:#6C63D9!important}
+html .sovpick .seg,html.dk body .sovpick .seg{background:transparent!important}html .sovpick .seg button,html.dk body .sovpick .seg button{background:#fff!important;color:#1F3A52!important;border:1.5px solid #D6D3EA!important}
+html .sovpick .seg button[aria-pressed=true],html.dk body .sovpick .seg button[aria-pressed=true]{background:#2E9E6A!important;color:#fff!important}
+html .sovcard .wkp,html.dk body .sovcard .wkp{background:transparent!important}html .sovcard .wkp button,html.dk body .sovcard .wkp button{background:#fff!important;color:#1F3A52!important}html .sovcard .wkp span,html.dk body .sovcard .wkp span{color:#1F3A52!important}
+html .sovcard .btn.primary,html.dk body .sovcard .btn.primary{background:#1F3A52!important;color:#fff!important}
 </style>
 
 
@@ -1748,7 +1756,7 @@ html .sovcard .muted{color:#6b7a8c!important}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 13.1 · 31 dec";
+const APPVER="App 13.2 · 31 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -2069,7 +2077,7 @@ function render(){if(kidDevice()&&ui.role==="parent"){ui.role=null;ui.adult=null
   const P=ui.role==="parent";
   let tabs;
   if(P){if(ui.tab==="idag")ui.tab="hem";if(ui.tab==="vecka")ui.tab="plan"}
-  if(P)tabs=[["hem","Start"],["plan","Schema"],["plugga","Läxa"],["mat","Mat"],["inkop","Inköp"],["schema","Familjen AB"]];
+  if(P)tabs=[["hem","Start"],["plan","Schema"],["plugga","Läxa"],["mat","Mat/sömn"],["inkop","Inköp"],["schema","Familjen AB"]];
   else tabs=trnOf(ui.child)?[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["trn","Träning"],["mat","Mat"],["mal","Mål"],["mer","Mer"]]:[["idag","Hem"],["vecka","Schema"],["ny","Lägg till"],["mat","Mat"],["mal","Mål"],["mer","Mer"]];
   const hiddenOk=(!P&&ui.child&&["skola","guider","plugga","mat","schema","onska"].includes(ui.tab))||(P&&["prata","installningar"].includes(ui.tab));
   if(!hiddenOk&&!tabs.some(t=>t[0]===ui.tab))ui.tab=tabs[0][0];
@@ -3264,10 +3272,13 @@ function mealGrid(wk,P){const t=dkey();
     ${P&&ui.matEdit&&wk.some(d=>d.k===ui.matEdit)?`<div class="small" style="font-weight:800">Ändrar ${esc(fmtDay(ui.matEdit))} längre ner under Veckans middagar.</div>`:""}</div>`}
 const FOODS=["Tacos","Pasta","Pizza","Köttbullar","Lax","Soppa","Pannkakor","Kyckling","Hamburgare","Lasagne","Korv och mos","Sushi"];
 function viewMat(){
+  if(ui.role==="parent"){const sg=`<div class="segnav matseg"><button data-a="matSeg" data-v="mat" aria-pressed="${ui.matSeg!=="somn"}">🍽️ Mat</button><button data-a="matSeg" data-v="somn" aria-pressed="${ui.matSeg==="somn"}">😴 Sömn</button></div>`;if(ui.matSeg==="somn")return `<h1>Mat och sömn</h1>${sg}`+somnEditor();ui.__matSeg=sg}
+  return viewMat0()}
+function viewMat0(){
   const P=ui.role==="parent",c=ui.child,off=ui.matOff||0,wk=weekDays(off),t=dkey(),wkey=isoWeek(wk[0].k)+"-"+parseK(wk[0].k).getFullYear();
   const people=[...kids().map(k=>({id:k.id,n:k.name})),...adults().map(a=>({id:a.id,n:a.name}))];
   const wishes=S.matonskan.filter(x=>x.week===wkey);
-  let h=`<div class="mvh ${P?"inpar":""}"><h1>Mat${ic("bowl")}</h1><div class="datep"><button data-a="matWk" data-v="-1" aria-label="Förra veckan">‹</button>Vecka ${isoWeek(wk[0].k)}<button data-a="matWk" data-v="1" aria-label="Nästa vecka">›</button></div></div>`;
+  let h=`${P?ui.__matSeg||"":""}<div class="mvh ${P?"inpar":""}"><h1>Mat${ic("bowl")}</h1><div class="datep"><button data-a="matWk" data-v="-1" aria-label="Förra veckan">‹</button>Vecka ${isoWeek(wk[0].k)}<button data-a="matWk" data-v="1" aria-label="Nästa vecka">›</button></div></div>`;
   // dinners
   h+=`<div class="card plan dincard"><h2>${ic("cook")}Veckans middagar</h2><p class="small muted">${P?"Tryck 🍳 🍽️ 🧽 för vem som lagar, dukar och diskar. Tryck på tiden för att ändra just den dagen.":"Det här blir det till middag."} ${P?"Vanlig tid":"Middag"} kl ${esc(tdot(dinnerTime()))}${P?` · <button class="btn small ghost" data-a="dinTime" style="min-height:0;padding:2px 8px">Ändra tid</button>`:""}</p>${P&&!isExtra()&&otherAdult(ui.adult).id?(()=>{const on=(S.settings.matShare||{})[ui.adult]!==false,oa=otherAdult(ui.adult);return `<button class="mshare" data-a="matShare" aria-pressed="${on}"><span class="cb">${on?"✓":""}</span>Visa mina middagar för ${esc((oa.label||oa.name||"").toLowerCase())}</button>`})():""}
     <datalist id="foods">${[...new Set([...FOODS,...wishes.map(x=>x.text)])].map(f=>`<option value="${esc(f)}"></option>`).join("")}</datalist><div class="list">${wk.map(d=>{const m0=dinnerOn(d.k)||{},m=P&&m0.by&&m0.by!==ui.adult&&adults().some(a=>a.id===m0.by)&&(S.settings.matShare||{})[m0.by]===false?{}:m0,wo=whoOn(d.k).a,open=P&&ui.matEdit===d.k,lab=d.label.charAt(0).toUpperCase()+d.label.slice(1,3),mine=!P&&c?jobTxt(m,c):"";
@@ -3376,12 +3387,11 @@ function summerCard(){const y=summerYear();
 function viewSchedule(){
   if(ui.role==="child")return `<div class="row between"><h1>Mina hem</h1>${isAdmin()?`<button class="avatarbtn" data-a="logout">${ava(ui.child)}Byt användare</button>`:""}</div><div class="item phrow" style="margin-bottom:8px">${ava(ui.child)}<div class="grow"><div class="t">Din bild</div><div class="small muted">Välj ett foto på dig själv</div></div>${photoBtn(ui.child,photos()[ui.child]?"Byt":"Ladda upp")}</div>`+packCard()+viewScheduleInner()+contactsCard(true);
   let seg=ui.mh||(isExtra()?"packa":"familj");if(seg==="schema")seg=isExtra()?"packa":"familj";
-  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["trn","Träning","traning"],["somn","Sömn","somn"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
+  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["trn","Träning","traning"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
   let h=`<h1>Familjen AB</h1><div class="segnav">${segs.map(x=>`<button data-a="mh" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`;
   if(seg==="familj"&&!isExtra())return h+famPage();
   if(seg==="pengar"&&!isExtra())return h+vpCard()+expCard();
   if(seg==="trn")return h+trnEditor();
-  if(seg==="somn")return h+somnEditor();
   if(seg==="packa")return h+packCard();
   if(seg==="kontakter")return h+contactsCard(false);
   if(seg==="onska")return h+giftView();
@@ -3419,7 +3429,7 @@ function sleepCard(c,kidv){if(!c)return "";const off=ui.sovOff||0,d=new Date();d
   <div class="sovwk">${wk.map(x=>`<div class="sovd"><div class="sovb"><i style="height:${x.h?Math.round(x.h/mx*100):0}%" class="${x.h!=null&&x.h<8?"lo":""}"></i></div><small>${WD[x.x.getDay()].slice(0,2)}</small><b>${x.h!=null?Math.round(x.h*10)/10:""}</b></div>`).join("")}</div>
   <p class="small muted" style="margin:4px 0 0">Snitt 7 dagar: <b>${sovFmt(avg)}</b>${avg!=null&&avg<8?" · försök komma i säng lite tidigare 💤":""}</p></div>`}
 function somnEditor(){const ks=kids(),c=ui.sovKid&&ks.some(k=>k.id===ui.sovKid)?ui.sovKid:(ks.find(k=>somnOn(k.id))||ks[0]||{}).id;if(!c)return "";
-  return `<div class="card"><h2>😴 Sömn</h2><div class="chips">${ks.map(k=>`<button class="chip" data-a="sovKid" data-v="${esc(k.id)}" aria-pressed="${k.id===c}">${esc(k.name)}</button>`).join("")}</div>
+  return `<div class="card sovpick"><h2>😴 Sömn</h2><div class="chips">${ks.map(k=>`<button class="chip" data-a="sovKid" data-v="${esc(k.id)}" aria-pressed="${k.id===c}">${esc(k.name)}</button>`).join("")}</div>
   <div class="seg" style="margin-top:8px"><button data-a="somnTog" data-v="${esc(c)}" aria-pressed="${somnOn(c)}">${somnOn(c)?"✓ ":""}${esc(kname(c))} ser och registrerar själv</button></div></div>`+sleepCard(c,false)}
 function trnQuick(c){const T=trnOf(c);if(!T||!(T.goals||[]).length)return "";
   return `<button class="trnq" data-a="tab" data-v="trn"><b>💪 Träning den här veckan</b>${T.goals.map(g=>{const n=trnCount(c,g.id);return `<span class="trnqr"><span>${esc(g.e||"🏃")} ${esc(g.name)}</span><span class="trndots">${Array.from({length:g.per},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span><b>${Math.min(n,g.per)}/${g.per}</b>${n>=g.per?"✅":""}</span>`}).join("")}</button>`}
@@ -3857,6 +3867,7 @@ document.addEventListener("click",e=>{
     case"wday":ui.wday=ui.wday===v?"none":v;ui.dayEdit=null;render();break;
     case"wk0":ui.weekOff=0;ui.wday=null;render();break;
     case"mh":ui.mh=v;render();break;
+    case"matSeg":ui.matSeg=v;render();window.scrollTo({top:0});break;
     case"sovKid":ui.sovKid=v;ui.sovEd=null;ui.sovQ=undefined;render();break;
     case"somnTog":safe(Store.settings({somn:{...(S.settings.somn||{}),[v]:!somnOn(v)}}));break;
     case"sovOff":ui.sovOff=Math.min(0,(ui.sovOff||0)+Number(v));ui.sovEd=null;ui.sovQ=undefined;render();break;
