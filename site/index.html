@@ -1717,7 +1717,7 @@ html .sovcard .kvyn button{min-width:64px;border:1.5px solid #D6D3EA!important;b
 html .sovcard .kvyn button[aria-pressed=true]{background:#6C63D9;color:#fff;border-color:#6C63D9!important}
 html .sovcard .kvt2{display:flex;align-items:center;gap:6px;font-size:14px;margin-left:auto}html .sovcard .kvt2 input{width:110px}
 html .sovcard .kvq input[type=time]{width:120px}
-</style>
+</style><style>html .sovgraf .sglg{display:flex;gap:14px;font-size:13px;font-weight:700;color:#1F3A52;margin-bottom:4px}html .sovgraf .sglg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}</style>
 
 
 
@@ -1764,7 +1764,7 @@ html .sovcard .kvq input[type=time]{width:120px}
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 13.5 · 31 dec";
+const APPVER="App 13.6 · 31 dec";
 (function(){let last=0;const chk=()=>{if(document.visibilityState!=="visible"||Date.now()-last<60000)return;last=Date.now();fetch("./index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=/const APPVER="([^"]+)"/.exec(t||"");if(m&&m[1]!==APPVER){const f=document.activeElement;if(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName))return;location.reload()}}).catch(()=>{})};document.addEventListener("visibilitychange",chk);setTimeout(chk,4000)})();
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
@@ -3437,9 +3437,23 @@ function sleepCard(c,kidv){if(!c)return "";const off=ui.sovOff||0,d=new Date();d
   :`<button class="sovnow" data-a="sovEd" data-v="${esc(c+k)}"><b>${sovFmt(h)}</b><span>${esc(tdot(v.in))} – ${esc(tdot(v.up))}${v.q?" · "+(SOVQ.find(x=>x[0]===v.q)||["","",""])[1]+" "+(SOVQ.find(x=>x[0]===v.q)||["","",""])[2]:""}</span><small>✏️ Ändra${v.by?" · inlagt av "+esc(v.by==="kid"?kname(c):aname(v.by)):""}</small></button>`}${!kidv&&!ed&&l.kvall?`<div class="kvsum">${kvSum(l.kvall).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}${!kidv&&!ed?`<div class="sovnote">${l.sovNote?`📝 <b>Kvällen innan:</b> ${esc(l.sovNote)}${l.sovNoteBy?` <small>· ${esc(aname(l.sovNoteBy))}</small>`:""}`:`<button class="linkbtn" data-a="sovEd" data-v="${esc(c+k)}">📝 Skriv hur kvällen gick</button>`}</div>`:""}
   <div class="sovwk">${wk.map(x=>`<div class="sovd"><div class="sovb"><i style="height:${x.h?Math.round(x.h/mx*100):0}%" class="${x.h!=null&&x.h<8?"lo":""}"></i></div><small>${WD[x.x.getDay()].slice(0,2)}</small><b>${x.h!=null?Math.round(x.h*10)/10:""}</b></div>`).join("")}</div>
   <p class="small muted" style="margin:4px 0 0">Snitt 7 dagar: <b>${sovFmt(avg)}</b>${avg!=null&&avg<8?" · försök komma i säng lite tidigare 💤":""}</p></div>`}
+function spelGraf(c){const N=14,W=340,H=180,L=38,R=18,T=12,B=26,ev=t=>{const m=toMin(t);if(m==null)return null;return m<12*60?m+1440:m};
+  const D=Array.from({length:N},(_,i)=>{const x=new Date();x.setDate(x.getDate()-(N-1)+i);const k=dkey(x),l=getLog(c,k)||{};return {k,x,sp:ev((l.kvall||{}).spel),so:ev((l.sov||{}).in)}});
+  const vals=D.flatMap(d=>[d.sp,d.so]).filter(v=>v!=null);if(!vals.length)return `<div class="card sovcard sovgraf"><h2 style="margin:0 0 4px">🎮 Spel och sömn</h2><p class="small muted" style="margin:0">Fyll i "När slutade ${esc(kname(c))} spela?" och "Somnade" så syns grafen här.</p></div>`;
+  let lo=Math.min(19*60,...vals),hi=Math.max(24*60,...vals);lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;
+  const xs=i=>L+i*(W-L-R)/(N-1),ys=v=>T+(v-lo)/(hi-lo)*(H-T-B);
+  const line=(f,col)=>{let d="",pen=false;D.forEach((p,i)=>{const v=p[f];if(v==null){pen=false;return}d+=(pen?"L":"M")+xs(i).toFixed(1)+" "+ys(v).toFixed(1)+" ";pen=true});return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+D.map((p,i)=>p[f]==null?"":`<circle cx="${xs(i).toFixed(1)}" cy="${ys(p[f]).toFixed(1)}" r="4" fill="${col}"/>`).join("")};
+  const hrs=[];for(let m=lo;m<=hi;m+=60)hrs.push(m);
+  const gaps=D.filter(d=>d.sp!=null&&d.so!=null).map(d=>d.so-d.sp),ga=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):null;
+  return `<div class="card sovcard sovgraf"><h2 style="margin:0 0 4px">🎮 Spel och sömn</h2><div class="sglg"><span><i style="background:#F28C38"></i>Slutade spela</span><span><i style="background:#6C63D9"></i>Somnade</span></div>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Graf över när ${esc(kname(c))} slutade spela och somnade de senaste 14 nätterna">
+  ${hrs.map(m=>`<line x1="${L}" x2="${W-R}" y1="${ys(m)}" y2="${ys(m)}" stroke="#DCD8EE" stroke-width="1"/><text x="${L-6}" y="${ys(m)+4}" text-anchor="end" font-size="11" fill="#6b7a8c">${String(Math.floor(m/60)%24).padStart(2,"0")}</text>`).join("")}
+  ${D.map((d,i)=>i%2===(N-1)%2?`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#6b7a8c">${d.x.getDate()}/${d.x.getMonth()+1}</text>`:"").join("")}
+  ${line("sp","#F28C38")}${line("so","#6C63D9")}</svg>
+  <p class="small" style="margin:4px 0 0;color:#1F3A52">${ga!=null?`I snitt somnade ${esc(kname(c))} <b>${ga>=0?Math.floor(ga/60)?Math.floor(ga/60)+" h "+(ga%60)+" min":ga+" min":"–"}</b> efter att spelet slutade.`:"Fyll i båda tiderna för att se tiden mellan spel och sömn."}</p></div>`}
 function somnEditor(){const ks=kids(),c=ui.sovKid&&ks.some(k=>k.id===ui.sovKid)?ui.sovKid:(ks.find(k=>somnOn(k.id))||ks[0]||{}).id;if(!c)return "";
   return `<div class="card sovpick"><h2>😴 Sömn</h2><div class="chips">${ks.map(k=>`<button class="chip" data-a="sovKid" data-v="${esc(k.id)}" aria-pressed="${k.id===c}">${esc(k.name)}</button>`).join("")}</div>
-  <div class="seg" style="margin-top:8px"><button data-a="somnTog" data-v="${esc(c)}" aria-pressed="${somnOn(c)}">${somnOn(c)?"✓ ":""}${esc(kname(c))} ser och registrerar själv</button></div></div>`+sleepCard(c,false)}
+  <div class="seg" style="margin-top:8px"><button data-a="somnTog" data-v="${esc(c)}" aria-pressed="${somnOn(c)}">${somnOn(c)?"✓ ":""}${esc(kname(c))} ser och registrerar själv</button></div></div>`+sleepCard(c,false)+spelGraf(c)}
 function trnQuick(c){const T=trnOf(c);if(!T||!(T.goals||[]).length)return "";
   return `<button class="trnq" data-a="tab" data-v="trn"><b>💪 Träning den här veckan</b>${T.goals.map(g=>{const n=trnCount(c,g.id);return `<span class="trnqr"><span>${esc(g.e||"🏃")} ${esc(g.name)}</span><span class="trndots">${Array.from({length:g.per},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span><b>${Math.min(n,g.per)}/${g.per}</b>${n>=g.per?"✅":""}</span>`}).join("")}</button>`}
 function viewTrn(c){const T=trnOf(c);const k=dkey();
