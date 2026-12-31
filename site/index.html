@@ -1756,7 +1756,7 @@ html .sovcard .btn.primary,html.dk body .sovcard .btn.primary{background:#1F3A52
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 13.2 · 31 dec";
+const APPVER="App 13.3 · 31 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -3272,7 +3272,7 @@ function mealGrid(wk,P){const t=dkey();
     ${P&&ui.matEdit&&wk.some(d=>d.k===ui.matEdit)?`<div class="small" style="font-weight:800">Ändrar ${esc(fmtDay(ui.matEdit))} längre ner under Veckans middagar.</div>`:""}</div>`}
 const FOODS=["Tacos","Pasta","Pizza","Köttbullar","Lax","Soppa","Pannkakor","Kyckling","Hamburgare","Lasagne","Korv och mos","Sushi"];
 function viewMat(){
-  if(ui.role==="parent"){const sg=`<div class="segnav matseg"><button data-a="matSeg" data-v="mat" aria-pressed="${ui.matSeg!=="somn"}">🍽️ Mat</button><button data-a="matSeg" data-v="somn" aria-pressed="${ui.matSeg==="somn"}">😴 Sömn</button></div>`;if(ui.matSeg==="somn")return `<h1>Mat och sömn</h1>${sg}`+somnEditor();ui.__matSeg=sg}
+  if(ui.role==="parent"){const sg=`<div class="segnav matseg"><button data-a="matSeg" data-v="mat" aria-pressed="${ui.matSeg!=="somn"}">🍽️ Mat</button><button data-a="matSeg" data-v="somn" aria-pressed="${ui.matSeg==="somn"}">😴 Sömn</button></div>`;if(ui.matSeg==="somn"){let body="";try{body=somnEditor()}catch(err){console.error(err);body=`<div class="card"><b>Sömnen kunde inte visas.</b><p class="small">${esc(String(err&&err.message||err))}</p></div>`}return `<h1>Mat och sömn</h1>${sg}`+body}ui.__matSeg=sg}
   return viewMat0()}
 function viewMat0(){
   const P=ui.role==="parent",c=ui.child,off=ui.matOff||0,wk=weekDays(off),t=dkey(),wkey=isoWeek(wk[0].k)+"-"+parseK(wk[0].k).getFullYear();
