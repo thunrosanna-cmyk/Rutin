@@ -1683,7 +1683,18 @@ html .sovcard .sovwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;ma
 html .sovcard .sovd{display:flex;flex-direction:column;align-items:center;gap:2px}html .sovcard .sovb{height:60px;width:100%;max-width:26px;background:#fff;border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
 html .sovcard .sovb i{display:block;width:100%;background:#8C84F0;border-radius:8px}html .sovcard .sovb i.lo{background:#F2A35B}
 html .sovcard .sovd small{font-size:11px;color:#6b7a8c}html .sovcard .sovd b{font-size:12px}
-</style><style>html .sovcard .sovnote{background:#fff;border-radius:12px;padding:10px 12px;margin:-4px 0 10px;font-size:14px;color:#1F3A52}html .sovcard .sovnote small{color:#6b7a8c}html .sovcard .sovnote .linkbtn{border:0;background:none;padding:0;color:#6C63D9;font:inherit;font-weight:700}html .sovcard textarea{width:100%;margin-top:4px}</style>
+</style><style>html .sovcard .sovnote{background:#fff;border-radius:12px;padding:10px 12px;margin:-4px 0 10px;font-size:14px;color:#1F3A52}html .sovcard .sovnote small{color:#6b7a8c}html .sovcard .sovnote .linkbtn{border:0;background:none;padding:0;color:#6C63D9;font:inherit;font-weight:700}html .sovcard textarea{width:100%;margin-top:4px}</style><style>
+html .sovcard .kvbox{background:#F7F5FF;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+html .sovcard .kvbox>b{font-size:14px}
+html .sovcard .kvr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}html .sovcard .kvr>span{flex:1;min-width:120px;font-weight:700;font-size:14px}
+html .sovcard .kvr input[type=time]{width:110px}
+html .sovcard .kvc{display:flex;align-items:center;gap:4px}html .sovcard .kvc button{width:36px;height:36px;border:0;border-radius:10px;background:#fff;font-size:20px;color:#1F3A52}html .sovcard .kvc input{width:54px;text-align:center}
+html .sovcard .kvmat{display:flex;gap:4px}
+html .sovcard .kvmat button,html .sovcard .kvt{border:0;border-radius:999px;background:#fff;padding:7px 12px;font:inherit;font-size:14px;color:#1F3A52}
+html .sovcard .kvmat button[aria-pressed=true],html .sovcard .kvt[aria-pressed=true]{background:#6C63D9;color:#fff}
+html .sovcard .kvtg{display:flex;gap:6px;flex-wrap:wrap}html .sovcard .kvl{font-weight:700;font-size:14px}
+html .sovcard .kvsum{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 8px}html .sovcard .kvsum span{background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600;color:#1F3A52}
+</style>
 
 
 
@@ -1730,7 +1741,7 @@ html .sovcard .sovd small{font-size:11px;color:#6b7a8c}html .sovcard .sovd b{fon
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 12.9 · 31 dec";
+const APPVER="App 13.0 · 31 dec";
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -3380,15 +3391,22 @@ const somnOn=c=>!!((S.settings.somn||{})[c]);
 const sovH=v=>{if(!v||!v.in||!v.up)return null;let d=toMin(v.up)-toMin(v.in);if(d<=0)d+=1440;return d/60};
 const sovFmt=h=>h==null?"–":`${Math.floor(h)} h${Math.round((h%1)*60)?" "+Math.round((h%1)*60)+" min":""}`;
 const SOVQ=[["dalig","😫","Dåligt"],["ok","😐","Okej"],["bra","😊","Bra"]];
+const kvSum=K=>{const o=[];if(Number(K.till))o.push("🗣️ "+K.till+" tillsägelser");if(K.spel)o.push("🎮 slutade "+tdot(K.spel));if(K.mat)o.push("🍽️ åt "+(K.mat==="ja"?"middag":K.mat==="lite"?"lite":"inte")+(K.matT?" "+tdot(K.matT):""));if(K.akt)o.push("⭐ "+K.akt);if(K.arg)o.push("😠 arg");if(K.brak)o.push("💥 bråk");if(K.lugn)o.push("😌 lugn kväll");return o};
 function sleepCard(c,kidv){if(!c)return "";const off=ui.sovOff||0,d=new Date();d.setDate(d.getDate()+off);const k=dkey(d),l=getLog(c,k)||{},v=l.sov||{},h=sovH(v),ed=ui.sovEd===c+k||!v.in;
   const wk=Array.from({length:7},(_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);const kk=dkey(x);return {kk,x,h:sovH((getLog(c,kk)||{}).sov)}}),hs=wk.filter(x=>x.h!=null),avg=hs.length?hs.reduce((a,x)=>a+x.h,0)/hs.length:null,mx=Math.max(10,...hs.map(x=>x.h));
   const q=ui.sovQ!==undefined?ui.sovQ:v.q;
   return `<div class="card sovcard"><div class="row between" style="flex-wrap:nowrap"><h2 style="margin:0">😴 ${kidv?"Hur sov du?":"Sömn · "+esc(kname(c))}</h2><div class="wkp"><button data-a="sovOff" data-v="-1" aria-label="Dagen innan">‹</button><span>${off===0?"I natt":off===-1?"Natten till igår":esc(fmtDay(k).replace(/\.$/,""))}</span><button data-a="sovOff" data-v="1" aria-label="Dagen efter" ${off>=0?"disabled":""}>›</button></div></div>
   ${ed?`<div class="sovform"><div class="row"><label style="flex:1;min-width:110px">Somnade<input type="time" id="sovIn" value="${esc(v.in||"22:00")}"></label><label style="flex:1;min-width:110px">Vaknade<input type="time" id="sovUp" value="${esc(v.up||"07:00")}"></label></div>
     <div class="sovq">${SOVQ.map(([id,e,t])=>`<button data-a="sovQ" data-v="${id}" aria-pressed="${q===id}"><span>${e}</span>${t}</button>`).join("")}</div>
-    ${kidv?"":`<label for="sovNote">Hur gick kvällen innan? <small class="muted">(bara ni vuxna ser)</small><textarea id="sovNote" rows="2" maxlength="400" placeholder="T.ex. Lugn kväll, la ifrån sig mobilen 21.30">${esc(l.sovNote||"")}</textarea></label>`}
+    ${kidv?"":(()=>{const K=l.kvall||{};const tg=(f,e,t)=>`<button class="kvt" data-a="kvTog" data-f="${f}" aria-pressed="${!!K[f]}">${e} ${t}</button>`;return `<div class="kvbox"><b>Kvällen innan <small class="muted">(bara ni vuxna ser)</small></b>
+      <div class="kvr"><span>🗣️ Tillsägelser</span><div class="kvc"><button data-a="kvN" data-v="-1" aria-label="Färre">−</button><input id="kvTill" type="number" min="0" max="50" inputmode="numeric" value="${Number(K.till)||0}"><button data-a="kvN" data-v="1" aria-label="Fler">+</button></div></div>
+      <div class="kvr"><span>🎮 Slutade spela</span><input id="kvSpel" type="time" value="${esc(K.spel||"")}"></div>
+      <div class="kvr"><span>🍽️ Åt middag</span><div class="kvmat">${[["ja","Ja"],["lite","Lite"],["nej","Nej"]].map(([v2,t])=>`<button data-a="kvMat" data-v="${v2}" aria-pressed="${K.mat===v2}">${t}</button>`).join("")}</div><input id="kvMatT" type="time" value="${esc(K.matT||"")}" aria-label="Tid för maten"></div>
+      <label class="kvl">⭐ Ny aktivitet<input id="kvAkt" type="text" maxlength="80" value="${esc(K.akt||"")}" placeholder="T.ex. första padelträningen"></label>
+      <div class="kvtg">${tg("arg","😠","Arg")}${tg("brak","💥","Bråk")}${tg("lugn","😌","Lugn kväll")}</div></div>`})()}
+    ${kidv?"":`<label for="sovNote">Övrigt om kvällen<textarea id="sovNote" rows="2" maxlength="400" placeholder="T.ex. Lugn kväll, la ifrån sig mobilen 21.30">${esc(l.sovNote||"")}</textarea></label>`}
     <div class="row"><button class="btn primary small" data-a="sovSave" data-v="${esc(c)}">Spara</button>${v.in?`<button class="btn small" data-a="sovEd" data-v="">Avbryt</button>`:""}</div></div>`
-  :`<button class="sovnow" data-a="sovEd" data-v="${esc(c+k)}"><b>${sovFmt(h)}</b><span>${esc(tdot(v.in))} – ${esc(tdot(v.up))}${v.q?" · "+(SOVQ.find(x=>x[0]===v.q)||["","",""])[1]+" "+(SOVQ.find(x=>x[0]===v.q)||["","",""])[2]:""}</span><small>✏️ Ändra${v.by?" · inlagt av "+esc(v.by==="kid"?kname(c):aname(v.by)):""}</small></button>`}${!kidv&&!ed?`<div class="sovnote">${l.sovNote?`📝 <b>Kvällen innan:</b> ${esc(l.sovNote)}${l.sovNoteBy?` <small>· ${esc(aname(l.sovNoteBy))}</small>`:""}`:`<button class="linkbtn" data-a="sovEd" data-v="${esc(c+k)}">📝 Skriv hur kvällen gick</button>`}</div>`:""}
+  :`<button class="sovnow" data-a="sovEd" data-v="${esc(c+k)}"><b>${sovFmt(h)}</b><span>${esc(tdot(v.in))} – ${esc(tdot(v.up))}${v.q?" · "+(SOVQ.find(x=>x[0]===v.q)||["","",""])[1]+" "+(SOVQ.find(x=>x[0]===v.q)||["","",""])[2]:""}</span><small>✏️ Ändra${v.by?" · inlagt av "+esc(v.by==="kid"?kname(c):aname(v.by)):""}</small></button>`}${!kidv&&!ed&&l.kvall?`<div class="kvsum">${kvSum(l.kvall).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}${!kidv&&!ed?`<div class="sovnote">${l.sovNote?`📝 <b>Kvällen innan:</b> ${esc(l.sovNote)}${l.sovNoteBy?` <small>· ${esc(aname(l.sovNoteBy))}</small>`:""}`:`<button class="linkbtn" data-a="sovEd" data-v="${esc(c+k)}">📝 Skriv hur kvällen gick</button>`}</div>`:""}
   <div class="sovwk">${wk.map(x=>`<div class="sovd"><div class="sovb"><i style="height:${x.h?Math.round(x.h/mx*100):0}%" class="${x.h!=null&&x.h<8?"lo":""}"></i></div><small>${WD[x.x.getDay()].slice(0,2)}</small><b>${x.h!=null?Math.round(x.h*10)/10:""}</b></div>`).join("")}</div>
   <p class="small muted" style="margin:4px 0 0">Snitt 7 dagar: <b>${sovFmt(avg)}</b>${avg!=null&&avg<8?" · försök komma i säng lite tidigare 💤":""}</p></div>`}
 function somnEditor(){const ks=kids(),c=ui.sovKid&&ks.some(k=>k.id===ui.sovKid)?ui.sovKid:(ks.find(k=>somnOn(k.id))||ks[0]||{}).id;if(!c)return "";
@@ -3833,10 +3851,13 @@ document.addEventListener("click",e=>{
     case"sovKid":ui.sovKid=v;ui.sovEd=null;ui.sovQ=undefined;render();break;
     case"somnTog":safe(Store.settings({somn:{...(S.settings.somn||{}),[v]:!somnOn(v)}}));break;
     case"sovOff":ui.sovOff=Math.min(0,(ui.sovOff||0)+Number(v));ui.sovEd=null;ui.sovQ=undefined;render();break;
-    case"sovEd":ui.sovEd=v||null;ui.sovQ=undefined;render();break;
+    case"sovEd":ui.sovEd=v||null;ui.sovQ=undefined;ui.kvMat=undefined;render();break;
+    case"kvN":{const e=$("#kvTill");if(e)e.value=Math.max(0,(Number(e.value)||0)+Number(v));break}
+    case"kvTog":b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));break;
+    case"kvMat":ui.kvMat=ui.kvMat===v?"":v;document.querySelectorAll('[data-a="kvMat"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===ui.kvMat)));break;
     case"sovQ":{const ci=b.closest(".sovcard");ui.sovQ=v;ci.querySelectorAll('[data-a="sovQ"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));break}
-    case"sovSave":{const vi=$("#sovIn").value,vu=$("#sovUp").value;if(!vi||!vu){toast("Fyll i båda tiderna");break}const d=new Date();d.setDate(d.getDate()+(ui.sovOff||0));const k=dkey(d),old=(getLog(v,k)||{}).sov||{};
-      const q=ui.sovQ!==undefined?ui.sovQ:old.q||"";const ne=$("#sovNote"),np=ne?{sovNote:ne.value.trim().slice(0,400),sovNoteBy:ui.adult}:{};setLog(v,{sov:{in:vi,up:vu,q,by:ui.role==="child"?"kid":(old.by&&old.in===vi&&old.up===vu?old.by:ui.adult)},...np},k);ui.sovEd=null;ui.sovQ=undefined;
+    case"sovSave":{const vi=$("#sovIn").value,vu=$("#sovUp").value;if(!vi||!vu){toast("Fyll i båda tiderna");break}const kvE=$("#kvTill"),kv=kvE?{till:Number(kvE.value)||0,spel:$("#kvSpel").value,mat:ui.kvMat!==undefined?ui.kvMat:((((getLog(v,(()=>{const d=new Date();d.setDate(d.getDate()+(ui.sovOff||0));return dkey(d)})())||{}).kvall)||{}).mat||""),matT:$("#kvMatT").value,akt:$("#kvAkt").value.trim().slice(0,80),...Object.fromEntries([...document.querySelectorAll(".kvt")].map(x=>[x.dataset.f,x.getAttribute("aria-pressed")==="true"]))}:null;const d=new Date();d.setDate(d.getDate()+(ui.sovOff||0));const k=dkey(d),old=(getLog(v,k)||{}).sov||{};
+      const q=ui.sovQ!==undefined?ui.sovQ:old.q||"";const ne=$("#sovNote"),np=ne?{sovNote:ne.value.trim().slice(0,400),sovNoteBy:ui.adult,...(kv?{kvall:kv}:{})}:{};ui.kvMat=undefined;setLog(v,{sov:{in:vi,up:vu,q,by:ui.role==="child"?"kid":(old.by&&old.in===vi&&old.up===vu?old.by:ui.adult)},...np},k);ui.sovEd=null;ui.sovQ=undefined;
       if(ui.role==="child")notify(v,"somn",`${kname(v)} sov ${sovFmt(sovH({in:vi,up:vu}))} (${tdot(vi)}–${tdot(vu)}).`);toast("Sömnen är sparad 😴");render();break}
     case"cv":ui.cv=v;render();break;
     case"matWk":ui.matOff=Math.max(-4,Math.min(4,(ui.matOff||0)+Number(v)));ui.matEdit=null;render();break;
