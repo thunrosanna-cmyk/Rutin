@@ -1756,7 +1756,8 @@ html .sovcard .btn.primary,html.dk body .sovcard .btn.primary{background:#1F3A52
 <script>
 (function(){
 "use strict";try{document.documentElement.lang="sv"}catch(_){}
-const APPVER="App 13.3 · 31 dec";
+const APPVER="App 13.4 · 31 dec";
+(function(){let last=0;const chk=()=>{if(document.visibilityState!=="visible"||Date.now()-last<60000)return;last=Date.now();fetch("./index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=/const APPVER="([^"]+)"/.exec(t||"");if(m&&m[1]!==APPVER){const f=document.activeElement;if(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName))return;location.reload()}}).catch(()=>{})};document.addEventListener("visibilitychange",chk);setTimeout(chk,4000)})();
 const COLLS=["logs","tasks","study","notiser","perioder","aktiviteter","rapporter","samtal","moten","byten","resor","utgifter","kontakter","betalt","hjalp","matonskan","middag","inkop","onskelista"];
 const S={logs:[],tasks:[],study:[],notiser:[],perioder:[],aktiviteter:[],rapporter:[],samtal:[],moten:[],byten:[],resor:[],utgifter:[],kontakter:[],betalt:[],hjalp:[],matonskan:[],middag:[],inkop:[],onskelista:[],settings:{}};
 window.__t={setSample:x=>{sample=x},S:()=>S};
@@ -3272,7 +3273,7 @@ function mealGrid(wk,P){const t=dkey();
     ${P&&ui.matEdit&&wk.some(d=>d.k===ui.matEdit)?`<div class="small" style="font-weight:800">Ändrar ${esc(fmtDay(ui.matEdit))} längre ner under Veckans middagar.</div>`:""}</div>`}
 const FOODS=["Tacos","Pasta","Pizza","Köttbullar","Lax","Soppa","Pannkakor","Kyckling","Hamburgare","Lasagne","Korv och mos","Sushi"];
 function viewMat(){
-  if(ui.role==="parent"){const sg=`<div class="segnav matseg"><button data-a="matSeg" data-v="mat" aria-pressed="${ui.matSeg!=="somn"}">🍽️ Mat</button><button data-a="matSeg" data-v="somn" aria-pressed="${ui.matSeg==="somn"}">😴 Sömn</button></div>`;if(ui.matSeg==="somn"){let body="";try{body=somnEditor()}catch(err){console.error(err);body=`<div class="card"><b>Sömnen kunde inte visas.</b><p class="small">${esc(String(err&&err.message||err))}</p></div>`}return `<h1>Mat och sömn</h1>${sg}`+body}ui.__matSeg=sg}
+  if(ui.role==="parent"){let body="";try{body=somnEditor()}catch(err){console.error(err);body=`<div class="card"><b>Sömnen kunde inte visas.</b><p class="small">${esc(String(err&&err.message||err))}</p></div>`}ui.__matSeg=`<h1>Mat och sömn</h1>`+body+`<div id="matstart"></div>`}
   return viewMat0()}
 function viewMat0(){
   const P=ui.role==="parent",c=ui.child,off=ui.matOff||0,wk=weekDays(off),t=dkey(),wkey=isoWeek(wk[0].k)+"-"+parseK(wk[0].k).getFullYear();
@@ -3387,11 +3388,12 @@ function summerCard(){const y=summerYear();
 function viewSchedule(){
   if(ui.role==="child")return `<div class="row between"><h1>Mina hem</h1>${isAdmin()?`<button class="avatarbtn" data-a="logout">${ava(ui.child)}Byt användare</button>`:""}</div><div class="item phrow" style="margin-bottom:8px">${ava(ui.child)}<div class="grow"><div class="t">Din bild</div><div class="small muted">Välj ett foto på dig själv</div></div>${photoBtn(ui.child,photos()[ui.child]?"Byt":"Ladda upp")}</div>`+packCard()+viewScheduleInner()+contactsCard(true);
   let seg=ui.mh||(isExtra()?"packa":"familj");if(seg==="schema")seg=isExtra()?"packa":"familj";
-  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["trn","Träning","traning"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
+  const segs=[["familj","Familjen","home0"],["pengar","Pengar","coin"],["trn","Träning","traning"],["somn","Sömn","somn"],["packa","Packa","bag"],["kontakter","Kontakter","phone"]].filter(x=>!(isExtra()&&(x[0]==="pengar"||x[0]==="familj")));
   let h=`<h1>Familjen AB</h1><div class="segnav">${segs.map(x=>`<button data-a="mh" data-v="${x[0]}" aria-pressed="${seg===x[0]}">${ic(x[2])}${x[1]}</button>`).join("")}</div>`;
   if(seg==="familj"&&!isExtra())return h+famPage();
   if(seg==="pengar"&&!isExtra())return h+vpCard()+expCard();
   if(seg==="trn")return h+trnEditor();
+  if(seg==="somn")return h+somnEditor();
   if(seg==="packa")return h+packCard();
   if(seg==="kontakter")return h+contactsCard(false);
   if(seg==="onska")return h+giftView();
